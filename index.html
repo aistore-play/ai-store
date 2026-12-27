@@ -426,6 +426,17 @@
     #searchBtn{flex:1}
     #resetBtn{flex:0 0 auto}
   }
+  /* #4454: 390px급 좁은 폰에서도 헤더 1줄(브랜드·PC/모바일·초안)에 다 들어가도록 살짝 줄인다 (2줄은 통합 계정 바) */
+  @media (max-width:420px){
+    .topbar-inner{padding:8px 12px;gap:6px}
+    .brand{font-size:15px;gap:8px}
+    .brand-mark{width:28px;height:28px;border-radius:9px;font-size:16px}
+    .mode-switch{gap:2px;padding:3px}
+    .mode-btn{padding:6px 8px;font-size:11.5px}
+    #openDraftBtn{padding:0 9px;font-size:11.5px;height:34px}
+    .account-bar{gap:5px}
+    .account-bar .btn,.acct-chip{min-height:34px !important;padding:0 9px !important;font-size:12px !important}
+  }
 
   /* ══════ #4452 통합 계정 바 · 로그인/가입 모달 · 비로그인 실행 안내 ══════ */
   .account-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
