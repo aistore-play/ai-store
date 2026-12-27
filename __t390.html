@@ -58,8 +58,22 @@
   }
   document.getElementById('bAuth').onclick = function () { load('1'); };
   document.getElementById('bGuest').onclick = function () { load('0'); };
-  document.getElementById('bClearGame').onclick = function () { try { localStorage.removeItem('ai_store_gamedata'); localStorage.removeItem('ai_store_gamedata_meta'); } catch (e) {} load(localStorage.getItem(key) ? '1' : '0'); };
-  document.getElementById('bClearAll').onclick = function () { try { localStorage.clear(); localStorage.setItem(key, JSON.stringify(synth)); } catch (e) {} load('1'); };
+  function wipe(cb) {
+    var f = document.getElementById('f');
+    try { f.src = 'about:blank'; } catch (e) {}
+    setTimeout(function () {
+      try { localStorage.clear(); } catch (e) {}
+      var called = false;
+      var done = function () { if (called) return; called = true; cb(); };
+      try {
+        var r = indexedDB.deleteDatabase('ai_store_db');
+        r.onsuccess = done; r.onerror = done; r.onblocked = done;
+      } catch (e) { done(); }
+      setTimeout(done, 1500);
+    }, 400);
+  }
+  document.getElementById('bClearGame').onclick = function () { wipe(function () { load(localStorage.getItem(key) ? '1' : '0'); }); };
+  document.getElementById('bClearAll').onclick = function () { wipe(function () { load('1'); }); };
 })();
 </script>
 </body>
