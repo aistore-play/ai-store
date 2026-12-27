@@ -1,0 +1,667 @@
+{
+  "schema": 2,
+  "store": {
+    "name": "AI 스토어",
+    "tagline": "AI로 만든 앱을 한곳에서",
+    "updatedAt": "2026-12-27",
+    "siteUrl": "https://znzndltm-commits.github.io/ai-store/",
+    "siteUrlStatus": "live",
+    "apk": {
+      "status": "not_built",
+      "label": "모바일 AI 스토어 설치 (APK)",
+      "url": "placeholder://ai-store-mobile.apk",
+      "note": "아직 APK 파일은 빌드 전입니다. android-apk-wrapper/를 Android Studio에서 빌드한 뒤, 이 url을 실제 .apk 주소로 바꾸면 버튼이 바로 설치로 연결됩니다."
+    }
+  },
+  "apps": [
+    {
+      "id": "animal-run",
+      "title": "초원 달리기 대모험",
+      "emoji": "🐾",
+      "platform": "both",
+      "category": "game",
+      "version": "1.0.0",
+      "size": "3.5 MB",
+      "sizeLabel": "3.5 MB",
+      "sizeMB": 3.69,
+      "sizeBytes": 3687715,
+      "downloads": 1284,
+      "updated": "2026-12-27",
+      "priceType": "free",
+      "price": 0,
+      "tagline": "동물 친구들과 질주하는 세로 화면 러닝 어드벤처",
+      "description": "2단 점프와 숙이기로 장애물을 피하며 초원·단풍 숲·설원·사막·별빛 왕국·밤하늘 6개 바이옴 8.4km를 달리는 러닝 게임. 동물 도감 28종과 신수·신화 등급, 레벨과 장비, 물방울 스킨까지 담았다. PC와 모바일 브라우저에서 모두 실행된다. 지금은 전부 무료로 개방했고, 스토어에서 파일 하나(3.5 MB)로 내려받아 바로 플레이할 수 있다.",
+      "tags": [
+        "러닝",
+        "아케이드",
+        "동물 도감",
+        "싱글 플레이"
+      ],
+      "downloadUrl": "apps/animal-run-online.html",
+      "downloadFileName": "animal-run-online.html",
+      "sha256": "c058a991ed469249d7cc277974f3866504f90aaddb2ccdf617e51fbeed9d3755",
+      "installNote": "PC·모바일 공용 웹 게임입니다. 「무료 설치」를 누르면 0.0 / 3.5 MB부터 3.5 / 3.5 MB까지 차오르는 설치 진행바와 함께 animal-run-online.html 파일 하나를 설치하고, 설치가 끝나면 버튼이 「▶ 실행」으로 바뀌어 스토어 화면 위 전체 화면으로 곧바로 실행합니다(원하면 ↗ 새 창으로 열기). BGM 6곡과 아이디·비밀번호·닉네임·저장 백업 기능이 파일 안에 모두 들어 있어 받은 파일을 더블클릭만 해도 바로 플레이됩니다.",
+      "featured": true,
+      "demo": false,
+      "releaseStatus": "ready",
+      "accent": [
+        "#34e3b0",
+        "#5aa7ff"
+      ]
+    },
+    {
+      "id": "oz-academy",
+      "title": "오즈의 마법 학원 (데이터팩)",
+      "emoji": "🧙",
+      "platform": "pc",
+      "category": "game",
+      "version": "1.0.0",
+      "size": "32 KB",
+      "downloads": 208,
+      "updated": "2026-12-24",
+      "priceType": "free",
+      "price": 0,
+      "tagline": "마인크래프트 자바 에디션 1.21 마법 학원 데이터팩",
+      "description": "에메랄드 마법 지팡이와 비행 빗자루, 루비 슬리퍼로 학원을 누비는 마인크래프트 자바 에디션 1.21~1.21.1용 데이터팩+리소스팩. 주문 5종, 노란 벽돌길, 서쪽 마녀 보스전이 들어 있다. 설치하려면 자바 에디션 1.21 환경이 필요하다.",
+      "tags": [
+        "마인크래프트",
+        "데이터팩",
+        "마법",
+        "보스전"
+      ],
+      "downloadUrl": "placeholder://oz-academy-datapack",
+      "installNote": "PC 전용(마인크래프트 자바 에디션)입니다. 지금은 자리표시자 링크이며, 실제로는 saves/<월드>/datapacks 폴더에 .zip을 넣고 /reload 후 /function oz:start 를 입력하면 시작됩니다.",
+      "featured": true,
+      "demo": false,
+      "accent": [
+        "#8ce66b",
+        "#2fc4b2"
+      ]
+    },
+    {
+      "id": "sky-runner",
+      "title": "스카이 런너",
+      "emoji": "🪂",
+      "platform": "mobile",
+      "category": "game",
+      "version": "1.2.0",
+      "size": "6.8 MB",
+      "downloads": 962,
+      "updated": "2026-12-26",
+      "priceType": "free",
+      "price": 0,
+      "tagline": "하늘섬 사이를 활공하는 한 손가락 러너",
+      "description": "탭 한 번으로 낙하산을 펼쳐 하늘섬 사이를 건너뛰는 모바일 전용 아케이드 러너. 60개 코스와 주간 랭킹이 있고 세로 화면에 맞췄다. 현재는 카탈로그 예시 항목이다.",
+      "tags": [
+        "러너",
+        "아케이드",
+        "하늘섬",
+        "한 손 플레이"
+      ],
+      "downloadUrl": "placeholder://sky-runner",
+      "installNote": "모바일 전용 예시 템플릿입니다. 실제 앱 파일과 설치 주소는 아직 연결 전이에요.",
+      "featured": false,
+      "demo": true,
+      "accent": [
+        "#63b3ff",
+        "#b592ff"
+      ]
+    },
+    {
+      "id": "puzzle-gem",
+      "title": "퍼즐 젬 아일랜드",
+      "emoji": "💎",
+      "platform": "both",
+      "category": "game",
+      "version": "1.4.2",
+      "size": "14 MB",
+      "downloads": 540,
+      "updated": "2026-12-22",
+      "priceType": "free",
+      "price": 0,
+      "tagline": "보석을 맞춰 섬을 되살리는 3매치 퍼즐",
+      "description": "같은 보석 3개를 이어 섬을 꾸미는 퍼즐 게임. 120개 스테이지와 일일 도전이 들어 있고, PC와 모바일에서 같은 저장 데이터를 이어서 쓴다. 현재는 카탈로그 예시 항목이다.",
+      "tags": [
+        "퍼즐",
+        "3매치",
+        "캐주얼",
+        "섬 꾸미기"
+      ],
+      "downloadUrl": "placeholder://puzzle-gem",
+      "installNote": "PC·모바일 공용 예시 템플릿입니다. 실제 앱 파일과 설치 주소는 아직 연결 전이에요.",
+      "featured": false,
+      "demo": true,
+      "accent": [
+        "#b592ff",
+        "#ff86b3"
+      ]
+    },
+    {
+      "id": "neon-racer",
+      "title": "네온 레이서 2088",
+      "emoji": "🏎️",
+      "platform": "pc",
+      "category": "game",
+      "version": "0.9.0",
+      "size": "48 MB",
+      "downloads": 377,
+      "updated": "2026-12-20",
+      "priceType": "free",
+      "price": 0,
+      "tagline": "야간 네온 트랙을 달리는 PC 레이싱",
+      "description": "네온빛으로 빛나는 야간 트랙 24개를 달리는 PC 전용 아케이드 레이서. 키보드·게임패드를 지원하고 최고 기록 리플레이를 저장한다. 현재는 카탈로그 예시 항목이다.",
+      "tags": [
+        "레이싱",
+        "네온",
+        "아케이드",
+        "PC"
+      ],
+      "downloadUrl": "placeholder://neon-racer",
+      "installNote": "PC 전용 예시 템플릿입니다. 실제 설치 파일과 설치 주소는 아직 연결 전이에요.",
+      "featured": false,
+      "demo": true,
+      "accent": [
+        "#ff86b3",
+        "#63b3ff"
+      ]
+    },
+    {
+      "id": "ai-voice-studio",
+      "title": "AI 보이스 스튜디오",
+      "emoji": "🎤",
+      "platform": "both",
+      "category": "music",
+      "version": "2.1.0",
+      "size": "22 MB",
+      "downloads": 1105,
+      "updated": "2026-12-27",
+      "priceType": "free",
+      "price": 0,
+      "tagline": "목소리를 넣어 노래를 만들고 다듬는 AI 보컬 스튜디오",
+      "description": "가이드 멜로디를 넣고 목소리 톤을 고르면 AI가 보컬 트랙을 만들어 주는 노래 앱. 피치 보정과 화음 쌓기, WAV 내보내기를 지원하며 PC와 모바일에서 같은 프로젝트를 이어서 쓴다. 현재는 카탈로그 예시 항목이다.",
+      "tags": [
+        "AI 보컬",
+        "노래 만들기",
+        "작곡",
+        "음악"
+      ],
+      "downloadUrl": "placeholder://ai-voice-studio",
+      "installNote": "PC·모바일 공용 예시 템플릿입니다. 실제 앱 파일과 설치 주소는 아직 연결 전이에요.",
+      "featured": true,
+      "demo": true,
+      "accent": [
+        "#b592ff",
+        "#4de3c1"
+      ]
+    },
+    {
+      "id": "beatmaker-mini",
+      "title": "비트메이커 미니",
+      "emoji": "🎛️",
+      "platform": "mobile",
+      "category": "music",
+      "version": "1.0.3",
+      "size": "11 MB",
+      "downloads": 864,
+      "updated": "2026-12-25",
+      "priceType": "free",
+      "price": 0,
+      "tagline": "손끝으로 비트를 찍는 4×4 패드 음악 앱",
+      "description": "16개 패드를 두드려 루프를 쌓고 드럼·베이스·신스를 얹는 모바일 비트메이커. 녹음한 루프를 MP3로 바로 내보낸다. 현재는 카탈로그 예시 항목이다.",
+      "tags": [
+        "비트",
+        "드럼 패드",
+        "루프",
+        "음악"
+      ],
+      "downloadUrl": "placeholder://beatmaker-mini",
+      "installNote": "모바일 전용 예시 템플릿입니다. 실제 앱 파일과 설치 주소는 아직 연결 전이에요.",
+      "featured": false,
+      "demo": true,
+      "accent": [
+        "#4de3c1",
+        "#63b3ff"
+      ]
+    },
+    {
+      "id": "rock-synth",
+      "title": "락 신디사이저",
+      "emoji": "🎸",
+      "platform": "pc",
+      "category": "music",
+      "version": "1.3.0",
+      "size": "35 MB",
+      "downloads": 433,
+      "updated": "2026-12-24",
+      "priceType": "free",
+      "price": 0,
+      "tagline": "시크한 락 기타 톤을 만드는 PC 신디사이저",
+      "description": "디스토션 기타와 신스 리드를 조합해 락 사운드를 만드는 PC 전용 신디사이저. MIDI 키보드 입력과 프리셋 80종, 오디오 트랙 녹음을 지원한다. 현재는 카탈로그 예시 항목이다.",
+      "tags": [
+        "락",
+        "신디사이저",
+        "기타 톤",
+        "PC"
+      ],
+      "downloadUrl": "placeholder://rock-synth",
+      "installNote": "PC 전용 예시 템플릿입니다. 실제 설치 파일과 설치 주소는 아직 연결 전이에요.",
+      "featured": false,
+      "demo": true,
+      "accent": [
+        "#ff86b3",
+        "#b592ff"
+      ]
+    },
+    {
+      "id": "lyric-maker-ai",
+      "title": "가사 메이커 AI",
+      "emoji": "✍️",
+      "platform": "mobile",
+      "category": "music",
+      "version": "0.7.0",
+      "size": "7.4 MB",
+      "downloads": 318,
+      "updated": "2026-12-23",
+      "priceType": "free",
+      "price": 0,
+      "tagline": "주제만 넣으면 가사 초안을 써 주는 모바일 노트",
+      "description": "노래 주제와 분위기를 고르면 AI가 절·후렴 구조에 맞춘 가사 초안을 써 주는 모바일 앱. 마음에 드는 줄을 모아 붙이고 리듬감을 표시할 수 있다. 현재는 카탈로그 예시 항목이다.",
+      "tags": [
+        "가사",
+        "작사",
+        "AI 글쓰기",
+        "음악"
+      ],
+      "downloadUrl": "placeholder://lyric-maker-ai",
+      "installNote": "모바일 전용 예시 템플릿입니다. 실제 앱 파일과 설치 주소는 아직 연결 전이에요.",
+      "featured": false,
+      "demo": true,
+      "accent": [
+        "#63b3ff",
+        "#4de3c1"
+      ]
+    },
+    {
+      "id": "midi-loop-lab",
+      "title": "미디 루프 랩",
+      "emoji": "🎹",
+      "platform": "pc",
+      "category": "music",
+      "version": "1.1.0",
+      "size": "19 MB",
+      "downloads": 276,
+      "updated": "2026-12-21",
+      "priceType": "free",
+      "price": 0,
+      "tagline": "미디 루프를 그리고 붙이는 무료 작곡 메모장",
+      "description": "피아노 롤에 음을 찍어 8마디 루프를 만들고 이어 붙이는 PC용 작곡 메모장. MIDI 파일 가져오기·내보내기와 템포 맞추기를 지원한다. 현재는 카탈로그 예시 항목이다.",
+      "tags": [
+        "MIDI",
+        "작곡",
+        "피아노 롤",
+        "무료"
+      ],
+      "downloadUrl": "placeholder://midi-loop-lab",
+      "installNote": "PC 전용 예시 템플릿입니다. 실제 설치 파일과 설치 주소는 아직 연결 전이에요.",
+      "featured": false,
+      "demo": true,
+      "accent": [
+        "#b592ff",
+        "#63b3ff"
+      ]
+    },
+    {
+      "id": "webtoon-atelier",
+      "title": "AI 웹툰 아틀리에",
+      "emoji": "🖌️",
+      "platform": "both",
+      "category": "story",
+      "subTag": "AI 웹툰",
+      "version": "1.5.0",
+      "size": "26 MB",
+      "downloads": 782,
+      "updated": "2026-12-27",
+      "priceType": "free",
+      "price": 0,
+      "tagline": "컷 나누기부터 채색까지, 세로 웹툰 제작 스튜디오",
+      "description": "스토리보드를 세로 컷으로 나누고 AI로 배경·채색을 채워 주는 웹툰 제작 앱. 캐릭터 설정 카드와 대사 말풍선, 연재 회차별 폴더 관리가 들어 있다. PC와 모바일에서 같은 작품을 이어서 편집할 수 있다. 현재는 카탈로그 예시 항목이다.",
+      "tags": [
+        "AI 웹툰",
+        "웹툰 제작",
+        "스토리보드",
+        "채색"
+      ],
+      "downloadUrl": "placeholder://webtoon-atelier",
+      "installNote": "PC·모바일 공용 예시 템플릿입니다. 실제 앱 파일과 설치 주소는 아직 연결 전이에요.",
+      "featured": true,
+      "demo": true,
+      "accent": [
+        "#ff86b3",
+        "#b592ff"
+      ]
+    },
+    {
+      "id": "night-library",
+      "title": "밤의 서재 · AI 소설",
+      "emoji": "🌙",
+      "platform": "mobile",
+      "category": "story",
+      "subTag": "AI 소설",
+      "version": "1.0.2",
+      "size": "9.1 MB",
+      "downloads": 640,
+      "updated": "2026-12-26",
+      "priceType": "free",
+      "price": 0,
+      "tagline": "짧은 밤 이야기를 읽고 이어 쓰는 모바일 소설 앱",
+      "description": "매일 밤 새로운 장르의 짧은 소설을 골라 읽고, 다음 장을 AI와 함께 이어 쓸 수 있는 모바일 독서·창작 앱. 밤 색 테마와 글자 크기 조절, 서재 보관함이 있다. 현재는 카탈로그 예시 항목이다.",
+      "tags": [
+        "AI 소설",
+        "독서",
+        "이어쓰기",
+        "야간 모드"
+      ],
+      "downloadUrl": "placeholder://night-library",
+      "installNote": "모바일 전용 예시 템플릿입니다. 실제 앱 파일과 설치 주소는 아직 연결 전이에요.",
+      "featured": false,
+      "demo": true,
+      "accent": [
+        "#63b3ff",
+        "#7c5cff"
+      ]
+    },
+    {
+      "id": "comic-canvas-ai",
+      "title": "코믹 캔버스 AI",
+      "emoji": "🗯️",
+      "platform": "pc",
+      "category": "story",
+      "subTag": "AI 만화",
+      "version": "1.2.0",
+      "size": "31 MB",
+      "downloads": 395,
+      "updated": "2026-12-24",
+      "priceType": "free",
+      "price": 0,
+      "tagline": "칸 만화 원고를 빠르게 채우는 PC 만화 스튜디오",
+      "description": "가로·세로 칸 만화 원고지를 펼치고 AI로 인물 포즈와 효과선을 채워 주는 PC 전용 만화 제작 툴. 레이어와 말풍선 자동 정렬, PNG·PDF 내보내기를 지원한다. 현재는 카탈로그 예시 항목이다.",
+      "tags": [
+        "AI 만화",
+        "칸 만화",
+        "콘티",
+        "PC"
+      ],
+      "downloadUrl": "placeholder://comic-canvas-ai",
+      "installNote": "PC 전용 예시 템플릿입니다. 실제 설치 파일과 설치 주소는 아직 연결 전이에요.",
+      "featured": false,
+      "demo": true,
+      "accent": [
+        "#ffcf6b",
+        "#ff86b3"
+      ]
+    },
+    {
+      "id": "webtoon-storyboard",
+      "title": "웹툰 스토리 보드",
+      "emoji": "📋",
+      "platform": "pc",
+      "category": "story",
+      "subTag": "AI 웹툰",
+      "version": "0.9.0",
+      "size": "15 MB",
+      "downloads": 260,
+      "updated": "2026-12-22",
+      "priceType": "free",
+      "price": 0,
+      "tagline": "회차별 컷 구성과 대사를 정리하는 무료 콘티 보드",
+      "description": "웹툰 한 회차의 컷을 카드로 늘어놓고 장면·대사·연출 메모를 정리하는 PC용 콘티 보드. AI가 다음 컷 전개를 제안해 준다. 현재는 카탈로그 예시 항목이다.",
+      "tags": [
+        "AI 웹툰",
+        "콘티",
+        "스토리보드",
+        "무료"
+      ],
+      "downloadUrl": "placeholder://webtoon-storyboard",
+      "installNote": "PC 전용 예시 템플릿입니다. 실제 설치 파일과 설치 주소는 아직 연결 전이에요.",
+      "featured": false,
+      "demo": true,
+      "accent": [
+        "#4de3c1",
+        "#63b3ff"
+      ]
+    },
+    {
+      "id": "novel-continue-ai",
+      "title": "소설 이어쓰기 AI",
+      "emoji": "📖",
+      "platform": "mobile",
+      "category": "story",
+      "subTag": "AI 소설",
+      "version": "1.1.0",
+      "size": "8.6 MB",
+      "downloads": 214,
+      "updated": "2026-12-25",
+      "priceType": "free",
+      "price": 0,
+      "tagline": "내가 쓴 문장의 다음 장을 제안받는 모바일 소설 앱",
+      "description": "쓰던 소설의 마지막 문단을 넣으면 AI가 세 가지 다음 전개를 제안해 주는 모바일 집필 앱. 등장인물 메모와 장르별 문체 프리셋을 저장할 수 있다. 현재는 카탈로그 예시 항목이다.",
+      "tags": [
+        "AI 소설",
+        "집필",
+        "이어쓰기",
+        "문체"
+      ],
+      "downloadUrl": "placeholder://novel-continue-ai",
+      "installNote": "모바일 전용 예시 템플릿입니다. 실제 앱 파일과 설치 주소는 아직 연결 전이에요.",
+      "featured": false,
+      "demo": true,
+      "accent": [
+        "#b592ff",
+        "#ffcf6b"
+      ]
+    },
+    {
+      "id": "ai-chat-hub",
+      "title": "AI 채팅 허브",
+      "emoji": "💬",
+      "platform": "both",
+      "category": "ai",
+      "version": "0.8.0",
+      "size": "18 MB",
+      "downloads": 870,
+      "updated": "2026-12-27",
+      "priceType": "free",
+      "price": 0,
+      "tagline": "여러 AI 모델을 한 창에서 나눠 쓰는 채팅 앱",
+      "description": "여러 AI 모델과의 대화를 한 곳에서 나눠 보고, 대화별 폴더와 즐겨찾기 답변을 모아 두는 채팅 앱의 예시 템플릿. PC와 모바일에서 같은 레이아웃으로 쓸 수 있게 설계했다. 현재는 카탈로그 예시 항목이다.",
+      "tags": [
+        "AI 채팅",
+        "챗봇",
+        "멀티 모델",
+        "생산성"
+      ],
+      "downloadUrl": "placeholder://ai-chat-hub",
+      "installNote": "PC·모바일 공용 예시 템플릿입니다. 실제 앱 파일과 설치 주소는 아직 연결 전이에요.",
+      "featured": true,
+      "demo": true,
+      "accent": [
+        "#38d9c8",
+        "#b78cff"
+      ]
+    },
+    {
+      "id": "tarot",
+      "title": "타로 카드 뽑기",
+      "emoji": "🔮",
+      "platform": "mobile",
+      "category": "enter",
+      "version": "1.0.0",
+      "size": "89 KB",
+      "downloads": 612,
+      "updated": "2026-12-24",
+      "priceType": "free",
+      "price": 0,
+      "tagline": "22장 메이저 아르카나를 직접 뽑아 보는 3카드 타로",
+      "description": "부채꼴로 펼친 22장의 메이저 아르카나 중 3장을 골라 과거·현재·미래로 뒤집어 보는 모바일 타로 앱. 카드마다 고유 일러스트와 역방향 해석, 종합 한마디가 있고 최근 20회 기록을 저장한다.",
+      "tags": [
+        "타로",
+        "운세",
+        "AI 해석",
+        "엔터테인먼트"
+      ],
+      "downloadUrl": "placeholder://tarot",
+      "installNote": "모바일 전용 앱입니다. 세로 화면에 맞춰 만들었고, 지금은 자리표시자 링크예요. apps.json의 downloadUrl을 실제 앱 주소로 바꾸면 모바일에서 바로 설치됩니다.",
+      "featured": true,
+      "demo": false,
+      "accent": [
+        "#b78cff",
+        "#ff7ac8"
+      ]
+    },
+    {
+      "id": "ai-prompt-studio",
+      "title": "AI 프롬프트 스튜디오",
+      "emoji": "✨",
+      "platform": "pc",
+      "category": "ai",
+      "version": "0.5.0",
+      "size": "24 MB",
+      "downloads": 521,
+      "updated": "2026-12-25",
+      "priceType": "free",
+      "price": 0,
+      "tagline": "프롬프트를 조립하고 비교·저장하는 PC 작업대",
+      "description": "역할·맥락·출력 형식을 카드로 조립해 프롬프트를 만들고, 버전별로 비교·저장하는 PC용 AI 툴의 예시 템플릿. 폴더별로 프롬프트를 정리해 복사할 수 있다. 현재는 카탈로그 예시 항목이다.",
+      "tags": [
+        "프롬프트",
+        "AI 툴",
+        "생산성",
+        "데스크톱"
+      ],
+      "downloadUrl": "placeholder://ai-prompt-studio",
+      "installNote": "PC 전용 예시 템플릿입니다. 실제 설치 파일과 설치 주소는 아직 연결 전이에요.",
+      "featured": false,
+      "demo": true,
+      "accent": [
+        "#a78bfa",
+        "#5aa7ff"
+      ]
+    },
+    {
+      "id": "ai-translate-note",
+      "title": "AI 번역 메모",
+      "emoji": "🌐",
+      "platform": "mobile",
+      "category": "util",
+      "version": "1.0.1",
+      "size": "10 MB",
+      "downloads": 201,
+      "updated": "2026-12-23",
+      "priceType": "free",
+      "price": 0,
+      "tagline": "메모를 쓰면 바로 여러 언어로 번역해 주는 모바일 유틸",
+      "description": "짧은 메모를 입력하면 영어·일본어·중국어로 나란히 번역해 주는 모바일 메모 유틸. 문장별로 비교하고 원문과 함께 저장할 수 있다. 현재는 카탈로그 예시 항목이다.",
+      "tags": [
+        "번역",
+        "메모",
+        "AI",
+        "모바일"
+      ],
+      "downloadUrl": "placeholder://ai-translate-note",
+      "installNote": "모바일 전용 예시 템플릿입니다. 실제 앱 파일과 설치 주소는 아직 연결 전이에요.",
+      "featured": false,
+      "demo": true,
+      "accent": [
+        "#63b3ff",
+        "#4de3c1"
+      ]
+    },
+    {
+      "id": "ai-paper-reader",
+      "title": "AI 논문 리더",
+      "emoji": "📄",
+      "platform": "pc",
+      "category": "ai",
+      "version": "0.6.0",
+      "size": "28 MB",
+      "downloads": 188,
+      "updated": "2026-12-21",
+      "priceType": "free",
+      "price": 0,
+      "tagline": "긴 논문을 세 줄 요약과 질문으로 읽는 PC 리더",
+      "description": "PDF 논문을 불러와 핵심 요약·용어 설명·예상 질문을 곁들여 읽는 PC용 AI 리더. 문단별 하이라이트와 인용 목록을 내보낼 수 있다. 현재는 카탈로그 예시 항목이다.",
+      "tags": [
+        "논문",
+        "요약",
+        "PDF",
+        "PC"
+      ],
+      "downloadUrl": "placeholder://ai-paper-reader",
+      "installNote": "PC 전용 예시 템플릿입니다. 실제 설치 파일과 설치 주소는 아직 연결 전이에요.",
+      "featured": false,
+      "demo": true,
+      "accent": [
+        "#b592ff",
+        "#63b3ff"
+      ]
+    },
+    {
+      "id": "ai-voice-note",
+      "title": "AI 보이스 노트",
+      "emoji": "🎙️",
+      "platform": "mobile",
+      "category": "util",
+      "version": "0.3.0",
+      "size": "8.2 MB",
+      "downloads": 143,
+      "updated": "2026-12-26",
+      "priceType": "free",
+      "price": 0,
+      "tagline": "말로 남긴 메모를 AI가 요약·정리해 주는 예시 앱",
+      "description": "녹음한 음성을 받아 적고 핵심만 세 줄로 요약해 주는 모바일 음성 메모 유틸의 예시 템플릿. 할 일·일정·아이디어를 자동으로 구분해 보여 준다. 현재는 카탈로그 예시 항목이다.",
+      "tags": [
+        "음성 메모",
+        "요약",
+        "AI",
+        "생산성"
+      ],
+      "downloadUrl": "placeholder://ai-voice-note",
+      "installNote": "모바일 전용 예시 템플릿입니다. 실제 앱 파일과 설치 주소는 아직 연결 전이에요.",
+      "featured": false,
+      "demo": true,
+      "accent": [
+        "#5aa7ff",
+        "#7c5cff"
+      ]
+    },
+    {
+      "id": "ai-song-test-100",
+      "title": "AI 노래 메이커 (₩100 테스트)",
+      "emoji": "🎶",
+      "platform": "both",
+      "category": "music",
+      "version": "1.0.0",
+      "size": "12 MB",
+      "downloads": 950,
+      "updated": "2026-12-27",
+      "priceType": "paid",
+      "price": 100,
+      "tagline": "₩100 결제·설치 흐름을 시험하는 유료 AI 노래 앱 예시",
+      "description": "결제·설치 흐름 테스트용 100원 유료 AI 노래 앱 예시입니다. 나중에 실제 앱·가격·PG 결제만 연결하면 바로 쓸 수 있어요.",
+      "tags": [
+        "AI 노래",
+        "노래 만들기",
+        "유료 테스트",
+        "음악"
+      ],
+      "downloadUrl": "placeholder://ai-song-test-100",
+      "installNote": "PC·모바일 공용 예시 템플릿입니다. 지금은 자리표시자 링크이고 결제(PG)도 아직 연동 전이라, 구매 버튼을 누르면 「결제 연동 예정」 안내만 뜹니다. 실제 앱과 결제를 연결하면 바로 쓸 수 있어요.",
+      "featured": true,
+      "demo": true,
+      "accent": [
+        "#ffcf6b",
+        "#ff86b3"
+      ]
+    }
+  ]
+}
