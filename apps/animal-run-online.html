@@ -5090,7 +5090,18 @@ window.AR_ONLINE_CONFIG = {
   function bootGame() {
     if (window.__AR_GAME_STARTED__) return;
     var src = document.getElementById('ar-game-src');
-    if (!src) return;
+    if (!src) {
+      /* 자동 로그인(startLocalBoot → finishSignedIn)은 이 스크립트가 문서 파싱 중에 실행되면서 바로 bootGame()을 부른다.
+         그 시점에는 게임 본체 <script id="ar-game-src"> 가 아직 파싱되지 않아 여기서 바로 돌아가 버리므로,
+         문서 파싱이 끝난(DOMContentLoaded) 뒤에 한 번 더 부팅한다. (없으면 자동 로그인 직후 게임이 시작되지 않아 플레이 불가) */
+      if (!window.__AR_BOOT_RETRY__) {
+        window.__AR_BOOT_RETRY__ = true;
+        var retryBoot = function () { window.__AR_BOOT_RETRY__ = false; bootGame(); };
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', retryBoot);
+        else setTimeout(retryBoot, 0);
+      }
+      return;
+    }
     window.__AR_GAME_STARTED__ = true;
     gameBootedFor = state.username;
     var code = src.textContent || '';

@@ -1,13 +1,14 @@
-/* AI 스토어 서비스 워커 (#4254 — PWA 「홈 화면에 설치」 · #4453 v2 캐시 강제 갱신)
+/* AI 스토어 서비스 워커 (#4254 — PWA 「홈 화면에 설치」 · #4453 v2 · #4454 v3 캐시 강제 갱신)
  *
  * - http/https 호스팅에서만 등록된다 (file:// 에서는 브라우저가 서비스 워커를 지원하지 않음).
  * - 앱 셸(index.html·apps.json·manifest·아이콘)을 캐시해 두었다가 오프라인일 때만 보여 준다.
  * - 평소에는 네트워크 우선(network-first)이고, fetch 에 cache:'no-store' 를 붙여 GitHub Pages 의
  *   HTTP 캐시(max-age=600)가 막 배포된 새 index.html 을 가로막지 못하게 한다.
- * - v1 → v2: activate 에서 옛 v1 캐시(이름이 다른 모든 캐시)를 지워 모바일 브라우저가 구버전을 물고 있지 않게 강제 갱신.
+ * - v1 → v2 → v3: activate 에서 옛 캐시(이름이 다른 모든 캐시)를 지워 모바일 브라우저가 구버전을 물고 있지 않게 강제 갱신.
+ *   (v3: #4454 상단 헤더 정적 배치 + 자동 로그인 시 게임 부팅(bootGame) 수정 반영)
  * - 게임 데이터는 서비스 워커가 건드리지 않는다.
  */
-var CACHE_NAME = 'ai-store-shell-v2';
+var CACHE_NAME = 'ai-store-shell-v3';
 var SHELL_FILES = [
   './index.html',
   './apps.json',
