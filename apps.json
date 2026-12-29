@@ -3,7 +3,7 @@
   "store": {
     "name": "AI 스토어",
     "tagline": "AI로 만든 앱을 한곳에서",
-    "updatedAt": "2026-12-28",
+    "updatedAt": "2026-12-29",
     "siteUrl": "https://aistore-play.github.io/ai-store/",
     "siteUrlStatus": "live",
     "apk": {
@@ -47,35 +47,6 @@
       "accent": [
         "#34e3b0",
         "#5aa7ff"
-      ]
-    },
-    {
-      "id": "oz-academy",
-      "title": "오즈의 마법 학원 (데이터팩)",
-      "emoji": "🧙",
-      "platform": "pc",
-      "category": "game",
-      "version": "1.0.0",
-      "size": "32 KB",
-      "downloads": 208,
-      "updated": "2026-12-24",
-      "priceType": "free",
-      "price": 0,
-      "tagline": "마인크래프트 자바 에디션 1.21 마법 학원 데이터팩",
-      "description": "에메랄드 마법 지팡이와 비행 빗자루, 루비 슬리퍼로 학원을 누비는 마인크래프트 자바 에디션 1.21~1.21.1용 데이터팩+리소스팩. 주문 5종, 노란 벽돌길, 서쪽 마녀 보스전이 들어 있다. 설치하려면 자바 에디션 1.21 환경이 필요하다.",
-      "tags": [
-        "마인크래프트",
-        "데이터팩",
-        "마법",
-        "보스전"
-      ],
-      "downloadUrl": "placeholder://oz-academy-datapack",
-      "installNote": "PC 전용(마인크래프트 자바 에디션)입니다. 지금은 자리표시자 링크이며, 실제로는 saves/<월드>/datapacks 폴더에 .zip을 넣고 /reload 후 /function oz:start 를 입력하면 시작됩니다.",
-      "featured": true,
-      "demo": false,
-      "accent": [
-        "#8ce66b",
-        "#2fc4b2"
       ]
     },
     {
