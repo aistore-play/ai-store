@@ -658,15 +658,17 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 .app.pc-away .hud{visibility:visible;opacity:1}
 /* ---------- v2.2.2 — 15초 원테이크(교복 16:9): 1280×720 영상은 center center (v2.2.4에서 교복 영상 최종 v5로 갱신) ---------- */
 .pc-video[data-outfit="uniform"]{object-fit:cover;object-position:center center}
-.pc-wait{position:absolute;inset:0;z-index:28;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#070a1e;padding:24px}
+/* ---------- v2.2.5 — 문 열고 닫기 원샷 전환(luna-door-exit / luna-door-enter · v5 걷기 루프와 독립) ---------- */
+.pc-door-video{position:absolute;inset:0;z-index:7;width:100%;height:100%;object-fit:cover;object-position:center center;background:#070914;opacity:0;pointer-events:none}
+.app.door-on .pc-door-video{opacity:1}
+.app.pc-away .pc-door-video{display:none !important}
+.pc-wait{position:absolute;inset:0;z-index:28;display:flex;flex-direction:column;align-items:center;justify-content:space-between;overflow:hidden;background:#070a1e url("luna-empty-room.jpg") center center/cover no-repeat;padding:26px 24px 30px}
 .pc-wait[hidden]{display:none}
-.pc-wait-bg{position:absolute;inset:-4%;background:url("room-bg.webp") 40% 45%/cover no-repeat;filter:brightness(.42) saturate(.85) blur(2px);opacity:.62;pointer-events:none}
-.pc-wait-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 34%, rgba(27,35,80,.5) 0%, rgba(10,14,40,.8) 48%, rgba(7,10,30,.94) 100%)}
+.pc-wait-pill{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;border:1px solid rgba(243,217,153,.4);background:rgba(8,11,28,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:13px;font-weight:700;letter-spacing:.03em;color:#f6eedb;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.pc-wait-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:#f3d999;box-shadow:0 0 10px rgba(243,217,153,.85)}
 .pc-wait-inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;max-width:620px}
-.pc-wait-moon{font-size:58px;line-height:1;color:#f3d999;text-shadow:0 0 32px rgba(243,201,120,.55)}
-.pc-wait-title{margin:0;font-family:var(--serif);font-weight:500;font-size:30px;letter-spacing:.04em;color:#f8f0dc;text-shadow:0 2px 18px rgba(4,6,22,.9);word-break:keep-all}
-.pc-wait-sub{margin:0;font-size:15px;line-height:1.6;color:rgba(244,236,216,.74);word-break:keep-all}
-.pc-wait-back{margin-top:8px;height:48px;padding:0 26px;border-radius:999px;border:1px solid rgba(243,217,153,.7);background:linear-gradient(180deg,#f6dfa4 0%, #ddb56b 52%, #bd9049 100%);color:#241708;font-size:15px;font-weight:800;letter-spacing:.03em;box-shadow:0 10px 26px rgba(0,0,0,.42)}
+.pc-wait-sub{margin:0;font-size:14px;line-height:1.6;color:rgba(244,236,216,.82);text-shadow:0 1px 10px rgba(4,6,22,.85);word-break:keep-all}
+.pc-wait-back{height:48px;padding:0 26px;border-radius:999px;border:1px solid rgba(243,217,153,.7);background:linear-gradient(180deg,#f6dfa4 0%, #ddb56b 52%, #bd9049 100%);color:#241708;font-size:15px;font-weight:800;letter-spacing:.03em;box-shadow:0 10px 26px rgba(0,0,0,.42)}
 .pc-wait-back:active{transform:scale(.97)}
 #syncSec[hidden]{display:none}
 .sync-status{margin:0 0 8px;font-size:12.5px;line-height:1.45;color:rgba(244,236,216,.78);word-break:keep-all}
@@ -745,8 +747,10 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
   <div class="vignette" aria-hidden="true"></div>
   <div class="sleep-dim" aria-hidden="true"></div>
 
-  <!-- v2.2.4 — PC 영상 룸: 교복은 최종 v5 1280×720·15초 원테이크(무음·무한 반복 · 16:9 커버 center center), 잠옷·사복은 720×1280·19.4초 풀룸 투어 -->
+  <!-- v2.2.5 — PC 영상 룸: 교복은 최종 v5 1280×720·15초 원테이크(무음·무한 반복 · 16:9 커버 center center), 잠옷·사복은 720×1280·19.4초 풀룸 투어 -->
   <video id="pcVideo" class="pc-video" muted loop playsinline autoplay preload="auto" aria-label="달빛 방을 걷고 있는 루나"></video>
+  <!-- v2.2.5 — 문 열고 닫기 원샷 전환 영상(무한 반복 아님 · 무음) · v5 걷기 루프 위에 겹쳐 1회 재생 -->
+  <video id="pcDoorVideo" class="pc-door-video" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
   <div class="pc-video-vig" aria-hidden="true"></div>
 
   <!-- 루나 -->
@@ -851,13 +855,11 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
     </div>
   </div>
 
-  <!-- v2.2.0 — 루나가 폰 방에 놀러 간 동안의 조용한 달빛 대기 화면 -->
+  <!-- v2.2.5 — 루나가 폰 방에 있는 동안: 문이 닫힌 빈 달빛 방(마지막 프레임) + 조용한 알약 배지 + 불러오기 버튼 -->
   <section class="pc-wait" id="pcWait" aria-live="polite" hidden>
-    <div class="pc-wait-bg" aria-hidden="true"></div>
+    <span class="pc-wait-pill" id="pcWaitPill">폰 방에 있어요</span>
     <div class="pc-wait-inner">
-      <div class="pc-wait-moon" aria-hidden="true">☾</div>
-      <h2 class="pc-wait-title">루나가 폰 방에 놀러 갔어요 🌙</h2>
-      <p class="pc-wait-sub">폰 방에서 루나가 놀고 있어요.<br>다시 PC로 돌아오면 문을 열고 맞아 줄게요.</p>
+      <p class="pc-wait-sub">루나가 폰 방에서 놀고 있어요.<br>다시 불러오면 문을 열고 들어와요.</p>
       <button class="pc-wait-back" id="btnWaitBack" type="button">PC로 불러오기</button>
     </div>
   </section>
@@ -1840,6 +1842,7 @@ function syncLoadLocalState(){
     syncState.updated_at = String(o.updated_at||'');
   }
   lunaAway = sharedIsAway(syncState.location);
+  setDoorPhase(lunaAway ? 'away' : 'home'); /* v2.2.5 — 시작 시에는 컷신 없이 현재 상태 그대로 */
 }
 function sharedIsAway(loc){
   return SYNC_PLATFORM==='phone' ? (loc==='pc') : (loc==='phone');
@@ -1861,7 +1864,7 @@ function setSyncBusy(b){
   var els=[syncSignIn, syncSignUp, syncPairBtn, syncMoveBtn];
   for(var i=0;i<els.length;i++){
     var el=els[i]; if(!el) continue;
-    el.disabled=!!b || (el===syncMoveBtn && !!lunaAway);
+    el.disabled=!!b || (el===syncMoveBtn && (!!lunaAway || (typeof doorBusy==='function' && doorBusy())));
   }
   if(syncSignIn) syncSignIn.textContent=b?'처리 중…':'로그인';
   if(syncSignUp) syncSignUp.textContent=b?'처리 중…':'회원가입';
@@ -1880,7 +1883,7 @@ function refreshSyncUI(){
   if(syncMoveBtn){
     syncMoveBtn.textContent = moveLabel;
     syncMoveBtn.hidden = !(signed && paired);
-    syncMoveBtn.disabled = !!lunaAway;
+    syncMoveBtn.disabled = !!lunaAway || (typeof doorBusy==='function' && doorBusy());
   }
   if(btnWaitBack){ btnWaitBack.textContent = SYNC_PLATFORM==='phone' ? '폰으로 불러오기' : 'PC로 불러오기'; }
   if(signed && syncStatus){
@@ -1928,7 +1931,10 @@ function syncMergeWrite(patch){
         syncState.phone_paired=next.phone_paired; syncState.pc_paired=next.pc_paired; syncState.updated_at=next.updated_at;
         syncPersistState();
         var away=sharedIsAway(next.location);
-        if(away!==lunaAway) applyAway(away, { silent:true });
+        if(away!==lunaAway && !(typeof doorBusy==='function' && doorBusy())){
+          if(typeof requestDoorAway==='function' && typeof doorCutsceneOK==='function' && doorCutsceneOK()) requestDoorAway(away, { silent:true });
+          else applyAway(away, { silent:true });
+        }
         refreshSyncUI();
       }
       return ok;
@@ -1952,7 +1958,16 @@ function applyRemote(d, initial){
     sync.applyingRemote=false;
   }
   var away=sharedIsAway(loc);
-  if(away!==lunaAway) applyAway(away, { silent: !!initial });
+  if(away!==lunaAway){
+    /* v2.2.5 — 원격 위치 변경: 문 열고 나가기/들어오기 원샷 컷신을 거쳐 전환 (중복 트리거는 무시) */
+    if(initial || !(typeof doorCutsceneOK==='function' && doorCutsceneOK()) || (typeof doorBusy==='function' && doorBusy())){
+      if(!(typeof doorBusy==='function' && doorBusy())) applyAway(away, { silent: !!initial });
+    } else if(away){
+      startDoorExit({ silent:false });
+    } else {
+      startDoorEnter({ silent:false });
+    }
+  }
   refreshSyncUI();
 }
 
@@ -1960,6 +1975,7 @@ function applyAway(away, opts){
   opts=opts||{};
   var was=lunaAway;
   lunaAway=!!away;
+  setDoorPhase(lunaAway ? 'away' : 'home'); /* v2.2.5 — 컷신이 끝난 뒤의 안정 상태 */
   syncState.location = lunaAway
     ? (SYNC_PLATFORM==='phone' ? 'pc' : 'phone')
     : (SYNC_PLATFORM==='phone' ? 'phone' : 'pc');
@@ -2047,17 +2063,15 @@ function syncPairFn(){
 }
 function syncMoveFn(){
   if(!sync.session || !syncIsPaired()){ setSyncStatus('먼저 PC와 모바일을 연결해 줘.', 'err'); return; }
-  if(lunaAway) return;
-  applyAway(true, {});
+  if(lunaAway || doorBusy()) return; /* v2.2.5 — 중복 탭·전환 중 무시 */
   if(typeof closeDrawer==='function'){ try{ closeDrawer(); }catch(e){} }
-  syncMergeWrite({ location: syncState.location }).then(function(ok){
-    if(!ok) setSyncStatus('이동 상태를 저장하지 못했어. 잠시 뒤 다시 해 줘.', 'err');
-  });
+  /* v2.2.5 — v5 걷기 루프에서 문 앞으로 → 문 열고 나가기 → 다 끝나면 Supabase location 확정 */
+  startDoorExit({ silent:false, commit:true });
 }
 function syncCallBackFn(){
-  if(!lunaAway) return;
-  applyAway(false, { fromUser:true });
-  if(sync.session && syncIsPaired()) syncMergeWrite({ location: syncState.location });
+  if(!lunaAway || doorBusy()) return; /* v2.2.5 — away 상태에서만 · 전환 중 무시 */
+  /* v2.2.5 — 문 열고 들어오기 → v5 t=0부터 → 다 끝나면 Supabase location 확정 */
+  startDoorEnter({ silent:false, commit:true, fromUser:true });
 }
 var syncOutfitTimer=0;
 function syncPushOutfit(outfit){
@@ -2122,7 +2136,11 @@ function syncInit(){
     if(state.entered && !lunaAway && app.classList.contains('video-mode')) playVideoNow();
   }
   function enterVideoRoom(){
-    if(!state.entered || lunaAway || videoFailed) return;
+    if(!state.entered || videoFailed) return;
+    if(lunaAway || doorPhase==='away'){ /* v2.2.5 — 상대 방에 있는 중에 방문을 열면 빈 방 + 알약 배지 */
+      if(typeof updateAwayUI==='function') updateAwayUI();
+      return;
+    }
     app.classList.add('video-mode');
     app.classList.remove('pc-away');
     if(hintEl) hintEl.textContent='영상을 누르면 루나가 목소리로 대답해';
@@ -2133,29 +2151,35 @@ function syncInit(){
     Object.keys(bgm).forEach(function(k){ var a=bgm[k]; fadeAudio(a, 0, 260, function(){ try{ a.pause(); }catch(e){} }); });
   }
   function updateAwayUI(){
-    var wait=!!lunaAway && state.entered;
+    /* v2.2.5 — away 상태(문 닫힌 빈 방 + 알약 배지)는 doorPhase==='away'일 때만 보인다.
+       returning_to_door / exiting / entering 동안에는 컷신 영상이 같은 Surface를 차지한다. */
+    var awayView = (doorPhase==='away');
+    var wait=!!awayView && state.entered;
     if(pcWait) pcWait.hidden = !wait;
-    app.classList.toggle('pc-away', !!lunaAway);
-    if(lunaAway){
-      app.classList.remove('video-mode');
+    app.classList.toggle('pc-away', !!awayView);
+    if(awayView){
+      app.classList.remove('video-mode','door-on');
       try{ pcVideo.pause(); }catch(e){}
       bgmSilence();
-    } else if(state.entered){
+    } else if(state.entered && doorPhase==='home'){
       if(!videoFailed){ app.classList.add('video-mode'); updateVideoOutfit(false); playVideoNow(); }
       if(bgmStarted && !state.bgmMuted) bgmApply(bgmGroup, 800);
     }
   }
   function onLunaReturns(opts){
     var silent=!!(opts && opts.silent);
-    if(!silent){ try{ playDoorSound('open'); }catch(e){} }
-    /* PC 방으로 돌아온 루나 — 문을 열고 영상을 처음부터 바로 재생 */
+    var viaCut=!!(opts && opts.viaDoorCutscene);
+    if(!silent && !viaCut){ try{ playDoorSound('open'); }catch(e){} }
+    /* PC 방으로 돌아온 루나 — (문 열고 들어오는 컷신 뒤) v5 걷기 루프를 t=0부터 무한 반복 */
     app.classList.remove('pc-away');
     if(pcWait) pcWait.hidden=true;
+    app.classList.remove('door-on');
     if(state.entered && !videoFailed){
       app.classList.add('video-mode');
+      try{ pcVideo.playbackRate=1; }catch(e){}
       updateVideoOutfit(true);
       playVideoNow();
-      if(!silent){
+      if(!silent && !viaCut){
         try{ doorOpen(1050); }catch(e){}
         veilFade(850).then(function(){ try{ veilDone(); }catch(e){} });
       }
@@ -2163,7 +2187,7 @@ function syncInit(){
     if(bgmStarted && !state.bgmMuted) bgmApply(bgmGroup, 900);
     if(!silent){
       toast('루나가 PC 방으로 돌아왔어 🌙');
-      if(!state.muted){ setTimeout(function(){ try{ playClip('enter'); }catch(e){} }, 420); }
+      if(!state.muted){ setTimeout(function(){ try{ playClip('enter'); }catch(e){} }, viaCut ? 120 : 420); }
     }
   }
   if(pcVideo){
@@ -2194,6 +2218,194 @@ function syncInit(){
       if(btnFullscreen) btnFullscreen.setAttribute('aria-pressed', String(!!document.fullscreenElement));
     });
   }
+
+  /* ============================================================================
+     v2.2.5 — 문 열고 닫기 전환 (v5 걷기 루프와 독립 · 원샷 · 중복 트리거 무시)
+
+     home ──(returning_to_door)──▶ exiting ──▶ away ──▶ entering ──▶ home
+
+       · home             : pcVideo(v5) 무한 반복 (교복 1280×720 · cover center center)
+       · returning_to_door: v5에서 문가(t<=0.35 || t>=14.65)가 아니면 playbackRate를 올려 문 쪽(t=0)까지
+                            빠르게 걸어가게 하고 최대 ~3초 안에 멈춘다 (안전 타임아웃 포함)
+       · exiting          : luna-door-exit.mp4 1회 재생(무음 · 비루프) → 문 닫힘 · 빈 방
+       · away             : luna-empty-room.jpg(마지막 프레임) + 「폰 방에 있어요」 알약 배지 + 불러오기 버튼
+       · entering         : luna-door-enter.mp4 1회 재생(무음 · 비루프) → 끝나면 v5를 t=0부터 무한 반복
+
+     · 로컬 「모바일 이동」은 exiting 완료 후, 「PC로 불러오기」는 entering 완료 후에 Supabase location을 확정한다.
+     · 원격 Supabase location 변경도 같은 상태 기계를 타되(commit 없음) 중복 트리거는 무시한다.
+     · 잠옷·사복(19.4초 풀룸 투어) · 영상 오류 · 방 미입장은 기존처럼 즉시 전환(폴백)한다.
+     ========================================================================== */
+  var DOOR_EXIT_SRC='luna-door-exit.mp4', DOOR_ENTER_SRC='luna-door-enter.mp4';
+  var DOOR_NEAR_START=0.35, DOOR_NEAR_END=14.65, DOOR_WALK_BACK_MAX_MS=3000, DOOR_FAILSAFE_MS=7000;
+  var doorPhase='home'; /* home | returning_to_door | exiting | away | entering */
+  var doorVideo=$('pcDoorVideo'), pcWaitPill=$('pcWaitPill');
+  var doorVideoSrc='', doorReturnTimer=0, doorFailsafe=0;
+  var doorPendingCommit=false, doorPendingSilent=false;
+
+  /* 전환 상태를 DOM(app[data-door])에도 그대로 드러낸다 (디버깅·검증용) */
+  function setDoorPhase(p){
+    doorPhase=p;
+    try{ app.dataset.door=p; }catch(e){}
+  }
+
+  function doorBusy(){ return doorPhase==='returning_to_door' || doorPhase==='exiting' || doorPhase==='entering'; }
+  function doorCutsceneOK(){ return !!(doorVideo && state.entered && !videoFailed && state.outfit==='uniform'); }
+
+  function doorSetVideo(src){
+    if(!doorVideo) return;
+    if(doorVideoSrc!==src){
+      doorVideoSrc=src;
+      try{ doorVideo.setAttribute('src', src); doorVideo.load(); }catch(e){}
+    }
+    try{ doorVideo.currentTime=0; doorVideo.playbackRate=1; }catch(e){}
+    try{ var p=doorVideo.play(); if(p && p.catch) p.catch(function(){}); }catch(e){}
+  }
+
+  /* v5에서 문 앞(t≈0)으로 빠르게 걸어가기 — 최대 ~3초, 안전 타임아웃으로 절대 멈추지 않음 */
+  function doorReturnToDoor(done){
+    var v=pcVideo;
+    if(!v || videoFailed){ done(); return; }
+    var dur=(isFinite(v.duration) && v.duration>0) ? v.duration : 15.0;
+    var t=0; try{ t=v.currentTime||0; }catch(e){}
+    if(t<=DOOR_NEAR_START || t>=DOOR_NEAR_END){
+      try{ v.pause(); v.playbackRate=1; v.currentTime=0; }catch(e){}
+      done(); return;
+    }
+    var remain=Math.max(0.1, dur - t);
+    var rate=Math.min(6.0, Math.max(2.5, remain/2.4));
+    try{ v.playbackRate=rate; }catch(e){}
+    playVideoNow();
+    var lastT=t, finished=false;
+    function cleanup(){
+      try{ v.removeEventListener('timeupdate', onTime); v.removeEventListener('ended', onEnded); }catch(e){}
+    }
+    function finish(){
+      if(finished) return; finished=true;
+      clearTimeout(doorReturnTimer); doorReturnTimer=0;
+      cleanup();
+      try{ v.playbackRate=1; v.pause(); v.currentTime=0; }catch(e){}
+      done();
+    }
+    function onTime(){
+      var now=0; try{ now=v.currentTime||0; }catch(e){}
+      /* 루프가 한 바퀴 돌아 t≈0으로 넘어왔거나 끝에 닿었으면 문 앞 */
+      if(now<=DOOR_NEAR_START || now>=dur-0.05 || (lastT>5 && now<1.5 && now<lastT)){ finish(); return; }
+      lastT=now;
+    }
+    function onEnded(){ finish(); }
+    v.addEventListener('timeupdate', onTime);
+    v.addEventListener('ended', onEnded);
+    doorReturnTimer=setTimeout(finish, DOOR_WALK_BACK_MAX_MS);
+  }
+
+  /* 떠나기: returning_to_door → exiting → away */
+  function startDoorExit(opts){
+    opts=opts||{};
+    if(doorBusy() || lunaAway || doorPhase==='away') return false; /* 중복 탭 · 전환 중 무시 */
+    if(!doorCutsceneOK()){
+      applyAway(true, { silent: !!opts.silent });
+      if(opts.commit && sync.session && syncIsPaired()) syncMergeWrite({ location: syncState.location });
+      return false;
+    }
+    doorPendingCommit=!!opts.commit;
+    doorPendingSilent=!!opts.silent;
+    setDoorPhase('returning_to_door');
+    stopWander(); pauseWander(0);
+    clearTimeout(exprTimer); exprTimer=0;
+    if(sleeping) exitSleepVisual();
+    hideHint();
+    try{ stopSpeech(); }catch(e){}
+    captionEl.classList.remove('show');
+    doorReturnToDoor(function(){
+      if(doorPhase!=='returning_to_door') return;
+      setDoorPhase('exiting');
+      try{ pcVideo.pause(); }catch(e){}
+      doorSetVideo(DOOR_EXIT_SRC);
+      app.classList.add('door-on');
+      clearTimeout(doorFailsafe);
+      doorFailsafe=setTimeout(function(){ finishDoorExit(); }, DOOR_FAILSAFE_MS);
+    });
+    return true;
+  }
+
+  function finishDoorExit(){
+    if(doorPhase!=='exiting') return;
+    clearTimeout(doorFailsafe); doorFailsafe=0;
+    app.classList.remove('door-on');
+    try{ doorVideo.pause(); }catch(e){}
+    var commit=doorPendingCommit, silent=doorPendingSilent;
+    doorPendingCommit=false; doorPendingSilent=false;
+    setDoorPhase('away');
+    applyAway(true, { silent: silent }); /* lunaAway=true · syncState.location=상대 기기 · 빈 방+배지 */
+    if(commit && sync.session && syncIsPaired()) syncMergeWrite({ location: syncState.location }).then(function(ok){
+      if(!ok) setSyncStatus('이동 상태를 저장하지 못했어. 잠시 뒤 다시 해 줘.', 'err');
+    });
+  }
+
+  /* 들어오기: entering → home(v5 t=0 무한 반복) */
+  function startDoorEnter(opts){
+    opts=opts||{};
+    if(doorBusy()) return false;                      /* 중복 트리거 무시 */
+    if(!lunaAway || doorPhase!=='away') return false; /* away 상태에서만 */
+    if(!doorCutsceneOK()){
+      applyAway(false, { silent: !!opts.silent, fromUser: !!opts.fromUser });
+      if(opts.commit && sync.session && syncIsPaired()) syncMergeWrite({ location: syncState.location });
+      return false;
+    }
+    doorPendingCommit=!!opts.commit;
+    doorPendingSilent=!!opts.silent;
+    setDoorPhase('entering');
+    if(pcWait) pcWait.hidden=true;
+    app.classList.remove('pc-away');
+    doorSetVideo(DOOR_ENTER_SRC);
+    app.classList.add('door-on');
+    if(!doorPendingSilent){ try{ playDoorSound('open'); }catch(e){} }
+    clearTimeout(doorFailsafe);
+    doorFailsafe=setTimeout(function(){ finishDoorEnter(); }, DOOR_FAILSAFE_MS);
+    return true;
+  }
+
+  function finishDoorEnter(){
+    if(doorPhase!=='entering') return;
+    clearTimeout(doorFailsafe); doorFailsafe=0;
+    app.classList.remove('door-on');
+    try{ doorVideo.pause(); }catch(e){}
+    var commit=doorPendingCommit, silent=doorPendingSilent;
+    doorPendingCommit=false; doorPendingSilent=false;
+    setDoorPhase('home');
+    applyAway(false, { silent: silent, viaDoorCutscene: true }); /* v5를 t=0부터 무한 반복 */
+    if(commit && sync.session && syncIsPaired()) syncMergeWrite({ location: syncState.location }).then(function(ok){
+      if(!ok) setSyncStatus('이동 상태를 저장하지 못했어. 잠시 뒤 다시 해 줘.', 'err');
+    });
+    if(wander.on && state.entered && !sleeping) scheduleWander(2600);
+  }
+
+  /* 원격 위치 변경 등으로 away를 요청 — 같은 상태 기계를 타되 commit은 하지 않는다 */
+  function requestDoorAway(away, opts){
+    opts=opts||{};
+    if(doorBusy()) return false;
+    if(away){
+      if(lunaAway) return false;
+      return startDoorExit({ silent: !!opts.silent, commit: !!opts.commit });
+    }
+    if(!lunaAway) return false;
+    return startDoorEnter({ silent: !!opts.silent, commit: !!opts.commit });
+  }
+
+  if(doorVideo){
+    doorVideo.addEventListener('ended', function(){
+      if(doorPhase==='exiting') finishDoorExit();
+      else if(doorPhase==='entering') finishDoorEnter();
+      else{ app.classList.remove('door-on'); }
+    });
+    doorVideo.addEventListener('error', function(){
+      /* 영상 로드/재생 실패 시에도 전환이 멈추지 않도록 안전하게 마무리 */
+      if(doorPhase==='exiting') finishDoorExit();
+      else if(doorPhase==='entering') finishDoorEnter();
+    });
+  }
+  if(pcWaitPill) pcWaitPill.textContent = (SYNC_PLATFORM==='phone' ? 'PC 방에 있어요' : '폰 방에 있어요');
+  setDoorPhase(doorPhase);
 
   /* ---------- alarm (mood voices) ---------- */
   var alarmOpen=false, lastFire='', alarmExprTimer=0, activeAlarmCfg=null;

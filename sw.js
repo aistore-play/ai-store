@@ -1,4 +1,4 @@
-/* AI 스토어 서비스 워커 (#4254 — PWA 「홈 화면에 설치」 · #4453 v2 · #4454 v3 · 2026-12-28 v4 · 2026-12-29 v5 · v6 캐시 강제 갱신 · 2027-01-01 v7 달빛 방 · 루나 · v8 루나 v1.3.0 배포 · v9 루나 v1.4.0 배포 · v10 루나 v1.4.1 핫픽스 · v11 루나 v1.5.0 진짜 걷기 · v12 루나 v1.6.0 고스팅 제거 · v13 루나 v2.0.0 진짜 애니 영상 · v14 루나 v2.1.0 풀룸 투어 · v15 AI 배경화면 구간(📱 모바일 · 💻 PC) + luna-pc/ PC 웹 라이브 룸 · v16 루나 v2.2.0(PC↔휴대폰 연동 · 적용 해지 · PC 19.4초 영상 · 클린 폴백/재시도) · v17 루나 v2.2.1(깜빡임 완전 수정: lockCanvas↔MediaPlayer 충돌 제거 · 재시도 타이머 삭제) · v18 PC luna-pc 15초 원테이크 16:9 영상 + 실시간 경로 바 · v19 PC luna-pc 하단 경로 바 제거(15초 원테이크 16:9 유지) · v20 루나 v2.2.2 모바일 APK(versionCode 13 · 옷별 어깨 대사·목소리: 교복 별 망토 / 잠옷 / 사복 외출복) + PC v2.2.3 옷별 어깨 대사·목소리 · v21 루나 v2.2.3 모바일 APK(versionCode 14 · 교복 15초 원테이크 v5 세로 720×1280 · 배경화면 탭 목소리 옷별 구분) + PC v2.2.4 교복 v5 15초 원테이크)
+/* AI 스토어 서비스 워커 (#4254 — PWA 「홈 화면에 설치」 · #4453 v2 · #4454 v3 · 2026-12-28 v4 · 2026-12-29 v5 · v6 캐시 강제 갱신 · 2027-01-01 v7 달빛 방 · 루나 · v8 루나 v1.3.0 배포 · v9 루나 v1.4.0 배포 · v10 루나 v1.4.1 핫픽스 · v11 루나 v1.5.0 진짜 걷기 · v12 루나 v1.6.0 고스팅 제거 · v13 루나 v2.0.0 진짜 애니 영상 · v14 루나 v2.1.0 풀룸 투어 · v15 AI 배경화면 구간(📱 모바일 · 💻 PC) + luna-pc/ PC 웹 라이브 룸 · v16 루나 v2.2.0(PC↔휴대폰 연동 · 적용 해지 · PC 19.4초 영상 · 클린 폴백/재시도) · v17 루나 v2.2.1(깜빡임 완전 수정: lockCanvas↔MediaPlayer 충돌 제거 · 재시도 타이머 삭제) · v18 PC luna-pc 15초 원테이크 16:9 영상 + 실시간 경로 바 · v19 PC luna-pc 하단 경로 바 제거(15초 원테이크 16:9 유지) · v20 루나 v2.2.2 모바일 APK(versionCode 13 · 옷별 어깨 대사·목소리: 교복 별 망토 / 잠옷 / 사복 외출복) + PC v2.2.3 옷별 어깨 대사·목소리 · v21 루나 v2.2.3 모바일 APK(versionCode 14 · 교복 15초 원테이크 v5 세로 720×1280 · 배경화면 탭 목소리 옷별 구분) + PC v2.2.4 교복 v5 15초 원테이크 · v22 PC luna-pc v2.2.5 문 열고 닫기 원샷 전환(문 쪽으로 걸어가기 → luna-door-exit.mp4 → luna-empty-room.jpg + 「폰 방에 있어요」 배지 → luna-door-enter.mp4 → v5 t=0 무한 반복 · v5 독립 유지))
  *
  * - http/https 호스팅에서만 등록된다 (file:// 에서는 브라우저가 서비스 워커를 지원하지 않음).
  * - 앱 셸(index.html·apps.json·manifest·아이콘)을 캐시해 두었다가 오프라인일 때만 보여 준다.
@@ -24,9 +24,10 @@
  *   (v19: 2027-01-01 PC luna-pc — 하단 경로 바(#pcRoute · .pc-route* · PC_ROUTE · rAF 루프 · 클릭 seek) 제거 · 교복 15초 원테이크 16:9 영상(center center)과 나머지 기능 유지)
  *   (v20: 2027-01-01 루나 v2.2.2 모바일 APK(versionCode 13) + PC luna-pc v2.2.3 — 옷별 어깨(망토) 대사·목소리: 교복=별 망토(voice-cape.mp3) · 잠옷=잠옷(voice-cape-pajama.mp3) · 사복=외출복(voice-cape-casual.mp3) · PC 교복 영상은 기존 15초 원테이크 그대로)
  *   (v21: 2027-01-01 루나 v2.2.3 모바일 APK(versionCode 14) + PC luna-pc v2.2.4 — 교복 15초 원테이크 v5 영상(PC 1280×720 center center · 모바일 720×1280 세로: 16:9 전체 장면을 20:9 안전 영역에 두고 위아래는 은은한 블러 달빛 확장 → 아래 27% #0e1226 독 영역) · 라이브 배경화면 탭 목소리 옷별 구분(교복 voice-cape.mp3 전용 / 잠옷 voice-cape-pajama.mp3 / 사복 voice-cape-casual.mp3))
+ *   (v22: 2027-01-01 PC luna-pc v2.2.5 — 문 열고 닫기 원샷 전환: v5 걷기 루프(독립 유지) → 문 쪽으로 빠르게 걷기(returning_to_door) → luna-door-exit.mp4 6초 원샷(무음·비루프) → 빈 달빛 방 luna-empty-room.jpg + 「폰 방에 있어요」 알약 배지(away) → luna-door-enter.mp4 6초 원샷(entering) → v5 t=0부터 무한 반복 · 「모바일 이동」/「PC로 불러오기」는 전환 완료 후 Supabase location 확정 · 중복 탭 무시)
  * - 게임 데이터는 서비스 워커가 건드리지 않는다.
  */
-var CACHE_NAME = 'ai-store-shell-v21';
+var CACHE_NAME = 'ai-store-shell-v22';
 var SHELL_FILES = [
   './index.html',
   './apps.json',
