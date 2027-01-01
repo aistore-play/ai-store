@@ -1,13 +1,13 @@
 {
   "id": "luna-room",
   "name": "달빛 방 · 루나",
-  "versionCode": 6,
-  "versionName": "1.4.1",
+  "versionCode": 7,
+  "versionName": "1.5.0",
   "packageName": "com.yohan.lunaroom",
   "updatedAt": "2027-01-01",
-  "sizeBytes": 4198810,
-  "sha256": "ac9206dc032402e7c93c4c37fc5c5f727b4b512a680297681a4336386c5ac201",
-  "downloadUrl": "https://aistore-play.github.io/ai-store/downloads/luna-room-v1.4.1-debug.apk",
+  "sizeBytes": 4320395,
+  "sha256": "a36676180ade4baeed18478f9e027b3d92162a0485f60c4f18fef4976a1a5128",
+  "downloadUrl": "https://aistore-play.github.io/ai-store/downloads/luna-room-v1.5.0-debug.apk",
   "storeUrl": "https://aistore-play.github.io/ai-store/",
-  "changelog": "핫픽스: 라이브 배경화면 루나 발끝 좌표 버그 수정 — 발끝이 나무 바닥(화면 68%)에 정확히 딛고 머리는 약 25% 위치에 서며, 홈 화면 아이콘·페이지 점과 겹치지 않음"
+  "changelog": "진짜 걷기·옆모습 회전 프레임: 고무처럼 늘어나던 걷기 왜곡을 없애고 luna-walk-side(옆모습)와 luna-walk-right(보폭) 프레임을 부드러운 크로스페이드로 이어 걸어요 — 출발·방향 전환 시 옆모습을 거쳐 0.55초 박자로 보폭↔지나가기 전환(왼쪽은 좌우 반전), 멈추면 옆모습→정면으로 정착. 탭하면 웃는 표정, 밤 오래 서 있으면 졸린 표정으로 부드럽게 바뀌고, 잠옷·사복은 왜곡 없는 미끄러지는 보행. 자유 산책은 4개 구역을 완만한 출발·순항·도착으로 걷고 3.5–8초 쉬어요."
 }
