@@ -1,13 +1,13 @@
 {
   "id": "luna-room",
   "name": "달빛 방 · 루나",
-  "versionCode": 14,
-  "versionName": "2.2.3",
+  "versionCode": 15,
+  "versionName": "2.2.4",
   "packageName": "com.yohan.lunaroom",
   "updatedAt": "2027-01-01",
-  "sizeBytes": 10308605,
-  "sha256": "1965d058e0a5c31434af931dcadb470cf1e1475207ba12f50b6bbb2c8d622440",
-  "downloadUrl": "https://aistore-play.github.io/ai-store/downloads/luna-room-v2.2.3-debug.apk",
+  "sizeBytes": 13074157,
+  "sha256": "e462be28e0573cdda86684971359866d07f766a029ff67d4f1af15e5ff0485e1",
+  "downloadUrl": "https://aistore-play.github.io/ai-store/downloads/luna-room-v2.2.4-debug.apk",
   "storeUrl": "https://aistore-play.github.io/ai-store/",
-  "changelog": "v2.2.3 — 홈 화면 라이브 배경화면의 교복 영상이 15초 원테이크 v5로 새로워졌어요. 16:9 달빛 방 전체 장면(나무 문 · 초승달 창문 · 책상 · 별무늬 침대)이 20:9 갤럭시 화면에서도 잘리지 않도록 안전한 가운데 영역에 그대로 담고, 위아래는 은은하게 번진 달빛 배경으로 이어지다가 아래 27% 독·아이콘 영역에서 #0e1226 남색으로 부드럽게 녹아들어요. 이제 홈 화면에서 방을 탭하면 지금 입고 있는 옷에 맞는 어깨(망토) 목소리가 나와요 — 교복은 「어? 내 별 망토, 그렇게 예쁜가 봐? 고마워.」(voice-cape.mp3), 잠옷은 「어? 내 잠옷, 그렇게 예쁜가 봐? 포근해서 좋아.」(voice-cape-pajama.mp3), 사복은 「어? 내 외출복, 그렇게 예쁜가 봐? 고마워.」(voice-cape-casual.mp3)만 재생돼요. v2.2.1의 깜빡임 완전 수정(lockCanvas 제거 · MediaPlayer 단독 Surface · 재시도 타이머 삭제) · v2.2.2의 옷별 어깨 대사·목소리 · PC↔휴대폰 연동 · 잠옷·사복 19.4초 풀룸 투어 영상은 그대로예요."
+  "changelog": "v2.2.4 — 루나가 문을 열고 나가고 들어오는 원샷 전환이 생겼어요. 「PC 이동」을 누르면 문 쪽으로 걸어가 문을 열고 나가고(luna-door-exit.mp4 · 6초 · 무음 · 144프레임), 문이 닫힌 빈 달빛 방(empty-room.jpg)에 「PC 방에 있어요」 알약 배지가 남아요. 「폰으로 불러오기」나 PC의 「모바일 이동」으로 돌아오면 문이 열리며 루나가 들어오고(luna-door-enter.mp4 · 6초 · 무음) 15초 원테이크 v5 걷기 영상이 처음(t=0)부터 다시 무한 반복돼요. 라이브 배경화면은 576×324 상자·블러 여백 없이 화면 꽉 차게 채우는 네이티브 9:16 풀스크린 영상(720×1280 · edge-to-edge · H.264 Main@3.1 · CRF 25 · 360프레임 · 15.0초 · 무음 · STORED)으로 새로워졌어요 — 나무 문·초승달 창문·책상·별무늬 침대와 손그림 나무 바닥·별무늬 러그가 아래 27% #0e1226 독 영역 바로 위까지 선명하게 이어져요. LunaWallpaperService는 단일 MediaPlayer를 reset() → setSurface() → setDataSource() → prepareAsync()로 스왑하고, v2.2.1 깜빡임 완전 수정(영상 모드 lockCanvas 0 · 재시도 타이머 없음) · v2.2.3 옷별 탭 목소리(교복 별 망토 voice-cape.mp3 / 잠옷 voice-cape-pajama.mp3 / 사복 외출복 voice-cape-casual.mp3) · v2.2.2 옷별 어깨 대사·목소리 · PC↔휴대폰 연동(PC 이동 · 모바일 이동 · 연동이 되었습니다)은 그대로예요."
 }
