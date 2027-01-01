@@ -1,13 +1,13 @@
 {
   "id": "luna-room",
   "name": "달빛 방 · 루나",
-  "versionCode": 5,
-  "versionName": "1.4.0",
+  "versionCode": 6,
+  "versionName": "1.4.1",
   "packageName": "com.yohan.lunaroom",
   "updatedAt": "2027-01-01",
-  "sizeBytes": 4198674,
-  "sha256": "ca6cd43647cfdddb7371371a73c045075c8be9206df4628df5721111727d00d0",
-  "downloadUrl": "https://aistore-play.github.io/ai-store/downloads/luna-room-v1.4.0-debug.apk",
+  "sizeBytes": 4198810,
+  "sha256": "ac9206dc032402e7c93c4c37fc5c5f727b4b512a680297681a4336386c5ac201",
+  "downloadUrl": "https://aistore-play.github.io/ai-store/downloads/luna-room-v1.4.1-debug.apk",
   "storeUrl": "https://aistore-play.github.io/ai-store/",
-  "changelog": "배경화면 루나 위치 상향 조정(아이콘·독 안 가리게) · 앱 메인 화면 기본 일러스트 + 하단 적용하기 버튼 개편"
+  "changelog": "핫픽스: 라이브 배경화면 루나 발끝 좌표 버그 수정 — 발끝이 나무 바닥(화면 68%)에 정확히 딛고 머리는 약 25% 위치에 서며, 홈 화면 아이콘·페이지 점과 겹치지 않음"
 }
