@@ -1,13 +1,13 @@
 {
   "id": "luna-room",
   "name": "달빛 방 · 루나",
-  "versionCode": 15,
-  "versionName": "2.2.4",
+  "versionCode": 16,
+  "versionName": "2.2.5",
   "packageName": "com.yohan.lunaroom",
-  "updatedAt": "2027-01-01",
-  "sizeBytes": 13074157,
-  "sha256": "e462be28e0573cdda86684971359866d07f766a029ff67d4f1af15e5ff0485e1",
-  "downloadUrl": "https://aistore-play.github.io/ai-store/downloads/luna-room-v2.2.4-debug.apk",
+  "updatedAt": "2027-01-02",
+  "sizeBytes": 13018681,
+  "sha256": "cc15d84045dc49fc3c635f9a54d0fcba1db69de0f4cf465ad03b4ac015be77e2",
+  "downloadUrl": "https://aistore-play.github.io/ai-store/downloads/luna-room-v2.2.5-debug.apk",
   "storeUrl": "https://aistore-play.github.io/ai-store/",
-  "changelog": "v2.2.4 — 루나가 문을 열고 나가고 들어오는 원샷 전환이 생겼어요. 「PC 이동」을 누르면 문 쪽으로 걸어가 문을 열고 나가고(luna-door-exit.mp4 · 6초 · 무음 · 144프레임), 문이 닫힌 빈 달빛 방(empty-room.jpg)에 「PC 방에 있어요」 알약 배지가 남아요. 「폰으로 불러오기」나 PC의 「모바일 이동」으로 돌아오면 문이 열리며 루나가 들어오고(luna-door-enter.mp4 · 6초 · 무음) 15초 원테이크 v5 걷기 영상이 처음(t=0)부터 다시 무한 반복돼요. 라이브 배경화면은 576×324 상자·블러 여백 없이 화면 꽉 차게 채우는 네이티브 9:16 풀스크린 영상(720×1280 · edge-to-edge · H.264 Main@3.1 · CRF 25 · 360프레임 · 15.0초 · 무음 · STORED)으로 새로워졌어요 — 나무 문·초승달 창문·책상·별무늬 침대와 손그림 나무 바닥·별무늬 러그가 아래 27% #0e1226 독 영역 바로 위까지 선명하게 이어져요. LunaWallpaperService는 단일 MediaPlayer를 reset() → setSurface() → setDataSource() → prepareAsync()로 스왑하고, v2.2.1 깜빡임 완전 수정(영상 모드 lockCanvas 0 · 재시도 타이머 없음) · v2.2.3 옷별 탭 목소리(교복 별 망토 voice-cape.mp3 / 잠옷 voice-cape-pajama.mp3 / 사복 외출복 voice-cape-casual.mp3) · v2.2.2 옷별 어깨 대사·목소리 · PC↔휴대폰 연동(PC 이동 · 모바일 이동 · 연동이 되었습니다)은 그대로예요."
+  "changelog": "v2.2.5 — 루나가 홈 화면 달빛 방을 걸을 때, 영상이 끝나도 문 앞으로 순간이동하지 않고 지금 서 있는 위치에서 이어서 다시 걸어요. 교복 v5 15초 원테이크 v5 영상의 끝 프레임(f359)과 루나 위치가 같은 f49(t=2.042초)부터 다시 시작하기 때문이에요 — 첫 재생(배경화면 시작 · 문 열고 들어오기 · 「폰으로 불러오기」)은 문 앞 t=0부터 시작하고, 그 뒤 반복부터는 MediaPlayer의 isLooping을 끄고 재생이 끝날 때마다 seekTo(2042ms)(API 26+ SEEK_CLOSEST) + start()로 위치 순간이동 없이 계속 걸어가요. 잠옷·사복 19.4초 풀룸 투어와 빈 방 대기 영상(luna-away.mp4)은 기존처럼 반복 재생되고, 문을 열고 나가고 들어오는 원샷 전환(luna-door-exit.mp4 · luna-door-enter.mp4 · empty-room.jpg · 「PC 방에 있어요」 배지)과 v2.2.4 네이티브 9:16 풀스크린 영상(720×1280 · edge-to-edge · 15초 원테이크 v5 · #0e1226 독 · 단일 MediaPlayer reset() 스왑) · v2.2.3 옷별 탭 목소리(별 망토 · 잠옷 · 외출복 · voice-cape-pajama.mp3 · voice-cape-casual.mp3) · v2.2.1 깜빡임 완전 수정(영상 모드 lockCanvas 0 · 재시도 타이머 없음) · v2.2.0 PC↔휴대폰 연동 · 적용 해지 · BGM·목소리 스위치는 그대로예요."
 }
