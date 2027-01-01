@@ -656,41 +656,8 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 .app.video-mode .room-bg,.app.video-mode .room-tint,.app.video-mode .motes,.app.video-mode .vignette,.app.video-mode .sleep-dim,.app.video-mode .luna-wrap,.app.video-mode .sleep-scene,.app.video-mode .hud .seg,.app.video-mode .hint{display:none !important}
 .app.pc-away .pc-video,.app.pc-away .pc-video-vig,.app.pc-away .room-bg,.app.pc-away .room-tint,.app.pc-away .motes,.app.pc-away .vignette,.app.pc-away .sleep-dim,.app.pc-away .luna-wrap,.app.pc-away .sleep-scene,.app.pc-away .hud .seg,.app.pc-away .hint,.app.pc-away .caption,.app.pc-away .fx{display:none !important}
 .app.pc-away .hud{visibility:visible;opacity:1}
-/* ---------- v2.2.2 — 15초 원테이크(교복 16:9) 실시간 경로 바: 방문 → 창문 → 책상·책장 → 침대 ---------- */
+/* ---------- v2.2.2 — 15초 원테이크(교복 16:9): 1280×720 영상은 center center ---------- */
 .pc-video[data-outfit="uniform"]{object-fit:cover;object-position:center center}
-.pc-route{
-  position:absolute;left:50%;bottom:var(--toggle-bottom);transform:translate(-50%,10px);
-  display:flex;align-items:center;gap:4px;padding:4px 4px 9px;border-radius:999px;max-width:calc(100% - 20px);
-  background:rgba(8,11,32,.58);border:1px solid rgba(217,178,106,.34);
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-  box-shadow:0 12px 34px rgba(3,5,18,.5), inset 0 1px 0 rgba(255,240,205,.08);
-  pointer-events:none;opacity:0;visibility:hidden;z-index:32;
-  transition:opacity .45s ease, transform .45s ease, visibility 0s linear .45s;
-}
-.pc-route.show{opacity:1;visibility:visible;transform:translate(-50%,0);pointer-events:auto;transition:opacity .45s ease, transform .45s ease, visibility 0s}
-.pc-route-track{position:absolute;left:20px;right:20px;bottom:4px;height:2px;border-radius:2px;background:rgba(243,217,153,.16);overflow:hidden;pointer-events:none}
-.pc-route-fill{display:block;height:100%;width:0%;border-radius:2px;background:linear-gradient(90deg,#b9a6e6 0%,#f3d999 70%,#ffe7ad 100%);box-shadow:0 0 8px rgba(243,201,120,.65)}
-.pc-route-stop{
-  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  height:40px;padding:0 15px;border-radius:999px;white-space:nowrap;flex:none;
-  font-size:13.5px;font-weight:600;letter-spacing:.01em;color:rgba(244,236,216,.62);
-  transition:background .35s ease, color .3s ease, box-shadow .35s ease, transform .15s ease;
-}
-.pc-route-stop .pc-route-ic{font-size:14px;line-height:1;filter:grayscale(.35) brightness(.9);transition:filter .35s ease, transform .35s ease}
-.pc-route-stop:hover{color:rgba(250,244,228,.92)}
-.pc-route-stop:active{transform:scale(.96)}
-.pc-route-stop.active{
-  color:#231607;
-  background:linear-gradient(180deg,#f6e0a6 0%, #dcb56c 55%, #bf9349 100%);
-  box-shadow:0 2px 12px rgba(243,201,120,.42), inset 0 1px 0 rgba(255,247,222,.75);
-}
-.pc-route-stop.active .pc-route-ic{filter:none;transform:scale(1.06)}
-@media (max-width:600px){
-  .pc-route{gap:1px;padding:3px 3px 8px}
-  .pc-route-stop{height:36px;padding:0 9px;gap:4px;font-size:11.5px}
-  .pc-route-stop .pc-route-ic{font-size:12px}
-  .pc-route-track{left:14px;right:14px}
-}
 .pc-wait{position:absolute;inset:0;z-index:28;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#070a1e;padding:24px}
 .pc-wait[hidden]{display:none}
 .pc-wait-bg{position:absolute;inset:-4%;background:url("room-bg.webp") 40% 45%/cover no-repeat;filter:brightness(.42) saturate(.85) blur(2px);opacity:.62;pointer-events:none}
@@ -778,7 +745,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
   <div class="vignette" aria-hidden="true"></div>
   <div class="sleep-dim" aria-hidden="true"></div>
 
-  <!-- v2.2.2 — PC 영상 룸: 교복은 1280×720·15초 원테이크(무음·무한 반복 · 16:9 커버) + 실시간 경로 바, 잠옷·사복은 720×1280·19.4초 풀룸 투어 -->
+  <!-- v2.2.2 — PC 영상 룸: 교복은 1280×720·15초 원테이크(무음·무한 반복 · 16:9 커버), 잠옷·사복은 720×1280·19.4초 풀룸 투어 -->
   <video id="pcVideo" class="pc-video" muted loop playsinline autoplay preload="auto" aria-label="달빛 방을 걷고 있는 루나"></video>
   <div class="pc-video-vig" aria-hidden="true"></div>
 
@@ -861,15 +828,6 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 
     <p class="caption" id="caption" role="status" aria-live="polite"></p>
     <p class="hint" id="hint" aria-hidden="true">머리를 쓰다듬거나, 콕 찔러 보거나, 손을 잡아 봐</p>
-
-    <!-- v2.2.2 — 15초 원테이크(교복) 실시간 경로 바: 영상 시간과 동기화 · 누르면 그 장소로 이동 -->
-    <nav class="pc-route" id="pcRoute" aria-label="달빛 방 산책 경로">
-      <button class="pc-route-stop" type="button" data-stop="door" aria-label="방문으로 이동"><span class="pc-route-ic" aria-hidden="true">🚪</span><span class="pc-route-lbl">방문</span></button>
-      <button class="pc-route-stop" type="button" data-stop="window" aria-label="창문으로 이동"><span class="pc-route-ic" aria-hidden="true">🌙</span><span class="pc-route-lbl">창문</span></button>
-      <button class="pc-route-stop" type="button" data-stop="desk" aria-label="책상·책장으로 이동"><span class="pc-route-ic" aria-hidden="true">📚</span><span class="pc-route-lbl">책상·책장</span></button>
-      <button class="pc-route-stop" type="button" data-stop="bed" aria-label="침대로 이동"><span class="pc-route-ic" aria-hidden="true">🛏️</span><span class="pc-route-lbl">침대</span></button>
-      <span class="pc-route-track" aria-hidden="true"><i class="pc-route-fill" id="pcRouteFill"></i></span>
-    </nav>
 
     <div class="seg" role="group" aria-label="방 옮기기">
       <button class="seg-btn" id="segPhone" type="button" data-go="phone" aria-pressed="true">
@@ -1053,7 +1011,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 
       <section class="dsec">
         <h3 class="dsub">다음 단계</h3>
-        <p class="dnote">PC 방은 교복 차림이면 1280×720·15초 원테이크 영상(방문 → 창문 → 책상·책장 → 침대)으로 돌아가고, 영상 시간에 맞춰 현재 장소를 비춰 주는 실시간 경로 바(누르면 그 장소로 바로 이동)가 아래에 떠. 잠옷·사복은 19.4초 풀룸 투어 영상 그대로야. AI 스토어 계정으로 휴대폰 앱과 연동하면 「모바일 이동」·「PC 이동」으로 루나가 두 방을 오가요. 자유 AI 대화는 다음 단계야.</p>
+        <p class="dnote">PC 방은 교복 차림이면 1280×720·15초 원테이크 영상(방문 → 창문 → 책상·책장 → 침대)으로 돌아가. 잠옷·사복은 19.4초 풀룸 투어 영상 그대로야. AI 스토어 계정으로 휴대폰 앱과 연동하면 「모바일 이동」·「PC 이동」으로 루나가 두 방을 오가요. 자유 AI 대화는 다음 단계야.</p>
       </section>
 
     </div>
@@ -1480,7 +1438,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
       setTimeout(showHint, 1800);
       touchActivity();
       scheduleWander(1400);
-      if(typeof enterVideoRoom==='function') enterVideoRoom(); /* v2.2.0 — 걷기 영상(+v2.2.2 실시간 경로 바) 시작 */
+      if(typeof enterVideoRoom==='function') enterVideoRoom(); /* v2.2.0 — 걷기 영상 시작 */
     });
   }
 
@@ -2129,69 +2087,6 @@ function syncInit(){
   function videoSrcFor(o){
     return o==='pajama' ? 'luna-video-pajama.mp4' : (o==='casual' ? 'luna-video-casual.mp4' : 'luna-video-uniform.mp4');
   }
-  /* ---------- v2.2.2 — 15초 원테이크(교복) 실시간 경로 바: 방문 → 창문 → 책상·책장 → 침대 ----------
-     원테이크 프레임 시트에서 잡은 구간(초) · 방문은 시작과 끝 귀환 두 구간을 함께 비춘다. */
-  var pcRoute=$('pcRoute'), pcRouteFill=$('pcRouteFill'), pcRouteOn=false, routeIdx=-1, routeRaf=0;
-  var pcRouteStops=pcRoute ? Array.prototype.slice.call(pcRoute.querySelectorAll('.pc-route-stop')) : [];
-  var PC_ROUTE=[
-    { key:'door',   ranges:[[0,1.5],[10.4,15.06]], seek:0.35 }, /* 문 앞 정면 시작 · 침대에서 돌아와 문 앞 귀환 */
-    { key:'window', ranges:[[1.5,4.0]],            seek:2.6  }, /* 달빛 창문 지나가기 */
-    { key:'desk',   ranges:[[4.0,5.7]],            seek:4.5  }, /* 책상 스탠드 · 책장 지나가기 */
-    { key:'bed',    ranges:[[5.7,10.4]],           seek:8.0  }  /* 별무늬 침대 옆 · 카메라 보고 미소 */
-  ];
-  function routeStopIndex(t){
-    for(var i=0;i<PC_ROUTE.length;i++){
-      var rs=PC_ROUTE[i].ranges;
-      for(var j=0;j<rs.length;j++){ if(t>=rs[j][0] && t<rs[j][1]) return i; }
-    }
-    return 0;
-  }
-  function syncRouteBar(force){
-    if(!pcRouteOn || !pcVideo) return;
-    var t=0, dur=15;
-    try{ t=pcVideo.currentTime||0; }catch(e){}
-    try{ if(isFinite(pcVideo.duration) && pcVideo.duration>0) dur=pcVideo.duration; }catch(e){}
-    var idx=routeStopIndex(t);
-    if(force || idx!==routeIdx){
-      routeIdx=idx;
-      for(var k=0;k<pcRouteStops.length;k++){
-        var on=(k===idx);
-        pcRouteStops[k].classList.toggle('active', on);
-        if(on) pcRouteStops[k].setAttribute('aria-current','step'); else pcRouteStops[k].removeAttribute('aria-current');
-      }
-    }
-    if(pcRouteFill){ pcRouteFill.style.width=(Math.max(0,Math.min(100, dur>0 ? (t/dur)*100 : 0))).toFixed(2)+'%'; }
-  }
-  function routeLoop(){ routeRaf=0; if(!pcRouteOn) return; syncRouteBar(false); routeRaf=requestAnimationFrame(routeLoop); }
-  function startRouteLoop(){ if(pcRouteOn && !routeRaf) routeRaf=requestAnimationFrame(routeLoop); }
-  function stopRouteLoop(){ if(routeRaf){ cancelAnimationFrame(routeRaf); routeRaf=0; } }
-  function updateRouteBar(){
-    if(!pcRoute) return;
-    var on=!!(pcVideo && state.entered && !lunaAway && !videoFailed && state.outfit==='uniform' && app.classList.contains('video-mode'));
-    if(on===pcRouteOn){ if(on){ syncRouteBar(false); startRouteLoop(); } return; }
-    pcRouteOn=on;
-    pcRoute.classList.toggle('show', on);
-    pcRoute.setAttribute('aria-hidden', on ? 'false' : 'true');
-    if(on){ routeIdx=-1; syncRouteBar(true); startRouteLoop(); }
-    else { stopRouteLoop(); }
-  }
-  if(pcRoute){
-    pcRouteStops.forEach(function(btn){
-      btn.addEventListener('click', function(e){
-        e.preventDefault(); e.stopPropagation();
-        if(!pcVideo || lunaAway) return;
-        var want=btn.getAttribute('data-stop');
-        for(var i=0;i<PC_ROUTE.length;i++){
-          if(PC_ROUTE[i].key===want){
-            try{ pcVideo.currentTime=PC_ROUTE[i].seek; }catch(err){}
-            routeIdx=-1; syncRouteBar(true);
-            if(pcVideo.paused) playVideoNow();
-            break;
-          }
-        }
-      });
-    });
-  }
   function playVideoNow(){
     if(!pcVideo || videoFailed) return;
     try{ var p=pcVideo.play(); if(p && p.catch) p.catch(function(){}); }catch(e){}
@@ -2205,7 +2100,6 @@ function syncInit(){
     }
     if(reset){ try{ pcVideo.currentTime=0; }catch(e){} }
     if(state.entered && !lunaAway && app.classList.contains('video-mode')) playVideoNow();
-    updateRouteBar(); /* v2.2.2 — 교복 원테이크 영상일 때만 경로 바 표시 */
   }
   function enterVideoRoom(){
     if(!state.entered || lunaAway || videoFailed) return;
@@ -2230,7 +2124,6 @@ function syncInit(){
       if(!videoFailed){ app.classList.add('video-mode'); updateVideoOutfit(false); playVideoNow(); }
       if(bgmStarted && !state.bgmMuted) bgmApply(bgmGroup, 800);
     }
-    updateRouteBar();
   }
   function onLunaReturns(opts){
     var silent=!!(opts && opts.silent);
@@ -2258,7 +2151,6 @@ function syncInit(){
       if(!pcVideoOutfit) return;
       videoFailed=true;
       app.classList.remove('video-mode');
-      updateRouteBar();
     });
     pcVideo.addEventListener('click', function(){
       if(state.muted || lunaAway) return;
