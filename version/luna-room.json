@@ -1,13 +1,13 @@
 {
   "id": "luna-room",
   "name": "달빛 방 · 루나",
-  "versionCode": 11,
-  "versionName": "2.2.0",
+  "versionCode": 12,
+  "versionName": "2.2.1",
   "packageName": "com.yohan.lunaroom",
   "updatedAt": "2027-01-01",
-  "sizeBytes": 12127541,
-  "sha256": "2bf40d0d7620a8b522ea612f0bc4b61fda93ac9d61e4d9f1de3999f9756f6cd7",
-  "downloadUrl": "https://aistore-play.github.io/ai-store/downloads/luna-room-v2.2.0-debug.apk",
+  "sizeBytes": 12125609,
+  "sha256": "a00d94211793e1099877dc01676655e37adf3a4c89bdd82755f97273f15a890e",
+  "downloadUrl": "https://aistore-play.github.io/ai-store/downloads/luna-room-v2.2.1-debug.apk",
   "storeUrl": "https://aistore-play.github.io/ai-store/",
-  "changelog": "v2.2.0 — PC↔휴대폰 연동과 「적용 해지」, 그리고 라이브 배경화면을 더 깐깐하게 다듬었어요. 설정 서랍의 「PC · 모바일 연동」에서 AI 스토어 계정으로 로그인해 「PC와 연결하기」를 누르고 PC에서 「모바일과 연결하기」를 누르면 「연동이 되었습니다」가 뜨고 「PC 이동」 버튼이 생겨요. 「PC 이동」을 누르면 문 닫히는 소리와 함께 폰 방·라이브 배경화면이 조용한 달빛 대기 화면(「루나가 PC 방에 놀러 갔어요 🌙」 / 「루나가 PC 방에 있어요 🌙」)으로 바뀌고, PC에서 「모바일 이동」을 누르면 다시 문을 열고 돌아와요. 라이브 배경화면에는 「적용 해지」 버튼이 추가됐고, 19.4초 풀룸 투어 영상 3벌은 v2.0.0 하드웨어 디코더 호환 인코딩(CRF 26 · 동일 SPS/PPS · bt709/sRGB/smpte170m 색상 메타데이터)으로 다시 인코딩했어요. 일시적인 디코더 오류에는 0.9초→2.2초 간격으로 두 번 다시 시도하고, 폴백 화면도 흰 테두리 컷아웃·떠다니는 먼지 대신 영상에서 뽑은 깨끗한 전체 프레임 스틸(fallback-uniform/pajama/casual.jpg)로 바뀌었어요. 설정 서랍에는 「배경화면 모드: 영상 / 폴백(오류코드)」 상태 줄이 추가됐어요."
+  "changelog": "v2.2.1 — 라이브 배경화면이 깜빡이던 버그를 완전히 고쳤어요. 원인은 영상(MediaPlayer)을 준비하는 동안 같은 화면(Surface)에 lockCanvas로 첫 프레임을 계속 그려 넣고, 이어서 같은 Surface에 MediaPlayer를 붙이던 충돌이었어요(Samsung One UI에서 특히 심함). v2.2.1은 영상 모드에서 캔버스로 그리지 않고 MediaPlayer가 Surface를 혼자 쓰도록 바꿨고, 0.9초→2.2초 재시도 타이머 루프도 없앴어요. 혹시 영상이 한 번 실패하면 깨끗한 전체 프레임 스틸(폴백)로 조용히 머물다가, 홈 화면 Surface가 새로 만들어질 때 영상을 다시 시작해요. PC↔휴대폰 연동 · 「적용 해지」 · 19.4초 풀룸 투어 영상 3벌은 v2.2.0 그대로예요."
 }
