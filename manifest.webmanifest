@@ -1,7 +1,7 @@
 {
-  "name": "AI 스토어",
-  "short_name": "AI 스토어",
-  "description": "AI로 만든 앱을 한곳에서 — AI 스토어",
+  "name": "AI 시티샵",
+  "short_name": "AI 시티샵",
+  "description": "AI로 만든 앱을 한곳에서 — AI 시티샵",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./index.html",
@@ -11,7 +11,11 @@
   "orientation": "portrait-primary",
   "background_color": "#070b17",
   "theme_color": "#0b1020",
-  "categories": ["shopping", "entertainment", "games"],
+  "categories": [
+    "shopping",
+    "entertainment",
+    "games"
+  ],
   "prefer_related_applications": false,
   "icons": [
     {

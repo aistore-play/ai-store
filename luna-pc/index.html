@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#070a1e">
 <meta name="color-scheme" content="dark">
 <title>달빛 방 · 루나</title>
-<meta name="luna-pc-version" content="2.2.8">
-<!-- v2.2.8 — 교복(2.042초·f49)·사복(2.542초·f61) v5 이어 걷기 루프 + 사복 문 열고 닫기 컷신(luna-door-exit-casual.mp4 · luna-door-enter-casual.mp4): 첫 등장·문 들어오기·방 열기는 t=0부터, 끝(f359)에 닿으면 위치가 같은 f49/f61로 이어서 다시 걷기(loop=false · ended/timeupdate t>=14.92) · 잠옷 19.4초 투어는 loop=true 유지 -->
+<meta name="luna-pc-version" content="2.2.9">
+<!-- v2.2.9 — 랜덤 3곳 수면(침대·책상·바닥) × 옷 3벌 16:9 잠든 장면 + 누르면 깨우기 6초 기상 영상(wake-<곳>-<옷>.mp4)·장소별 기상 목소리(voice-wakeup-<곳>.mp3) → 걷기 복귀 · 재우기/깨우기 퀵 버튼 + ↓ v2.2.8 — 교복(2.042초·f49)·사복(2.542초·f61) v5 이어 걷기 루프 + 사복 문 열고 닫기 컷신(luna-door-exit-casual.mp4 · luna-door-enter-casual.mp4): 첫 등장·문 들어오기·방 열기는 t=0부터, 끝(f359)에 닿으면 위치가 같은 f49/f61로 이어서 다시 걷기(loop=false · ended/timeupdate t>=14.92) · 잠옷 19.4초 투어는 loop=true 유지 -->
 <style>
 /*
   달빛 방 · 루나
@@ -577,7 +577,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 .app.sleeping .luna-glow{animation-duration:13s}
 .app.sleeping .room-bg{transition-duration:3.2s, 3.6s, 2.4s}
 
-/* ---------- real sleeping scene (bed / desk) ---------- */
+/* ---------- real sleeping scene (bed / desk / floor × 3 outfits) ---------- */
 .sleep-scene{
   position:absolute;inset:0;z-index:18;overflow:hidden;pointer-events:none;opacity:0;
   background:#070a1e;transition:opacity .95s ease;
@@ -586,11 +586,32 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 .sleep-scene:focus-visible{outline:2px solid var(--brass-hi);outline-offset:-4px}
 .sleep-shot{
   position:absolute;inset:0;background-repeat:no-repeat;background-size:cover;
-  background-position:79% 55%;transform-origin:56% 58%;will-change:transform;
+  background-position:center center;transform-origin:50% 46%;will-change:transform;
   animation:sleepBreathe 9.5s ease-in-out infinite;
+  background-image:url("sleep-bed-uniform.jpg");
 }
-.sleep-scene[data-scene="bed"] .sleep-shot{background-image:url("sleep-bed.webp");background-position:79% 55%}
-.sleep-scene[data-scene="desk"] .sleep-shot{background-image:url("sleep-desk.webp");background-position:61% 55%}
+/* v2.2.7 — 잠든 곳(침대 · 책상 · 바닥) × 옷(교복 · 잠옷 · 사복) 9종 실제 수면 장면 */
+.sleep-scene[data-scene="bed"][data-outfit="uniform"] .sleep-shot{background-image:url("sleep-bed-uniform.jpg")}
+.sleep-scene[data-scene="bed"][data-outfit="pajama"] .sleep-shot{background-image:url("sleep-bed-pajama.jpg")}
+.sleep-scene[data-scene="bed"][data-outfit="casual"] .sleep-shot{background-image:url("sleep-bed-casual.jpg")}
+.sleep-scene[data-scene="desk"][data-outfit="uniform"] .sleep-shot{background-image:url("sleep-desk-uniform.jpg")}
+.sleep-scene[data-scene="desk"][data-outfit="pajama"] .sleep-shot{background-image:url("sleep-desk-pajama.jpg")}
+.sleep-scene[data-scene="desk"][data-outfit="casual"] .sleep-shot{background-image:url("sleep-desk-casual.jpg")}
+.sleep-scene[data-scene="floor"][data-outfit="uniform"] .sleep-shot{background-image:url("sleep-floor-uniform.jpg")}
+.sleep-scene[data-scene="floor"][data-outfit="pajama"] .sleep-shot{background-image:url("sleep-floor-pajama.jpg")}
+.sleep-scene[data-scene="floor"][data-outfit="casual"] .sleep-shot{background-image:url("sleep-floor-casual.jpg")}
+/* v2.2.7 — 옛 Zzz 컷아웃 대신 실제 수면 장면을 그대로 보여 준다 */
+.sleep-zzz{display:none !important}
+/* v2.2.7 — 6초 기상 영상 오버레이(잠든 장면 위 · HUD/자막 아래) */
+.wake-video{position:absolute;inset:0;z-index:25;width:100%;height:100%;object-fit:cover;object-position:center center;background:#070914;opacity:0;pointer-events:none;transition:opacity .35s ease}
+.wake-video.on{opacity:1;pointer-events:auto}
+/* v2.2.9 — 재우기 / 깨우기 퀵 버튼 (모바일 스튜디오 pill 스타일 · 영상 모드에서도 표시) */
+.sleep-quick{position:absolute;left:18px;bottom:calc(env(safe-area-inset-bottom,0px) + 26px);z-index:31;pointer-events:auto;display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:999px;border:1px solid rgba(243,217,153,.72);background:linear-gradient(180deg, rgba(35,42,96,.78), rgba(13,17,48,.84));color:#f6eedb;font:inherit;font-size:14px;font-weight:800;letter-spacing:.03em;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:transform .15s ease, opacity .35s ease}
+.app.entered .sleep-quick{opacity:1;pointer-events:auto}
+.app.entered.pc-away .sleep-quick{opacity:0;pointer-events:none}
+.sleep-quick:active{transform:scale(.96)}
+.sleep-quick .sq-ico{font-size:15px;line-height:1}
+.app.sleeping .sleep-quick{border-color:rgba(185,166,230,.85);background:linear-gradient(180deg, rgba(125,140,230,.42), rgba(60,52,120,.55))}
 @keyframes sleepBreathe{0%,100%{transform:scale(1.015)}50%{transform:scale(1.06)}}
 .sleep-scene::after{
   content:"";position:absolute;inset:0;pointer-events:none;
@@ -655,7 +676,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 .app.entered.video-mode .pc-video{opacity:1;pointer-events:auto}
 .pc-video-vig{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0;transition:opacity .55s ease;background:linear-gradient(180deg, rgba(5,8,24,.52) 0%, rgba(5,8,24,0) 15%, rgba(5,8,24,0) 74%, rgba(5,8,24,.46) 100%), radial-gradient(125% 105% at 50% 48%, rgba(5,8,24,0) 60%, rgba(5,8,24,.32) 100%)}
 .app.entered.video-mode .pc-video-vig{opacity:1}
-.app.video-mode .room-bg,.app.video-mode .room-tint,.app.video-mode .motes,.app.video-mode .vignette,.app.video-mode .sleep-dim,.app.video-mode .luna-wrap,.app.video-mode .sleep-scene,.app.video-mode .hud .seg,.app.video-mode .hint{display:none !important}
+.app.video-mode .room-bg,.app.video-mode .room-tint,.app.video-mode .motes,.app.video-mode .vignette,.app.video-mode .sleep-dim,.app.video-mode .luna-wrap,.app.video-mode .hud .seg,.app.video-mode .hint{display:none !important}
 .app.pc-away .pc-video,.app.pc-away .pc-video-vig,.app.pc-away .room-bg,.app.pc-away .room-tint,.app.pc-away .motes,.app.pc-away .vignette,.app.pc-away .sleep-dim,.app.pc-away .luna-wrap,.app.pc-away .sleep-scene,.app.pc-away .hud .seg,.app.pc-away .hint,.app.pc-away .caption,.app.pc-away .fx{display:none !important}
 .app.pc-away .hud{visibility:visible;opacity:1}
 /* ---------- v2.2.2 — 15초 원테이크(교복 16:9): 1280×720 영상은 center center (v2.2.4에서 교복 영상 최종 v5로 갱신) · v2.2.8 사복 v5 16:9도 동일 ---------- */
@@ -782,11 +803,14 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 
   <div class="fx" id="fx" aria-hidden="true"></div>
 
-  <!-- 잠든 모습 (침대 / 책상) -->
-  <div class="sleep-scene" id="sleepScene" data-scene="bed" role="button" tabindex="-1" aria-label="잠든 루나 — 누르면 깨워요">
+  <!-- v2.2.7 — 잠든 모습 (침대 / 책상 / 바닥 × 교복·잠옷·사복 9종) · 누르면 기상 영상 + 장소별 목소리 -->
+  <div class="sleep-scene" id="sleepScene" data-scene="bed" data-outfit="uniform" role="button" tabindex="-1" aria-label="잠든 루나 — 누르면 깨워요">
     <div class="sleep-shot" aria-hidden="true"></div>
-    <div class="sleep-zzz" aria-hidden="true"><i>Z</i><i>z</i><i>Z</i><i>z</i></div>
   </div>
+  <!-- v2.2.7 — 6초 기상 영상(wake-<곳>-<옷>.mp4): 잠든 곳·옷에 맞춰 1회 재생 후 걷기로 복귀 -->
+  <video id="wakeVideo" class="wake-video" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+  <!-- v2.2.9 — 재우기 / 깨우기 퀵 버튼 (모바일 스튜디오 pill 스타일 · 영상 모드에서도 표시) -->
+  <button id="btnSleepQuick" class="sleep-quick" type="button" aria-label="루나 재우기"><span class="sq-ico" aria-hidden="true">🌙</span><span id="btnSleepQuickTxt">재우기</span></button>
 
   <!-- HUD -->
   <div class="hud">
@@ -965,8 +989,8 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
           <button id="swWander" class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="lblWander"><span class="knob"></span></button>
         </div>
         <p class="dnote">가끔 방 안 네 곳(방문 앞 · 달빛 드는 창가 · 책상 앞 · 침대 옆)을 천천히 걸어 다녀. 걸어가는 만큼 화면도 같이 따라가.</p>
-        <p class="dnote">5분쯤 아무것도 안 하면 스스로 졸아. 침대나 책상으로 걸어가 진짜 잠이 들고, 자고 있을 땐 어디든 한 번 만지면 깨.</p>
-        <button id="btnSleep" class="btn-ghost btn-wide" type="button">지금 재우기</button>
+        <p class="dnote">5분쯤 아무것도 안 하면 스스로 졸아. 침대·책상·바닥 중 한 곳에서 랜덤으로 잠이 들고(같은 곳 연속 없음), 자고 있을 땐 화면 어디든 한 번 누르면 그곳에 맞는 기상 영상과 목소리로 깨.</p>
+        <button id="btnSleep" class="btn-ghost btn-wide" type="button">재우기</button>
       </section>
 
       <section class="dsec">
@@ -992,10 +1016,10 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 
       <section class="dsec" id="syncSec">
         <h3 class="dsub">모바일 · PC 연동</h3>
-        <p class="sync-status" id="syncStatus">휴대폰 앱과 PC를 같은 AI 스토어 계정으로 연결하면 루나가 두 방을 오가요.</p>
+        <p class="sync-status" id="syncStatus">휴대폰 앱과 PC를 같은 AI 시티샵 계정으로 연결하면 루나가 두 방을 오가요.</p>
         <div class="sync-auth" id="syncAuth">
-          <input id="syncEmail" type="email" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="AI 스토어 이메일" aria-label="AI 스토어 이메일">
-          <input id="syncPw" type="password" autocomplete="current-password" placeholder="비밀번호 (6자 이상)" aria-label="AI 스토어 비밀번호">
+          <input id="syncEmail" type="email" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="AI 시티샵 이메일" aria-label="AI 시티샵 이메일">
+          <input id="syncPw" type="password" autocomplete="current-password" placeholder="비밀번호 (6자 이상)" aria-label="AI 시티샵 비밀번호">
           <div class="sync-auth-row">
             <button id="syncSignIn" class="btn-ghost" type="button">로그인</button>
             <button id="syncSignUp" class="btn-ghost" type="button">회원가입</button>
@@ -1010,12 +1034,12 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
           <span class="sync-paired-text" id="syncPairedText">연동이 되었습니다</span>
           <button id="syncMoveBtn" class="sync-move" type="button">모바일 이동</button>
         </div>
-        <p class="dnote" id="syncNote">AI 스토어에 이미 로그인돼 있으면 그 계정을 그대로 써요. 휴대폰 앱과 같은 이메일 계정으로 로그인한 뒤, PC에서 「모바일과 연결하기」·폰에서 「PC와 연결하기」를 한 번씩 누르면 연동이 돼요.</p>
+        <p class="dnote" id="syncNote">AI 시티샵에 이미 로그인돼 있으면 그 계정을 그대로 써요. 휴대폰 앱과 같은 이메일 계정으로 로그인한 뒤, PC에서 「모바일과 연결하기」·폰에서 「PC와 연결하기」를 한 번씩 누르면 연동이 돼요.</p>
       </section>
 
       <section class="dsec">
         <h3 class="dsub">다음 단계</h3>
-        <p class="dnote">PC 방은 교복 차림이면 1280×720·15초 원테이크 영상(방문 → 창문 → 책상·책장 → 침대)으로 돌아가. 잠옷·사복은 19.4초 풀룸 투어 영상 그대로야. AI 스토어 계정으로 휴대폰 앱과 연동하면 「모바일 이동」·「PC 이동」으로 루나가 두 방을 오가요. 자유 AI 대화는 다음 단계야.</p>
+        <p class="dnote">PC 방은 교복 차림이면 1280×720·15초 원테이크 영상(방문 → 창문 → 책상·책장 → 침대)으로 돌아가. 잠옷·사복은 19.4초 풀룸 투어 영상 그대로야. AI 시티샵 계정으로 휴대폰 앱과 연동하면 「모바일 이동」·「PC 이동」으로 루나가 두 방을 오가요. 자유 AI 대화는 다음 단계야.</p>
       </section>
 
     </div>
@@ -1083,7 +1107,11 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
     alarmHappy: { src:'voice-alarm-happy.mp3',  label:'알람 · 다정',     text:'일어날 시간이야! 오늘도 좋은 하루 보내자, 응?' },
     alarmPout:  { src:'voice-alarm-pout.mp3',   label:'알람 · 삐짐',     text:'흥… 아직도 자는 거야? 얼른 안 일어나면 삐질 거야.' },
     alarmAngry: { src:'voice-alarm-angry.mp3',  label:'알람 · 화남',     text:'야! 지금 몇 신 줄 알아? 당장 일어나!' },
-    alarmSleepy:{ src:'voice-alarm-sleepy.mp3', label:'알람 · 졸림',     text:'음… 일어날 시간인데… 나도 좀 더 자고 싶긴 하다…' }
+    alarmSleepy:{ src:'voice-alarm-sleepy.mp3', label:'알람 · 졸림',     text:'음… 일어날 시간인데… 나도 좀 더 자고 싶긴 하다…' },
+    /* v2.2.7 — 장소별 기상 목소리 (침대 / 책상 / 바닥) */
+    wakeBed:   { src:'voice-wakeup-bed.mp3',   label:'침대에서 깰 때',   text:'음... 잘 잤어? 에헤헤, 방금 일어나서 조금 졸리네.' },
+    wakeDesk:  { src:'voice-wakeup-desk.mp3',  label:'책상에서 깰 때',   text:'어라? 나 책상에서 깜빡 졸았네? 눈 비비고 얼른 일어날게.' },
+    wakeFloor: { src:'voice-wakeup-floor.mp3', label:'바닥에서 깰 때',   text:'히이익! 깜짝이야! 바닥에서 잠들었잖아... 조금 찌뿌둥하네.' }
   };
   var VKEYS=['enter','head','poke','cape','boots','out','in','night'];
   /* v2.2.3 — 현재 옷에 맞는 어깨(별 망토 / 잠옷 / 외출복) 대사·목소리 */
@@ -1104,7 +1132,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
     sleepy:{ clip:'alarmSleepy', expr:'sleepy', title:'음… 일어날 시간인데…', sub:'%s도 좀 더 자고 싶대' }
   };
   Object.keys(EXPR).forEach(function(k){ var im=new Image(); im.src=EXPR[k]; });
-  (function(){ var a=new Image(); a.src=OUTFITS.pajama; var b=new Image(); b.src=OUTFITS.casual; var c=new Image(); c.src='sleep-bed.webp'; var d=new Image(); d.src='sleep-desk.webp'; })();
+  (function(){ var a=new Image(); a.src=OUTFITS.pajama; var b=new Image(); b.src=OUTFITS.casual; ['uniform','pajama','casual'].forEach(function(o){ ['bed','desk','floor'].forEach(function(sp){ var im=new Image(); im.src=['sleep',sp,o].join('-')+'.jpg'; }); }); })();
 
   /* ---------- dom ---------- */
   var $=function(id){ return document.getElementById(id); };
@@ -1119,7 +1147,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
   var alarmEl=$('alarm'), alarmTimeBig=$('alarmTimeBig'), alarmTitleEl=$('alarmTitle'), alarmSub=$('alarmSub');
   var swAlarm=$('swAlarm'), alarmTime=$('alarmTime'), btnAlarmPreview=$('btnAlarmPreview'), alarmNote=$('alarmNote');
   var alarmMoods=$('alarmMoods'), btnAlarmAgain=$('btnAlarmAgain'), btnAlarmOff=$('btnAlarmOff');
-  var roomBg=app.querySelector('.room-bg'), sleepScene=$('sleepScene');
+  var roomBg=app.querySelector('.room-bg'), sleepScene=$('sleepScene'), wakeVideo=$('wakeVideo');
   var veilPanel=veil.querySelector('.veil-panel');
   /* v2.2.0 — 19.4초 영상 룸 · 대기 화면 · 모바일 연동 */
   var pcVideo=$('pcVideo'), pcWait=$('pcWait'), btnWaitBack=$('btnWaitBack'), btnFullscreen=$('btnFullscreen');
@@ -1346,6 +1374,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
     state.outfit=key;
     paintLuna();
     updateOutfitUI();
+    if(sleeping && !waking) applySleepScene();
     if(save) lsSet(K_OUTFIT, key);
     if(typeof updateVideoOutfit==='function') updateVideoOutfit(); /* v2.2.0 — 영상도 같은 옷으로 */
     if(typeof syncPushOutfit==='function') syncPushOutfit(key);     /* v2.2.0 — 폰·PC 옷 연동 */
@@ -1696,7 +1725,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
   }
 
 /* ============================================================================
-   v2.2.0 — AI 스토어 계정 · PC↔휴대폰 연동 (Supabase game_saves · app_id=luna-room-sync)
+   v2.2.0 — AI 시티샵 계정 · PC↔휴대폰 연동 (Supabase game_saves · app_id=luna-room-sync)
 
    · 같은 Supabase 프로젝트(cyedllqsyexypguvgezi)의 기존 공개 publishable 키만 사용 (비밀 키 금지)
    · 기존 테이블 game_saves (user_id, app_id, data jsonb, updated_at · PK (user_id, app_id) · RLS user_id=auth.uid())
@@ -1742,7 +1771,7 @@ function syncLoadSession(){
     if(!raw) raw=lsGet(K_SYNC_SESSION);
   } else {
     raw=lsGet(K_SYNC_SESSION);
-    // PC 웹: AI 스토어에 이미 로그인한 세션이 있으면(같은 오리진) 그 계정을 그대로 쓴다.
+    // PC 웹: AI 시티샵에 이미 로그인한 세션이 있으면(같은 오리진) 그 계정을 그대로 쓴다.
     // (사용자가 루나 연동에서 「로그아웃」을 누른 경우엔 자동 사용하지 않는다)
     if(!raw && lsGet(K_SYNC_LOGGED_OUT)!=='1') raw=lsGet(K_SYNC_STORE_SESSION);
   }
@@ -1875,7 +1904,7 @@ function refreshSyncUI(){
   var signed=!!sync.session;
   if(syncAuth) syncAuth.hidden = signed;
   if(syncAccount) syncAccount.hidden = !signed;
-  if(syncAccountText) syncAccountText.textContent = signed ? (sync.session.user.email || 'AI 스토어 계정으로 로그인됨') : '';
+  if(syncAccountText) syncAccountText.textContent = signed ? (sync.session.user.email || 'AI 시티샵 계정으로 로그인됨') : '';
   var paired=syncIsPaired();
   var pairLabel = SYNC_PLATFORM==='phone' ? 'PC와 연결하기' : '모바일과 연결하기';
   var moveLabel = SYNC_PLATFORM==='phone' ? 'PC 이동' : '모바일 이동';
@@ -2019,7 +2048,7 @@ function syncSignInFn(){
     sync.session=s; sync.signedIn=true; syncPersistSession();
     try{ localStorage.removeItem(K_SYNC_LOGGED_OUT); }catch(e){}
     if(syncPw) syncPw.value='';
-    syncAfterSignIn(true).then(function(){ toast('AI 스토어 계정으로 로그인했어'); });
+    syncAfterSignIn(true).then(function(){ toast('AI 시티샵 계정으로 로그인했어'); });
   });
 }
 function syncSignUpFn(){
@@ -2052,7 +2081,7 @@ function syncSignOutFn(){
   setSyncStatus('로그아웃했어.', '');
 }
 function syncPairFn(){
-  if(!sync.session){ setSyncStatus('먼저 AI 스토어 이메일 계정으로 로그인해 줘.', 'err'); return; }
+  if(!sync.session){ setSyncStatus('먼저 AI 시티샵 이메일 계정으로 로그인해 줘.', 'err'); return; }
   if(sync.busy) return;
   sync.busy=true; setSyncBusy(true);
   var patch = SYNC_PLATFORM==='phone' ? { phone_paired:true } : { pc_paired:true };
@@ -2201,6 +2230,7 @@ function syncInit(){
       app.classList.remove('video-mode');
     });
     pcVideo.addEventListener('click', function(){
+      if(sleeping){ wakeUp(); return; }
       if(state.muted || lunaAway) return;
       var arr=['head','cape','poke','boots','enter'];
       var key=arr[Math.floor(Math.random()*arr.length)];
@@ -2437,7 +2467,7 @@ function syncInit(){
   function v5LoopSrcFor(o){ return o==='casual' ? 'luna-video-casual.mp4' : 'luna-video-uniform.mp4'; }
   function v5LoopOutfit(){ return state.outfit==='uniform' || state.outfit==='casual'; }
   function v5LoopActive(){
-    return !!(pcVideo && v5LoopOutfit() && pcVideoOutfit===v5LoopSrcFor(state.outfit) && !pcVideo.loop);
+    return !!(pcVideo && v5LoopOutfit() && pcVideoOutfit===v5LoopSrcFor(state.outfit) && !pcVideo.loop && !sleeping && !waking);
   }
   function v5LoopReenter(){
     if(!pcVideo || videoFailed) return;
@@ -2535,7 +2565,7 @@ function syncInit(){
   function fireAlarm(){
     var cfg=resolveAlarm();
     activeAlarmCfg=cfg;
-    if(sleeping) exitSleepVisual();
+    if(sleeping || waking) exitSleepVisual();
     sleepPending=false;
     stopWander();
     touchActivity();
@@ -2758,29 +2788,60 @@ function syncInit(){
     }
   }
 
-  /* ---------- idle sleep (real bed / desk scenes) ---------- */
-  var sleeping=false, sleepPending=false, sleepVariant='bed', wakeTimer=0, lastActive=performance.now();
-  var SLEEP_TEXT={ bed:'침대에서 자는 중…', desk:'책상에서 꾸벅꾸벅…' };
+  /* ---------- v2.2.7 — 랜덤 3곳 수면(침대·책상·바닥) × 옷 3벌 + 6초 기상 영상 · 장소별 기상 목소리 ---------- */
+  var SLEEP_SPOTS=['bed','desk','floor'];
+  var SLEEP_TEXT={ bed:'침대에서 자는 중…', desk:'책상에서 꾸벅꾸벅…', floor:'바닥에서 새근새근…' };
+  var SLEEP_ARIA={ bed:'침대에서 자는 루나 — 누르면 깨워요', desk:'책상에서 꾸벅꾸벅 자는 루나 — 누르면 깨워요', floor:'바닥에서 잠든 루나 — 누르면 깨워요' };
+  var WAKE_CLIP={ bed:'wakeBed', desk:'wakeDesk', floor:'wakeFloor' };
+  var sleeping=false, sleepPending=false, sleepSpot='bed', lastSleepSpot='', waking=false, wakeTimer=0, wakeDoneTimer=0, lastActive=performance.now();
   function touchActivity(){ lastActive=performance.now(); }
+  function pickSleepSpot(){
+    var pool=SLEEP_SPOTS.slice();
+    if(lastSleepSpot && pool.length>1){ pool=pool.filter(function(s){ return s!==lastSleepSpot; }); }
+    var s=pool[Math.floor(Math.random()*pool.length)] || 'bed';
+    lastSleepSpot=s;
+    return s;
+  }
+  function sleepStillFor(spot, outfit){ return 'sleep-'+(spot||'bed')+'-'+(outfit||'uniform')+'.jpg'; }
+  function wakeClipFor(spot, outfit){ return 'wake-'+(spot||'bed')+'-'+(outfit||'uniform')+'.mp4'; }
+  function applySleepScene(){
+    if(!sleepScene) return;
+    sleepScene.dataset.scene=sleepSpot;
+    sleepScene.dataset.outfit=state.outfit;
+    if(sleepText) sleepText.textContent=SLEEP_TEXT[sleepSpot] || SLEEP_TEXT.bed;
+    sleepScene.setAttribute('aria-label', SLEEP_ARIA[sleepSpot] || SLEEP_ARIA.bed);
+    var shot=sleepScene.querySelector('.sleep-shot');
+    if(shot) shot.style.backgroundImage='url("'+sleepStillFor(sleepSpot, state.outfit)+'")';
+  }
   function updateSleepUI(){
-    btnSleep.textContent = sleeping ? '루나 깨우기' : '지금 재우기';
-    if(sleeping){
-      sleepText.textContent = SLEEP_TEXT[sleepVariant] || SLEEP_TEXT.bed;
-      sleepScene.dataset.scene = sleepVariant;
-      sleepScene.setAttribute('aria-label', sleepVariant==='desk' ? '책상에서 꾸벅꾸벅 자는 루나 — 누르면 깨워요' : '침대에서 자는 루나 — 누르면 깨워요');
+    if(btnSleep) btnSleep.textContent = sleeping ? '깨우기' : '재우기';
+    if(sleeping) applySleepScene();
+    if(typeof syncSleepQuick==='function') syncSleepQuick();
+  }
+  function stopWakeVideo(){
+    clearTimeout(wakeDoneTimer); wakeDoneTimer=0;
+    if(wakeVideo){
+      try{ wakeVideo.onended=null; wakeVideo.onerror=null; wakeVideo.pause(); }catch(e){}
+      wakeVideo.classList.remove('on');
+      wakeVideo.removeAttribute('src');
+      try{ wakeVideo.load(); }catch(e){}
     }
   }
   function exitSleepVisual(){
-    if(!sleeping) return;
-    sleeping=false;
+    if(!sleeping && !waking) return;
+    sleeping=false; waking=false;
+    stopWakeVideo();
     app.classList.remove('sleeping');
     lunaBob.classList.remove('sleep-bed','sleep-desk','sleep-rug');
     updateSleepUI();
+    if(typeof onWakeFinished==='function') onWakeFinished();
   }
-  function beginSleep(scene){
+  function beginSleep(spot){
     if(sleeping) return;
+    stopWakeVideo();
     sleeping=true;
-    sleepVariant = (scene==='desk') ? 'desk' : 'bed';
+    waking=false;
+    sleepSpot = (spot==='desk'||spot==='floor') ? spot : 'bed';
     hideHint();
     clearTimeout(exprTimer); exprTimer=0;
     lunaDrift.classList.remove('walking');
@@ -2790,45 +2851,85 @@ function syncInit(){
     setExpr('sleepy', 0);
     updateSleepUI();
     try{ sleepScene.focus({preventScroll:true}); }catch(e){}
+    if(typeof onSleepBegan==='function') onSleepBegan();
   }
   function goToSleep(force){
-    if(sleeping || sleepPending || !state.entered || state.busy || alarmOpen || drawerOpen) return;
+    if(sleeping || sleepPending || waking || !state.entered || state.busy || alarmOpen || drawerOpen) return;
+    if(typeof pcSleepBlocked==='function' && pcSleepBlocked()) return;
     stopWander();
     hideHint();
     clearTimeout(exprTimer); exprTimer=0;
-    if(roomPos>=0.78){ beginSleep('bed'); return; }
-    if(roomPos>=0.55){ beginSleep('desk'); return; }
-    /* 창가·문가라면 잠잘 곳까지 걸어간 다음에 잠들어 */
-    var goBed = Math.random()<0.5;
-    var target = goBed ? PLACES[3].pos : PLACES[2].pos;
-    var scene = goBed ? 'bed' : 'desk';
-    sleepPending=true;
-    walkTo(target, { onArrive:function(){
-      if(!sleepPending) return;
-      sleepPending=false;
-      beginSleep(scene);
-    }});
+    beginSleep(pickSleepSpot());
+  }
+  function finishWake(){
+    if(!waking) return;
+    waking=false; sleeping=false;
+    stopWakeVideo();
+    app.classList.remove('sleeping');
+    lunaBob.classList.remove('sleep-bed','sleep-desk','sleep-rug');
+    updateSleepUI();
+    touchActivity();
+    setExpr('shy', 3600);
+    react('r-head', 940);
+    toast('루나가 눈을 떴어');
+    if(typeof onWakeFinished==='function') onWakeFinished();
   }
   function wakeUp(){
-    if(!sleeping) return;
-    exitSleepVisual();
+    if(!sleeping || waking) return;
+    waking=true;
+    var spot=sleepSpot, outfit=state.outfit;
+    hideHint();
     touchActivity();
-    var r=lunaWrap.getBoundingClientRect(), ar=app.getBoundingClientRect();
-    var cx=r.left+r.width/2-ar.left, cy=r.top+r.height*0.26-ar.top;
-    ripple(cx, cy); burst(cx, cy-6, 7, 34, 82);
-    setExpr('sleepy', 0);
     clearTimeout(wakeTimer);
-    wakeTimer=setTimeout(function(){ setExpr('shy', 3600); react('r-head', 940); }, 460);
-    playClip(isNight() ? 'night' : 'enter');
-    toast('루나가 눈을 떴어');
+    /* 1) 기상 영상 — 잠든 곳·옷에 맞는 6초 클립(루나가 일어나 방에 서는 장면) */
+    if(wakeVideo){
+      try{
+        wakeVideo.setAttribute('data-spot', spot);
+        wakeVideo.setAttribute('data-outfit', outfit);
+        wakeVideo.setAttribute('src', wakeClipFor(spot, outfit));
+        try{ wakeVideo.currentTime=0; }catch(e){}
+        wakeVideo.classList.add('on');
+        wakeVideo.onended=function(){ finishWake(); };
+        wakeVideo.onerror=function(){ finishWake(); };
+        var p=wakeVideo.play(); if(p && p.catch) p.catch(function(){});
+      }catch(e){}
+      clearTimeout(wakeDoneTimer);
+      wakeDoneTimer=setTimeout(function(){ if(waking) finishWake(); }, 7200);
+    } else {
+      wakeDoneTimer=setTimeout(function(){ if(waking) finishWake(); }, 500);
+    }
+    /* 2) 장소별 한국어 기상 대사 — 자막 + 목소리 */
+    setExpr('sleepy', 0);
+    playClip(WAKE_CLIP[spot] || 'wakeBed');
   }
   function checkIdle(){
-    if(sleeping || sleepPending || !state.entered || state.busy || alarmOpen || drawerOpen) return;
+    if(sleeping || sleepPending || waking || !state.entered || state.busy || alarmOpen || drawerOpen) return;
     var idle=performance.now()-lastActive;
     var limit=(curExpr==='sleepy') ? 8000 : 300000;
     if(idle>=limit) goToSleep();
   }
   setInterval(checkIdle, 1000);
+
+  /* ---------- v2.2.9 — PC 영상 룸 수면/기상 연동 (재우기 → 잠든 장면 · 누르면 깨우기 → 6초 기상 영상 → 걷기 복귀) ---------- */
+  function pcSleepBlocked(){ return !!(typeof lunaAway!=='undefined' && lunaAway) || (typeof doorBusy==='function' && doorBusy()) || (typeof doorPhase!=='undefined' && doorPhase!=='home'); }
+  function onSleepBegan(){
+    try{ if(pcVideo) pcVideo.pause(); }catch(e){}
+  }
+  function resumeWalkingAfterSleep(){
+    if(!pcVideo || typeof videoFailed==='undefined' || videoFailed) return;
+    if(!state.entered || lunaAway || doorPhase!=='home') return;
+    if(!app.classList.contains('video-mode')) return;
+    try{ pcVideo.playbackRate=1; }catch(e){}
+    try{ pcVideo.currentTime=0; }catch(e){}
+    updateVideoOutfit(true);
+    playVideoNow();
+  }
+  function onWakeFinished(){ resumeWalkingAfterSleep(); }
+  function syncSleepQuick(){
+    var el=$('btnSleepQuickTxt'), b=$('btnSleepQuick');
+    if(el) el.textContent = sleeping ? '깨우기' : '재우기';
+    if(b) b.setAttribute('aria-label', sleeping ? '루나 깨우기' : '루나 재우기');
+  }
 
   /* ---------- build voice list ---------- */
   (function buildVoiceList(){
@@ -2933,6 +3034,11 @@ function syncInit(){
     closeDrawer();
     setTimeout(function(){ goToSleep(true); }, 440);
   });
+  var btnSleepQuick=$('btnSleepQuick');
+  if(btnSleepQuick) btnSleepQuick.addEventListener('click', function(){
+    if(sleeping){ wakeUp(); return; }
+    goToSleep(true);
+  });
   sleepScene.addEventListener('click', function(e){
     if(sleeping){ e.stopPropagation(); wakeUp(); }
   });
@@ -2966,12 +3072,12 @@ function syncInit(){
   updateSleepUI();
   setExpr('default', 0);
   Object.keys(audio).forEach(function(k){ audio[k].muted=state.muted; });
-  syncInit(); /* v2.2.0 — AI 스토어 계정 · 모바일↔PC 연동 (2.5초 폴링) */
+  syncInit(); /* v2.2.0 — AI 시티샵 계정 · 모바일↔PC 연동 (2.5초 폴링) */
 })();
 </script>
 
 <script id="luna-pc-fullscreen">
-/* AI 스토어 luna-pc/ 배포본 전용 훅: 「방문 열기」를 누르면 브라우저 전체 화면으로 방을 연다.
+/* AI 시티샵 luna-pc/ 배포본 전용 훅: 「방문 열기」를 누르면 브라우저 전체 화면으로 방을 연다.
    전체 화면을 지원하지 않거나 거부돼도 방은 그대로 열린다. (원본 apps/luna-room/index.html 은 그대로) */
 (function(){
   var btn = document.getElementById('btnEnter');

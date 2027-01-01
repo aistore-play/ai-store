@@ -1,13 +1,13 @@
 {
   "id": "luna-room",
   "name": "달빛 방 · 루나",
-  "versionCode": 17,
-  "versionName": "2.2.6",
+  "versionCode": 18,
+  "versionName": "2.2.7",
   "packageName": "com.yohan.lunaroom",
   "updatedAt": "2027-01-02",
-  "sizeBytes": 13301610,
-  "sha256": "b20a2c0d7aa9e103ab1589350d0579423b628e65f854ff113d1b11e1caffde05",
-  "downloadUrl": "https://aistore-play.github.io/ai-store/downloads/luna-room-v2.2.6-debug.apk",
+  "sizeBytes": 20685190,
+  "sha256": "6dceffc816351486136cb0b3e83fff14a0d6347dd4e541d81dc40198bd144426",
+  "downloadUrl": "https://aistore-play.github.io/ai-store/downloads/luna-room-v2.2.7-debug.apk",
   "storeUrl": "https://aistore-play.github.io/ai-store/",
-  "changelog": "v2.2.6 — 사복(casual)도 교복과 똑같이 15초 v5 영상(luna-video-casual.mp4 · 720×1280 · 360프레임 · H.264 Main@3.1 · CRF 25)으로 바뀌었어요. 사복 v5는 끝 프레임(f359)에 닿으면 위치가 같은 f61(t=2.542초)부터 이어서 다시 걷고(isLooping=false · onVideoCompleted seekTo(2542ms, SEEK_CLOSEST) + start() · 첫 재생은 t=0부터), 「PC 이동」·「폰으로 불러오기」 때는 사복 전용 문 전환 영상(luna-door-exit-casual.mp4 · luna-door-enter-casual.mp4)이 1회 재생돼요. 잠옷 19.4초 풀룸 투어와 빈 방 대기 영상(luna-away.mp4)은 기존처럼 네이티브 루프로 반복되고, v2.2.5 교복 v5 2.042초 이어 걷기 루프 · v2.2.4 문 열고 닫기 원샷 전환(luna-door-exit.mp4 · luna-door-enter.mp4 · empty-room.jpg · 「PC 방에 있어요」 배지) · v2.2.3 옷별 탭 목소리 · v2.2.1 깜빡임 수정 · v2.2.0 PC↔휴대폰 연동은 그대로예요. — v2.2.5 — 루나가 홈 화면 달빛 방을 걸을 때, 영상이 끝나도 문 앞으로 순간이동하지 않고 지금 서 있는 위치에서 이어서 다시 걸어요. 교복 v5 15초 원테이크 v5 영상의 끝 프레임(f359)과 루나 위치가 같은 f49(t=2.042초)부터 다시 시작하기 때문이에요 — 첫 재생(배경화면 시작 · 문 열고 들어오기 · 「폰으로 불러오기」)은 문 앞 t=0부터 시작하고, 그 뒤 반복부터는 MediaPlayer의 isLooping을 끄고 재생이 끝날 때마다 seekTo(2042ms)(API 26+ SEEK_CLOSEST) + start()로 위치 순간이동 없이 계속 걸어가요. 잠옷·사복 19.4초 풀룸 투어와 빈 방 대기 영상(luna-away.mp4)은 기존처럼 반복 재생되고, 문을 열고 나가고 들어오는 원샷 전환(luna-door-exit.mp4 · luna-door-enter.mp4 · empty-room.jpg · 「PC 방에 있어요」 배지)과 v2.2.4 네이티브 9:16 풀스크린 영상(720×1280 · edge-to-edge · 15초 원테이크 v5 · #0e1226 독 · 단일 MediaPlayer reset() 스왑) · v2.2.3 옷별 탭 목소리(별 망토 · 잠옷 · 외출복 · voice-cape-pajama.mp3 · voice-cape-casual.mp3) · v2.2.1 깜빡임 완전 수정(영상 모드 lockCanvas 0 · 재시도 타이머 없음) · v2.2.0 PC↔휴대폰 연동 · 적용 해지 · BGM·목소리 스위치는 그대로예요."
+  "changelog": "v2.2.7 — 「재우기」를 누르면 침대·책상·바닥 3곳 중 랜덤(직전 장소 회피)으로 잠들고, 옷 3벌 × 3곳 = 9종의 실제 수면 장면(sleep-<곳>-<옷>.jpg)이 보여요. 잠든 루나/방을 누르면 그 장소·옷의 6초 기상 영상(wake-<곳>-<옷>.mp4 · 720×1280 hdfloor · H.264 Main@3.1 · 24fps · CRF26)과 장소별 기상 목소리(voice-wakeup-bed·desk·floor.mp3 · 자막 표시)로 깨서 방으로 복귀해요. 라이브 배경화면은 ACTION_SCREEN_OFF(3초 이상)·재부팅 후 첫 홈 화면에서 스스로 랜덤한 곳에서 자고, 탭하면 기상 영상+목소리 후 걷기로 복귀하며, 알람 시간에는 즉시 깨어 알람 목소리를 틀어 줘요. 스토어 표시 이름이 AI 시티샵으로 바뀌었어요. — v2.2.6 — 사복(casual)도 교복과 똑같이 15초 v5 영상(luna-video-casual.mp4 · 720×1280 · 360프레임 · H.264 Main@3.1 · CRF 25)으로 바뀌었어요. 사복 v5는 끝 프레임(f359)에 닿으면 위치가 같은 f61(t=2.542초)부터 이어서 다시 걷고(isLooping=false · onVideoCompleted seekTo(2542ms, SEEK_CLOSEST) + start() · 첫 재생은 t=0부터), 「PC 이동」·「폰으로 불러오기」 때는 사복 전용 문 전환 영상(luna-door-exit-casual.mp4 · luna-door-enter-casual.mp4)이 1회 재생돼요. 잠옷 19.4초 풀룸 투어와 빈 방 대기 영상(luna-away.mp4)은 기존처럼 네이티브 루프로 반복되고, v2.2.5 교복 v5 2.042초 이어 걷기 루프 · v2.2.4 문 열고 닫기 원샷 전환(luna-door-exit.mp4 · luna-door-enter.mp4 · empty-room.jpg · 「PC 방에 있어요」 배지) · v2.2.3 옷별 탭 목소리 · v2.2.1 깜빡임 수정 · v2.2.0 PC↔휴대폰 연동은 그대로예요. — v2.2.5 — 루나가 홈 화면 달빛 방을 걸을 때, 영상이 끝나도 문 앞으로 순간이동하지 않고 지금 서 있는 위치에서 이어서 다시 걸어요. 교복 v5 15초 원테이크 v5 영상의 끝 프레임(f359)과 루나 위치가 같은 f49(t=2.042초)부터 다시 시작하기 때문이에요 — 첫 재생(배경화면 시작 · 문 열고 들어오기 · 「폰으로 불러오기」)은 문 앞 t=0부터 시작하고, 그 뒤 반복부터는 MediaPlayer의 isLooping을 끄고 재생이 끝날 때마다 seekTo(2042ms)(API 26+ SEEK_CLOSEST) + start()로 위치 순간이동 없이 계속 걸어가요. 잠옷·사복 19.4초 풀룸 투어와 빈 방 대기 영상(luna-away.mp4)은 기존처럼 반복 재생되고, 문을 열고 나가고 들어오는 원샷 전환(luna-door-exit.mp4 · luna-door-enter.mp4 · empty-room.jpg · 「PC 방에 있어요」 배지)과 v2.2.4 네이티브 9:16 풀스크린 영상(720×1280 · edge-to-edge · 15초 원테이크 v5 · #0e1226 독 · 단일 MediaPlayer reset() 스왑) · v2.2.3 옷별 탭 목소리(별 망토 · 잠옷 · 외출복 · voice-cape-pajama.mp3 · voice-cape-casual.mp3) · v2.2.1 깜빡임 완전 수정(영상 모드 lockCanvas 0 · 재시도 타이머 없음) · v2.2.0 PC↔휴대폰 연동 · 적용 해지 · BGM·목소리 스위치는 그대로예요."
 }
