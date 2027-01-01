@@ -1,4 +1,4 @@
-/* AI 스토어 서비스 워커 (#4254 — PWA 「홈 화면에 설치」 · #4453 v2 · #4454 v3 · 2026-12-28 v4 · 2026-12-29 v5 · v6 캐시 강제 갱신)
+/* AI 스토어 서비스 워커 (#4254 — PWA 「홈 화면에 설치」 · #4453 v2 · #4454 v3 · 2026-12-28 v4 · 2026-12-29 v5 · v6 캐시 강제 갱신 · 2027-01-01 v7 달빛 방 · 루나 배포)
  *
  * - http/https 호스팅에서만 등록된다 (file:// 에서는 브라우저가 서비스 워커를 지원하지 않음).
  * - 앱 셸(index.html·apps.json·manifest·아이콘)을 캐시해 두었다가 오프라인일 때만 보여 준다.
@@ -9,9 +9,10 @@
  *   (v4: 2026-12-28 초원 달리기 최신화 — 마왕 성·PC/모바일 모드·겹침 방지 반영)
  *   (v5: 2026-12-29 오즈의 마법 학원 스토어 카탈로그 제외)
  *   (v6: 2026-12-29 #4455 구간 분리 — 통합·게임 모바일·게임 피시·커뮤니케이션·AI 노래·AI 소설·AI 만화·AI 웹툰·즐겨찾기·설정 + 구간별 검색 제한)
+ *   (v7: 2027-01-01 달빛 방 · 루나 v1.2.0 배포 — version/*.json·downloads/*.apk 는 캐시하지 않고 항상 최신을 받음)
  * - 게임 데이터는 서비스 워커가 건드리지 않는다.
  */
-var CACHE_NAME = 'ai-store-shell-v6';
+var CACHE_NAME = 'ai-store-shell-v7';
 var SHELL_FILES = [
   './index.html',
   './apps.json',
@@ -49,6 +50,8 @@ self.addEventListener('fetch', function (event) {
   var url;
   try { url = new URL(event.request.url); } catch (e) { return; }
   if (url.origin !== self.location.origin) return; // 외부 요청은 손대지 않음
+  // v7: 버전 매니페스트(version/*.json)와 APK 파일(downloads/*.apk)은 서비스 워커가 캐시하지 않는다 — 항상 최신을 받는다
+  if (url.pathname.indexOf('/version/') !== -1 || /\/downloads\/[^/]+\.apk$/i.test(url.pathname)) return;
   var netReq = event.request;
   try {
     // HTTP 캐시(max-age=600)를 건너뛰고 항상 최신 파일을 받는다 (navigate 요청은 새 Request 로 만들어야 안전)

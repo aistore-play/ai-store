@@ -1,0 +1,13 @@
+{
+  "id": "luna-room",
+  "name": "달빛 방 · 루나",
+  "versionCode": 3,
+  "versionName": "1.2.0",
+  "packageName": "com.yohan.lunaroom",
+  "updatedAt": "2027-01-01",
+  "sizeBytes": 4184014,
+  "sha256": "fef736175b0b0b1713e4d06cd48049af27a5ba72151c56d48123e5925f5aec18",
+  "downloadUrl": "https://aistore-play.github.io/ai-store/downloads/luna-room-v1.2.0-debug.apk",
+  "storeUrl": "https://aistore-play.github.io/ai-store/",
+  "changelog": "AI 스토어 자동 업데이트 확인 연결 · 파노라마 라이브 배경화면 · 백그라운드 알람"
+}
