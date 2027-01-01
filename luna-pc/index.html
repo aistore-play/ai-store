@@ -656,7 +656,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 .app.video-mode .room-bg,.app.video-mode .room-tint,.app.video-mode .motes,.app.video-mode .vignette,.app.video-mode .sleep-dim,.app.video-mode .luna-wrap,.app.video-mode .sleep-scene,.app.video-mode .hud .seg,.app.video-mode .hint{display:none !important}
 .app.pc-away .pc-video,.app.pc-away .pc-video-vig,.app.pc-away .room-bg,.app.pc-away .room-tint,.app.pc-away .motes,.app.pc-away .vignette,.app.pc-away .sleep-dim,.app.pc-away .luna-wrap,.app.pc-away .sleep-scene,.app.pc-away .hud .seg,.app.pc-away .hint,.app.pc-away .caption,.app.pc-away .fx{display:none !important}
 .app.pc-away .hud{visibility:visible;opacity:1}
-/* ---------- v2.2.2 — 15초 원테이크(교복 16:9): 1280×720 영상은 center center ---------- */
+/* ---------- v2.2.2 — 15초 원테이크(교복 16:9): 1280×720 영상은 center center (v2.2.4에서 교복 영상 최종 v5로 갱신) ---------- */
 .pc-video[data-outfit="uniform"]{object-fit:cover;object-position:center center}
 .pc-wait{position:absolute;inset:0;z-index:28;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#070a1e;padding:24px}
 .pc-wait[hidden]{display:none}
@@ -745,7 +745,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
   <div class="vignette" aria-hidden="true"></div>
   <div class="sleep-dim" aria-hidden="true"></div>
 
-  <!-- v2.2.2 — PC 영상 룸: 교복은 1280×720·15초 원테이크(무음·무한 반복 · 16:9 커버), 잠옷·사복은 720×1280·19.4초 풀룸 투어 -->
+  <!-- v2.2.4 — PC 영상 룸: 교복은 최종 v5 1280×720·15초 원테이크(무음·무한 반복 · 16:9 커버 center center), 잠옷·사복은 720×1280·19.4초 풀룸 투어 -->
   <video id="pcVideo" class="pc-video" muted loop playsinline autoplay preload="auto" aria-label="달빛 방을 걷고 있는 루나"></video>
   <div class="pc-video-vig" aria-hidden="true"></div>
 

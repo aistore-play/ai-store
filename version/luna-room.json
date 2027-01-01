@@ -1,13 +1,13 @@
 {
   "id": "luna-room",
   "name": "달빛 방 · 루나",
-  "versionCode": 13,
-  "versionName": "2.2.2",
+  "versionCode": 14,
+  "versionName": "2.2.3",
   "packageName": "com.yohan.lunaroom",
   "updatedAt": "2027-01-01",
-  "sizeBytes": 12205337,
-  "sha256": "73920e5db9e6300f905582a4412bffe23b85c78809e06461331c565e06e815a1",
-  "downloadUrl": "https://aistore-play.github.io/ai-store/downloads/luna-room-v2.2.2-debug.apk",
+  "sizeBytes": 10308605,
+  "sha256": "1965d058e0a5c31434af931dcadb470cf1e1475207ba12f50b6bbb2c8d622440",
+  "downloadUrl": "https://aistore-play.github.io/ai-store/downloads/luna-room-v2.2.3-debug.apk",
   "storeUrl": "https://aistore-play.github.io/ai-store/",
-  "changelog": "v2.2.2 — 어깨(망토)를 쓰다듬을 때 루나의 대사와 목소리가 옷에 맞게 바뀌어요. 교복은 「어? 내 별 망토, 그렇게 예쁜가 봐? 고마워.」(voice-cape.mp3), 잠옷은 「어? 내 잠옷, 그렇게 예쁜가 봐? 포근해서 좋아.」(voice-cape-pajama.mp3), 사복은 「어? 내 외출복, 그렇게 예쁜가 봐? 고마워.」(voice-cape-casual.mp3)로 반응하고, 설정의 목소리 목록과 어깨 터치 존 이름도 입고 있는 옷(별 망토 · 잠옷 · 외출복)에 맞춰 함께 바뀌어요. v2.2.1의 깜빡임 완전 수정(영상 모드 lockCanvas 완전 제거 · MediaPlayer 단독 Surface · 재시도 타이머 삭제 · 클린 폴백)과 PC↔휴대폰 연동 · 「적용 해지」 · 19.4초 풀룸 투어 영상 3벌은 그대로예요."
+  "changelog": "v2.2.3 — 홈 화면 라이브 배경화면의 교복 영상이 15초 원테이크 v5로 새로워졌어요. 16:9 달빛 방 전체 장면(나무 문 · 초승달 창문 · 책상 · 별무늬 침대)이 20:9 갤럭시 화면에서도 잘리지 않도록 안전한 가운데 영역에 그대로 담고, 위아래는 은은하게 번진 달빛 배경으로 이어지다가 아래 27% 독·아이콘 영역에서 #0e1226 남색으로 부드럽게 녹아들어요. 이제 홈 화면에서 방을 탭하면 지금 입고 있는 옷에 맞는 어깨(망토) 목소리가 나와요 — 교복은 「어? 내 별 망토, 그렇게 예쁜가 봐? 고마워.」(voice-cape.mp3), 잠옷은 「어? 내 잠옷, 그렇게 예쁜가 봐? 포근해서 좋아.」(voice-cape-pajama.mp3), 사복은 「어? 내 외출복, 그렇게 예쁜가 봐? 고마워.」(voice-cape-casual.mp3)만 재생돼요. v2.2.1의 깜빡임 완전 수정(lockCanvas 제거 · MediaPlayer 단독 Surface · 재시도 타이머 삭제) · v2.2.2의 옷별 어깨 대사·목소리 · PC↔휴대폰 연동 · 잠옷·사복 19.4초 풀룸 투어 영상은 그대로예요."
 }
