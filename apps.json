@@ -671,6 +671,42 @@
       "accent": [
         "#b9a6e6",
         "#f3d999"
+      ],
+      "wallpaper": "mobile"
+    },
+    {
+      "id": "luna-room-pc",
+      "title": "달빛 방 · 루나 (PC)",
+      "emoji": "💻",
+      "icon": "assets/luna-room-icon.png",
+      "platform": "pc",
+      "category": "wallpaper",
+      "wallpaper": "pc",
+      "subTag": "AI 배경화면 · PC",
+      "version": "1.0.0",
+      "size": "2.9 MB",
+      "downloads": 0,
+      "updated": "2027-01-01",
+      "priceType": "free",
+      "price": 0,
+      "tagline": "PC 브라우저 전체 화면으로 여는 달빛 드는 마법 학원 방 — 루나가 살아 움직이는 PC 웹 라이브 룸",
+      "description": "PC 브라우저에서 바로 여는 「달빛 방 · 루나」 PC 웹 라이브 룸 버전이에요(Windows .exe 설치 파일이 아니라 웹 페이지 luna-pc/index.html이에요). 자정이 지난 마법 학원의 달빛 드는 방을 PC 화면에 꽉 차게 펼치고, 「방문 열기」를 누르면 문이 열리며 루나가 실제 한국어 목소리로 먼저 인사해요. 머리·볼·어깨(별 망토)·손·부츠를 건드리면 표정 7가지로 반응하고, 교복·잠옷·사복 옷장과 기분별 알람(다정·삐짐·화남·졸림), 자유 산책, 5분 자동 수면, 방 안 배경음악 4곡이 들어 있어요. 카드의 「🖥️ PC에서 열기」 버튼을 누르면 luna-pc/index.html이 새 탭에서 바로 열리고, 「방문 열기」를 누르면 브라우저 전체 화면으로 들어가요. 스마트폰 홈 화면 라이브 배경화면은 「달빛 방 · 루나」 모바일 버전(안드로이드 APK)을 설치해 주세요.",
+      "tags": [
+        "AI 배경화면",
+        "PC",
+        "라이브 룸",
+        "달빛 방"
+      ],
+      "downloadUrl": "luna-pc/index.html",
+      "downloadFileName": "luna-pc/index.html",
+      "openMode": "tab",
+      "installNote": "PC 브라우저 전용 웹 라이브 룸입니다(.exe·설치 파일 아님). 「🖥️ PC에서 열기」를 누르면 luna-pc/index.html이 새 탭에서 바로 열리고, 「방문 열기」를 누르면 브라우저 전체 화면으로 달빛 방에 들어가요. 소리는 「방문 열기」를 누른 뒤부터 나오고, 방 안 설정에서 BGM·목소리를 끄거나 켤 수 있어요. 인터넷에 연결된 PC 브라우저(Chrome·Edge·Safari 등)에서 열면 되고, 따로 설치할 파일은 없어요.",
+      "featured": false,
+      "demo": false,
+      "releaseStatus": "web",
+      "accent": [
+        "#b9a6e6",
+        "#f3d999"
       ]
     }
   ]
