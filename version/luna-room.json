@@ -1,13 +1,13 @@
 {
   "id": "luna-room",
   "name": "달빛 방 · 루나",
-  "versionCode": 9,
-  "versionName": "2.0.0",
+  "versionCode": 10,
+  "versionName": "2.1.0",
   "packageName": "com.yohan.lunaroom",
   "updatedAt": "2027-01-01",
-  "sizeBytes": 10601612,
-  "sha256": "2175802e13b0c32d6e42e618ce978647a8b91734bba47ef3f8de1327ec9ffdac",
-  "downloadUrl": "https://aistore-play.github.io/ai-store/downloads/luna-room-v2.0.0-debug.apk",
+  "sizeBytes": 13793576,
+  "sha256": "adca21e6787ae075498ce4854622f27ebe0e8efb54a84c2a0dc76f1bb6ef81d6",
+  "downloadUrl": "https://aistore-play.github.io/ai-store/downloads/luna-room-v2.1.0-debug.apk",
   "storeUrl": "https://aistore-play.github.io/ai-store/",
-  "changelog": "진짜 애니 영상 라이브 배경화면 3벌: 정지 스프라이트를 번갈아 그리던 배경화면을 MediaPlayer 영상 재생으로 업그레이드했어요. 교복(luna-video-uniform)·잠옷(luna-video-pajama)·사복(luna-video-casual) 각각에 무음·무한 반복 영상(H.264 720×1280 24fps 16초 핑퐁 루프)을 넣어 달빛 창가→책상→침대로 카메라가 따라가며 루나가 걷고, 침대 앞에서 바라보며 미소 지은 뒤 같은 길을 거꾸로 되짚어 제자리로 돌아와요(이음새 점프 없음). 영상이 화면을 꽉 채우도록 가운데 크롭(위 73% 달빛 방 + 아래 27% 짙은 남색 독 스트립), 첫 프레임 포스터로 검은 화면 없이 넘어가고, 보이지 않으면 즉시 일시정지, 화면이 사라지면 해제해요. 옷을 바꾸면 해당 영상으로 바로 바뀌고, BGM·목소리·터치 반응은 그대로이며, 영상 재생이 실패하면 조용히 스틸 이미지 캔버스로 폴백해요."
+  "changelog": "방 전체를 한 바퀴 도는 ~19.4초 포워드 풀룸 투어 3벌: v2.0.0의 16초 핑퐁(뒤 8초가 거꾸로 재생)을 없애고 앞으로만 걷는 한 편의 영상으로 이었어요. 방문 → 달빛 창문 → 책장·책상(따뜻한 스탠드 앞 클로즈업) → 0.58초 크로스 디졸브 → 창가/책상 → 별무늬 침대에서 미소. 교복·잠옷·사복 모두 720×1280 24fps 466프레임(19.42초) 무음 H.264 Main@3.1 영상이고, 바닥과 남색 독 스트립이 만나는 칼같은 경계선(y=933/934)은 34px 페더링으로 #0b0e1e에 부드럽게 녹였어요. 루프 이음새는 0.6초 동안 짙은 남색 #0b0e1e을 스쳐 지나가는 딥이라 거꾸로 걷는 구간 없이 점프 없이 반복돼요. 영상 엔진(첫 프레임 포스터, 보이지 않을 때 일시정지, 옷 즉시 전환, BGM·목소리·터치 더킹, 정적 캔버스 폴백)은 그대로예요."
 }
