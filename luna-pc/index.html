@@ -764,7 +764,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
           <div class="zzz" aria-hidden="true"><i>Z</i><i>Z</i><i>z</i></div>
           <button class="zone zone-head" id="zoneHead" type="button" aria-label="루나 머리와 초승달 핀 쓰다듬기"></button>
           <button class="zone zone-face" id="zoneFace" type="button" aria-label="루나 볼 콕 찌르기"></button>
-          <button class="zone zone-cape" id="zoneCape" type="button" aria-label="루나 어깨와 별 망토 쓰다듬기"></button>
+          <button class="zone zone-cape" id="zoneCape" type="button" aria-label="루나 어깨 쓰다듬기"></button>
           <button class="zone zone-body" id="zoneBody" type="button" aria-label="루나 콕 찌르기"></button>
           <button class="zone zone-arm zone-arm-l" id="zoneArmL" type="button" aria-label="루나 손 잡기"></button>
           <button class="zone zone-arm zone-arm-r" id="zoneArmR" type="button" aria-label="루나 손 잡기"></button>
@@ -1071,6 +1071,9 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
     in:   { src:'voice-move-in.mp3',  label:'옆 방에 막 도착했을 때', text:'똑똑… 방금 건너왔어. 여긴 좀 더 포근하네.' },
     night:{ src:'voice-night.mp3',    label:'손 잡고 인사할 때 (밤)', text:'벌써 늦었네. 오늘 하루도 정말 수고했어, 푹 쉬어.' },
     cape: { src:'voice-cape.mp3',     label:'어깨·별 망토를 쓰다듬을 때', text:'어? 내 별 망토, 그렇게 예쁜가 봐? 고마워.' },
+    /* v2.2.3 — 옷별 어깨 터치 대사: 교복=별 망토 · 잠옷 · 사복=외출복 */
+    capePajama:{ src:'voice-cape-pajama.mp3', label:'어깨·잠옷을 쓰다듬을 때', text:'어? 내 잠옷, 그렇게 예쁜가 봐? 포근해서 좋아.' },
+    capeCasual:{ src:'voice-cape-casual.mp3', label:'어깨·외출복을 쓰다듬을 때', text:'어? 내 외출복, 그렇게 예쁜가 봐? 고마워.' },
     boots:{ src:'voice-boots.mp3',    label:'다리·부츠를 콕콕할 때',   text:'앗, 발끝은 간질간질하니까 만지지 마, 응?' },
     alarm:      { src:'voice-alarm.mp3',        label:'알람 · 기본 기분', text:'일어날 시간이야! 눈 떠야지, 얼른!' },
     alarmHappy: { src:'voice-alarm-happy.mp3',  label:'알람 · 다정',     text:'일어날 시간이야! 오늘도 좋은 하루 보내자, 응?' },
@@ -1079,6 +1082,11 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
     alarmSleepy:{ src:'voice-alarm-sleepy.mp3', label:'알람 · 졸림',     text:'음… 일어날 시간인데… 나도 좀 더 자고 싶긴 하다…' }
   };
   var VKEYS=['enter','head','poke','cape','boots','out','in','night'];
+  /* v2.2.3 — 현재 옷에 맞는 어깨(별 망토 / 잠옷 / 외출복) 대사·목소리 */
+  var CAPE_CLIP={ uniform:'cape', pajama:'capePajama', casual:'capeCasual' };
+  var CAPE_ZONE_LABEL={ uniform:'루나 어깨와 별 망토 쓰다듬기', pajama:'루나 어깨와 잠옷 쓰다듬기', casual:'루나 어깨와 외출복 쓰다듬기' };
+  function capeKey(){ return CAPE_CLIP[state.outfit] || 'cape'; }
+  function clipKeyFor(k){ return k==='cape' ? capeKey() : k; }
 
   /* ---------- expressions ---------- */
   var EXPR={ default:'luna.webp', happy:'luna-happy.webp', shy:'luna-shy.webp', pout:'luna-pout.webp', annoyed:'luna-annoyed.webp', angry:'luna-angry.webp', sleepy:'luna-sleepy.webp' };
@@ -1180,8 +1188,9 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
     });
   }
   function markRow(key){
+    var rowKey=(key==='capePajama'||key==='capeCasual') ? 'cape' : key;
     var rows=voiceList.querySelectorAll('.v-row');
-    for(var i=0;i<rows.length;i++){ rows[i].classList.toggle('playing', rows[i].dataset.clip===key); }
+    for(var i=0;i<rows.length;i++){ rows[i].classList.toggle('playing', rows[i].dataset.clip===rowKey); }
   }
 
   /* ---------- sound toggle ---------- */
@@ -1316,6 +1325,17 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
   function updateOutfitUI(){
     var bs=outfitStrip.querySelectorAll('.outfit-btn');
     for(var i=0;i<bs.length;i++){ bs[i].setAttribute('aria-pressed', String(bs[i].dataset.outfit===state.outfit)); }
+    /* v2.2.3 — 어깨 터치 존·목소리 목록 라벨을 현재 옷(별 망토 / 잠옷 / 외출복)에 맞춰 갱신 */
+    var zc=$('zoneCape');
+    if(zc) zc.setAttribute('aria-label', CAPE_ZONE_LABEL[state.outfit] || CAPE_ZONE_LABEL.uniform);
+    var crow=voiceList.querySelector('.v-row[data-clip="cape"]');
+    if(crow){
+      var cc=CLIPS[capeKey()];
+      var clb=crow.querySelector('.v-label'), ctx=crow.querySelector('.v-text');
+      if(clb) clb.textContent=cc.label;
+      if(ctx) ctx.textContent=cc.text;
+      crow.setAttribute('aria-label', cc.label+': '+cc.text);
+    }
   }
   function setOutfit(key, save){
     if(!OUTFITS[key] || state.outfit===key) return;
@@ -1535,12 +1555,12 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
       poke.resetTimer=setTimeout(function(){ poke.count=0; }, 5200);
 
     } else if(kind==='cape'){
-      /* 어깨 / 별 망토 → 웃음, 반짝 */
+      /* 어깨 / 별 망토·잠옷·외출복 → 웃음, 반짝 (v2.2.3 옷별 대사) */
       ripple(pt.x, pt.y);
       burst(pt.x, pt.y, 10, 44, 100);
       react('r-cape', 840);
       setExpr('happy', 3600);
-      playClip('cape');
+      playClip(capeKey());
 
     } else if(kind==='legs'){
       /* 다리 / 부츠·슬리퍼 → 장난스런 삐짐 → 짜증, 살짝 폴짝 */
@@ -2548,7 +2568,7 @@ function syncInit(){
   /* ---------- build voice list ---------- */
   (function buildVoiceList(){
     VKEYS.forEach(function(k){
-      var c=CLIPS[k];
+      var c=CLIPS[clipKeyFor(k)];
       var b=document.createElement('button');
       b.type='button'; b.className='v-row'; b.dataset.clip=k;
       var meta=document.createElement('span'); meta.className='v-meta';
@@ -2563,7 +2583,7 @@ function syncInit(){
       b.appendChild(meta); b.appendChild(svg);
       b.addEventListener('click', function(){
         if(state.muted) setMuted(false, {save:true});
-        playClip(k);
+        playClip(clipKeyFor(k));
       });
       voiceList.appendChild(b);
     });

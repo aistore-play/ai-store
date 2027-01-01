@@ -1,13 +1,13 @@
 {
   "id": "luna-room",
   "name": "달빛 방 · 루나",
-  "versionCode": 12,
-  "versionName": "2.2.1",
+  "versionCode": 13,
+  "versionName": "2.2.2",
   "packageName": "com.yohan.lunaroom",
   "updatedAt": "2027-01-01",
-  "sizeBytes": 12125609,
-  "sha256": "a00d94211793e1099877dc01676655e37adf3a4c89bdd82755f97273f15a890e",
-  "downloadUrl": "https://aistore-play.github.io/ai-store/downloads/luna-room-v2.2.1-debug.apk",
+  "sizeBytes": 12205337,
+  "sha256": "73920e5db9e6300f905582a4412bffe23b85c78809e06461331c565e06e815a1",
+  "downloadUrl": "https://aistore-play.github.io/ai-store/downloads/luna-room-v2.2.2-debug.apk",
   "storeUrl": "https://aistore-play.github.io/ai-store/",
-  "changelog": "v2.2.1 — 라이브 배경화면이 깜빡이던 버그를 완전히 고쳤어요. 원인은 영상(MediaPlayer)을 준비하는 동안 같은 화면(Surface)에 lockCanvas로 첫 프레임을 계속 그려 넣고, 이어서 같은 Surface에 MediaPlayer를 붙이던 충돌이었어요(Samsung One UI에서 특히 심함). v2.2.1은 영상 모드에서 캔버스로 그리지 않고 MediaPlayer가 Surface를 혼자 쓰도록 바꿨고, 0.9초→2.2초 재시도 타이머 루프도 없앴어요. 혹시 영상이 한 번 실패하면 깨끗한 전체 프레임 스틸(폴백)로 조용히 머물다가, 홈 화면 Surface가 새로 만들어질 때 영상을 다시 시작해요. PC↔휴대폰 연동 · 「적용 해지」 · 19.4초 풀룸 투어 영상 3벌은 v2.2.0 그대로예요."
+  "changelog": "v2.2.2 — 어깨(망토)를 쓰다듬을 때 루나의 대사와 목소리가 옷에 맞게 바뀌어요. 교복은 「어? 내 별 망토, 그렇게 예쁜가 봐? 고마워.」(voice-cape.mp3), 잠옷은 「어? 내 잠옷, 그렇게 예쁜가 봐? 포근해서 좋아.」(voice-cape-pajama.mp3), 사복은 「어? 내 외출복, 그렇게 예쁜가 봐? 고마워.」(voice-cape-casual.mp3)로 반응하고, 설정의 목소리 목록과 어깨 터치 존 이름도 입고 있는 옷(별 망토 · 잠옷 · 외출복)에 맞춰 함께 바뀌어요. v2.2.1의 깜빡임 완전 수정(영상 모드 lockCanvas 완전 제거 · MediaPlayer 단독 Surface · 재시도 타이머 삭제 · 클린 폴백)과 PC↔휴대폰 연동 · 「적용 해지」 · 19.4초 풀룸 투어 영상 3벌은 그대로예요."
 }
