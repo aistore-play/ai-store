@@ -1,13 +1,13 @@
 {
   "id": "luna-room",
   "name": "달빛 방 · 루나",
-  "versionCode": 7,
-  "versionName": "1.5.0",
+  "versionCode": 8,
+  "versionName": "1.6.0",
   "packageName": "com.yohan.lunaroom",
   "updatedAt": "2027-01-01",
-  "sizeBytes": 4320395,
-  "sha256": "a36676180ade4baeed18478f9e027b3d92162a0485f60c4f18fef4976a1a5128",
-  "downloadUrl": "https://aistore-play.github.io/ai-store/downloads/luna-room-v1.5.0-debug.apk",
+  "sizeBytes": 4559649,
+  "sha256": "c58cdfd5b0322f3547172160e78f2654f0224a79d433266e103f820e7f942e94",
+  "downloadUrl": "https://aistore-play.github.io/ai-store/downloads/luna-room-v1.6.0-debug.apk",
   "storeUrl": "https://aistore-play.github.io/ai-store/",
-  "changelog": "진짜 걷기·옆모습 회전 프레임: 고무처럼 늘어나던 걷기 왜곡을 없애고 luna-walk-side(옆모습)와 luna-walk-right(보폭) 프레임을 부드러운 크로스페이드로 이어 걸어요 — 출발·방향 전환 시 옆모습을 거쳐 0.55초 박자로 보폭↔지나가기 전환(왼쪽은 좌우 반전), 멈추면 옆모습→정면으로 정착. 탭하면 웃는 표정, 밤 오래 서 있으면 졸린 표정으로 부드럽게 바뀌고, 잠옷·사복은 왜곡 없는 미끄러지는 보행. 자유 산책은 4개 구역을 완만한 출발·순항·도착으로 걷고 3.5–8초 쉬어요."
+  "changelog": "고스팅 제거 + 3벌 전부 걷기 프레임: 걷는 동안 두 포즈를 반투명으로 겹쳐 그리던 0.26초 크로스페이드(손·다리·얼굴 이중 노출)를 없애고 또렷한 셀 애니메이션 하드 컷으로 바꿨어요. 잠옷·사복에도 전용 걷기 프레임(luna-pajama/casual-walk-side·right)을 추가해 교복·잠옷·사복 세 벌 모두 정면→옆모습→보폭 3포즈로 걷고, 발걸음 박자는 약 0.46초(SIDE↔STRIDE 하드 컷), 들림 0.7%, 기울기 ±0.8°, 왼쪽은 좌우 반전. 웃음·졸림 같은 정면 자세끼리만 아주 짧은 단일 스프라이트 불투명도 컷을 써서 어떤 순간에도 두 포즈가 겹치지 않아요. 옷을 바꾸면 이전 옷 스프라이트는 즉시 해제."
 }
