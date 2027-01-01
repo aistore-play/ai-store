@@ -29,9 +29,10 @@
  *   (v24: 2027-01-02 PC luna-pc v2.2.6 — 문 전환 속도 다듬기: 문 쪽으로 되돌아 걷기 playbackRate 1.25(최대 1.35 · 안전 타임아웃 15초) · 문 열고 닫기 영상(luna-door-exit.mp4 · luna-door-enter.mp4) 0.88배속(부드럽고 차분하게 · 안전 타임아웃 9.5초))
  *   (v25: 2027-01-02 루나 v2.2.5 모바일 APK(versionCode 16) + PC luna-pc v2.2.7 — 교복 v5 2.042초 이어 걷기 루프: 끝 프레임 f359와 루나 위치가 같은 f49(t=2.042)부터 이어서 다시 걷기(첫 등장·문 들어오기는 t=0 · PC loop=false + ended/timeupdate t>=14.92 → currentTime 2.042 → play · 모바일 isLooping=false + onVideoCompleted seekTo(2042ms, SEEK_CLOSEST) + start()) · 잠옷·사복 19.4초 투어 loop=true 유지 · v2.2.6 문 전환 속도 다듬기·v2.2.4 문 전환 상태 기계 유지)
  *   (v26: 2027-01-02 PC luna-pc — AI 배경화면 💻 PC 카드에 Windows .exe 설치 연결: GitHub Release luna-pc-win-v1.0.0 의 LunaRoom-Installer.bat(설치 파일 2조각 자동 합치기 · SHA-256 확인 · 자동 실행) + 「🖥️ PC 웹으로 열기」 버튼(launchUrl = PC 웹 라이브 룸 luna-pc/) · apps.json luna-room-pc downloadUrl = LunaRoom-Installer.bat · launchUrl = PC 웹 라이브 룸 공개 주소)
+ *   (v27: 2027-01-02 루나 v2.2.6 모바일 APK(versionCode 17) + PC luna-pc v2.2.8 — 사복(casual) v5 15초 2.542초(f61) 이어 걷기 루프(uniform 2.042초/f49 유지 · pajama loop=true 유지) + 사복 전용 문 전환 영상 luna-door-exit-casual.mp4 · luna-door-enter-casual.mp4 · 사복 fallback-casual.jpg 갱신 · PC 16:9 1280×720/모바일 9:16 720×1280)
  * - 게임 데이터는 서비스 워커가 건드리지 않는다.
  */
-var CACHE_NAME = 'ai-store-shell-v26';
+var CACHE_NAME = 'ai-store-shell-v27';
 var SHELL_FILES = [
   './index.html',
   './apps.json',
