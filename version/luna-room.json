@@ -1,13 +1,13 @@
 {
   "id": "luna-room",
   "name": "달빛 방 · 루나",
-  "versionCode": 10,
-  "versionName": "2.1.0",
+  "versionCode": 11,
+  "versionName": "2.2.0",
   "packageName": "com.yohan.lunaroom",
   "updatedAt": "2027-01-01",
-  "sizeBytes": 13793576,
-  "sha256": "adca21e6787ae075498ce4854622f27ebe0e8efb54a84c2a0dc76f1bb6ef81d6",
-  "downloadUrl": "https://aistore-play.github.io/ai-store/downloads/luna-room-v2.1.0-debug.apk",
+  "sizeBytes": 12127541,
+  "sha256": "2bf40d0d7620a8b522ea612f0bc4b61fda93ac9d61e4d9f1de3999f9756f6cd7",
+  "downloadUrl": "https://aistore-play.github.io/ai-store/downloads/luna-room-v2.2.0-debug.apk",
   "storeUrl": "https://aistore-play.github.io/ai-store/",
-  "changelog": "방 전체를 한 바퀴 도는 ~19.4초 포워드 풀룸 투어 3벌: v2.0.0의 16초 핑퐁(뒤 8초가 거꾸로 재생)을 없애고 앞으로만 걷는 한 편의 영상으로 이었어요. 방문 → 달빛 창문 → 책장·책상(따뜻한 스탠드 앞 클로즈업) → 0.58초 크로스 디졸브 → 창가/책상 → 별무늬 침대에서 미소. 교복·잠옷·사복 모두 720×1280 24fps 466프레임(19.42초) 무음 H.264 Main@3.1 영상이고, 바닥과 남색 독 스트립이 만나는 칼같은 경계선(y=933/934)은 34px 페더링으로 #0b0e1e에 부드럽게 녹였어요. 루프 이음새는 0.6초 동안 짙은 남색 #0b0e1e을 스쳐 지나가는 딥이라 거꾸로 걷는 구간 없이 점프 없이 반복돼요. 영상 엔진(첫 프레임 포스터, 보이지 않을 때 일시정지, 옷 즉시 전환, BGM·목소리·터치 더킹, 정적 캔버스 폴백)은 그대로예요."
+  "changelog": "v2.2.0 — PC↔휴대폰 연동과 「적용 해지」, 그리고 라이브 배경화면을 더 깐깐하게 다듬었어요. 설정 서랍의 「PC · 모바일 연동」에서 AI 스토어 계정으로 로그인해 「PC와 연결하기」를 누르고 PC에서 「모바일과 연결하기」를 누르면 「연동이 되었습니다」가 뜨고 「PC 이동」 버튼이 생겨요. 「PC 이동」을 누르면 문 닫히는 소리와 함께 폰 방·라이브 배경화면이 조용한 달빛 대기 화면(「루나가 PC 방에 놀러 갔어요 🌙」 / 「루나가 PC 방에 있어요 🌙」)으로 바뀌고, PC에서 「모바일 이동」을 누르면 다시 문을 열고 돌아와요. 라이브 배경화면에는 「적용 해지」 버튼이 추가됐고, 19.4초 풀룸 투어 영상 3벌은 v2.0.0 하드웨어 디코더 호환 인코딩(CRF 26 · 동일 SPS/PPS · bt709/sRGB/smpte170m 색상 메타데이터)으로 다시 인코딩했어요. 일시적인 디코더 오류에는 0.9초→2.2초 간격으로 두 번 다시 시도하고, 폴백 화면도 흰 테두리 컷아웃·떠다니는 먼지 대신 영상에서 뽑은 깨끗한 전체 프레임 스틸(fallback-uniform/pajama/casual.jpg)로 바뀌었어요. 설정 서랍에는 「배경화면 모드: 영상 / 폴백(오류코드)」 상태 줄이 추가됐어요."
 }

@@ -647,6 +647,52 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 .sb-z{font-family:var(--serif);font-weight:600;font-size:12px;letter-spacing:.08em;color:#cfc0f2;text-shadow:0 0 10px rgba(185,166,230,.6)}
 .btn-wide{width:100%;margin-top:12px}
 
+
+/* ---------- v2.2.0 — PC 웹: 19.4초 걷기 영상 룸 · 대기 화면 · 모바일 연동 ---------- */
+.pc-video{position:absolute;inset:0;z-index:5;width:100%;height:100%;object-fit:cover;object-position:center 35%;background:#070914;opacity:0;pointer-events:none;transition:opacity .55s ease}
+.app.entered.video-mode .pc-video{opacity:1;pointer-events:auto}
+.pc-video-vig{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0;transition:opacity .55s ease;background:linear-gradient(180deg, rgba(5,8,24,.52) 0%, rgba(5,8,24,0) 15%, rgba(5,8,24,0) 74%, rgba(5,8,24,.46) 100%), radial-gradient(125% 105% at 50% 48%, rgba(5,8,24,0) 60%, rgba(5,8,24,.32) 100%)}
+.app.entered.video-mode .pc-video-vig{opacity:1}
+.app.video-mode .room-bg,.app.video-mode .room-tint,.app.video-mode .motes,.app.video-mode .vignette,.app.video-mode .sleep-dim,.app.video-mode .luna-wrap,.app.video-mode .sleep-scene,.app.video-mode .hud .seg,.app.video-mode .hint{display:none !important}
+.app.pc-away .pc-video,.app.pc-away .pc-video-vig,.app.pc-away .room-bg,.app.pc-away .room-tint,.app.pc-away .motes,.app.pc-away .vignette,.app.pc-away .sleep-dim,.app.pc-away .luna-wrap,.app.pc-away .sleep-scene,.app.pc-away .hud .seg,.app.pc-away .hint,.app.pc-away .caption,.app.pc-away .fx{display:none !important}
+.app.pc-away .hud{visibility:visible;opacity:1}
+.pc-wait{position:absolute;inset:0;z-index:28;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#070a1e;padding:24px}
+.pc-wait[hidden]{display:none}
+.pc-wait-bg{position:absolute;inset:-4%;background:url("room-bg.webp") 40% 45%/cover no-repeat;filter:brightness(.42) saturate(.85) blur(2px);opacity:.62;pointer-events:none}
+.pc-wait-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 34%, rgba(27,35,80,.5) 0%, rgba(10,14,40,.8) 48%, rgba(7,10,30,.94) 100%)}
+.pc-wait-inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;max-width:620px}
+.pc-wait-moon{font-size:58px;line-height:1;color:#f3d999;text-shadow:0 0 32px rgba(243,201,120,.55)}
+.pc-wait-title{margin:0;font-family:var(--serif);font-weight:500;font-size:30px;letter-spacing:.04em;color:#f8f0dc;text-shadow:0 2px 18px rgba(4,6,22,.9);word-break:keep-all}
+.pc-wait-sub{margin:0;font-size:15px;line-height:1.6;color:rgba(244,236,216,.74);word-break:keep-all}
+.pc-wait-back{margin-top:8px;height:48px;padding:0 26px;border-radius:999px;border:1px solid rgba(243,217,153,.7);background:linear-gradient(180deg,#f6dfa4 0%, #ddb56b 52%, #bd9049 100%);color:#241708;font-size:15px;font-weight:800;letter-spacing:.03em;box-shadow:0 10px 26px rgba(0,0,0,.42)}
+.pc-wait-back:active{transform:scale(.97)}
+#syncSec[hidden]{display:none}
+.sync-status{margin:0 0 8px;font-size:12.5px;line-height:1.45;color:rgba(244,236,216,.78);word-break:keep-all}
+.sync-status.on{color:rgba(158,226,178,.95)}
+.sync-status.err{color:rgba(244,188,166,.92)}
+.sync-auth{display:flex;flex-direction:column;gap:8px}
+.sync-auth[hidden]{display:none}
+.sync-auth input{height:44px;padding:0 12px;border-radius:12px;border:1px solid rgba(217,178,106,.3);background:rgba(244,236,216,.05);color:var(--ink);font:inherit;font-size:14px}
+.sync-auth input::placeholder{color:rgba(244,236,216,.45)}
+.sync-auth-row{display:flex;gap:8px}
+.sync-auth-row .btn-ghost{flex:1 1 0;min-width:0;height:44px;font-size:13.5px}
+.sync-auth-row .btn-ghost[disabled]{opacity:.55}
+.sync-account{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;font-size:12px;color:rgba(244,236,216,.65)}
+.sync-account[hidden]{display:none}
+.sync-account span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.sync-link{flex:none;font-size:12px;font-weight:700;color:rgba(185,166,230,.95);text-decoration:underline;text-underline-offset:2px}
+.sync-btn{width:100%;min-height:48px;border-radius:14px;border:1px solid rgba(185,166,230,.6);background:linear-gradient(180deg, rgba(125,140,230,.34), rgba(60,52,120,.4));font-size:14px;font-weight:800;letter-spacing:.02em;color:#f2edff}
+.sync-btn:active{transform:scale(.98)}
+.sync-btn[hidden]{display:none}
+.sync-btn[disabled]{opacity:.5}
+.sync-paired{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.sync-paired[hidden]{display:none}
+.sync-paired-text{font-size:14px;font-weight:800;letter-spacing:.02em;color:#9ee2b2;text-align:center}
+.sync-move{width:100%;min-height:50px;border-radius:14px;border:1px solid rgba(243,217,153,.75);background:linear-gradient(180deg,#f6dfa4 0%, #ddb56b 52%, #bd9049 100%);color:#241708;font-size:15px;font-weight:800;letter-spacing:.03em}
+.sync-move:active{transform:scale(.98)}
+.sync-move[hidden]{display:none}
+.sync-move[disabled]{opacity:.5}
+
 /* ---------- wide screens ---------- */
 @media (min-width: 860px) and (min-aspect-ratio: 1/1), (orientation: landscape) and (max-height: 560px){
   .app{
@@ -696,6 +742,10 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
   <div class="motes" id="motes" aria-hidden="true"></div>
   <div class="vignette" aria-hidden="true"></div>
   <div class="sleep-dim" aria-hidden="true"></div>
+
+  <!-- v2.2.0 — PC 19.4초 풀룸 투어 영상 (720×1280 · 무음 · 무한 반복 · 커버 크롭) -->
+  <video id="pcVideo" class="pc-video" muted loop playsinline autoplay preload="auto" aria-label="달빛 방을 걷고 있는 루나"></video>
+  <div class="pc-video-vig" aria-hidden="true"></div>
 
   <!-- 루나 -->
   <div class="luna-wrap" id="lunaWrap">
@@ -758,6 +808,11 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
             <path d="M16 9.6l4.6 4.8M20.6 9.6L16 14.4"/>
           </svg>
         </button>
+        <button id="btnFullscreen" class="orb" type="button" aria-label="전체 화면" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>
+          </svg>
+        </button>
         <button id="btnSettings" class="orb" type="button" aria-label="설정과 목소리">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
             <path d="M4.5 7h15M4.5 12h15M4.5 17h15"/>
@@ -793,6 +848,17 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
       <p class="c-text">옆 방으로 건너가는 중<span class="c-dots"><i>.</i><i>.</i><i>.</i></span></p>
     </div>
   </div>
+
+  <!-- v2.2.0 — 루나가 폰 방에 놀러 간 동안의 조용한 달빛 대기 화면 -->
+  <section class="pc-wait" id="pcWait" aria-live="polite" hidden>
+    <div class="pc-wait-bg" aria-hidden="true"></div>
+    <div class="pc-wait-inner">
+      <div class="pc-wait-moon" aria-hidden="true">☾</div>
+      <h2 class="pc-wait-title">루나가 폰 방에 놀러 갔어요 🌙</h2>
+      <p class="pc-wait-sub">폰 방에서 루나가 놀고 있어요.<br>다시 PC로 돌아오면 문을 열고 맞아 줄게요.</p>
+      <button class="pc-wait-back" id="btnWaitBack" type="button">PC로 불러오기</button>
+    </div>
+  </section>
 
   <!-- 방문 (입구) -->
   <section class="gate" id="gate" aria-label="방문 열기">
@@ -918,9 +984,32 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
         <div id="voiceList" class="vlist"></div>
       </section>
 
+      <section class="dsec" id="syncSec">
+        <h3 class="dsub">모바일 · PC 연동</h3>
+        <p class="sync-status" id="syncStatus">휴대폰 앱과 PC를 같은 AI 스토어 계정으로 연결하면 루나가 두 방을 오가요.</p>
+        <div class="sync-auth" id="syncAuth">
+          <input id="syncEmail" type="email" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="AI 스토어 이메일" aria-label="AI 스토어 이메일">
+          <input id="syncPw" type="password" autocomplete="current-password" placeholder="비밀번호 (6자 이상)" aria-label="AI 스토어 비밀번호">
+          <div class="sync-auth-row">
+            <button id="syncSignIn" class="btn-ghost" type="button">로그인</button>
+            <button id="syncSignUp" class="btn-ghost" type="button">회원가입</button>
+          </div>
+        </div>
+        <div class="sync-account" id="syncAccount" hidden>
+          <span id="syncAccountText"></span>
+          <button id="syncSignOut" class="sync-link" type="button">로그아웃</button>
+        </div>
+        <button id="syncPairBtn" class="sync-btn" type="button" hidden>모바일과 연결하기</button>
+        <div class="sync-paired" id="syncPaired" hidden>
+          <span class="sync-paired-text" id="syncPairedText">연동이 되었습니다</span>
+          <button id="syncMoveBtn" class="sync-move" type="button">모바일 이동</button>
+        </div>
+        <p class="dnote" id="syncNote">AI 스토어에 이미 로그인돼 있으면 그 계정을 그대로 써요. 휴대폰 앱과 같은 이메일 계정으로 로그인한 뒤, PC에서 「모바일과 연결하기」·폰에서 「PC와 연결하기」를 한 번씩 누르면 연동이 돼요.</p>
+      </section>
+
       <section class="dsec">
         <h3 class="dsub">다음 단계</h3>
-        <p class="dnote">지금은 준비된 목소리 8개, 기분별 알람 목소리 5개, 표정에 맞춰 바뀌는 배경음악 4곡, 터치 반응, 표정 7가지, 옷 3벌, 방 안 자유 산책(방문 앞·창가·책상·침대)과 진짜 침대·책상 수면 장면이 있어. 자유 AI 대화와 진짜 PC↔폰 실시간 이동은 Supabase + AI API 연결 예정이야.</p>
+        <p class="dnote">v2.2.0부터 PC 방은 19.4초 풀룸 투어 영상(교복·잠옷·사복)으로 돌아가고, AI 스토어 계정으로 휴대폰 앱과 연동하면 「모바일 이동」·「PC 이동」으로 루나가 두 방을 오가요. 자유 AI 대화는 다음 단계야.</p>
       </section>
 
     </div>
@@ -960,7 +1049,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
   if(savedName) state.name=savedName;
   state.muted = lsGet(K_MUTED)==='1';
   var savedLoc=lsGet(K_LOC);
-  if(savedLoc==='pc'||savedLoc==='phone') state.loc=savedLoc;
+  if(savedLoc==='pc'||savedLoc==='phone') state.loc=savedLoc; else state.loc='pc'; /* v2.2.0 — PC 페이지의 집은 PC 방 */
   var savedOutfit=lsGet(K_OUTFIT);
   if(savedOutfit==='pajama'||savedOutfit==='casual') state.outfit=savedOutfit;
   state.wander = lsGet(K_WANDER)!=='0';
@@ -1018,6 +1107,12 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
   var alarmMoods=$('alarmMoods'), btnAlarmAgain=$('btnAlarmAgain'), btnAlarmOff=$('btnAlarmOff');
   var roomBg=app.querySelector('.room-bg'), sleepScene=$('sleepScene');
   var veilPanel=veil.querySelector('.veil-panel');
+  /* v2.2.0 — 19.4초 영상 룸 · 대기 화면 · 모바일 연동 */
+  var pcVideo=$('pcVideo'), pcWait=$('pcWait'), btnWaitBack=$('btnWaitBack'), btnFullscreen=$('btnFullscreen');
+  var syncSec=$('syncSec'), syncStatus=$('syncStatus'), syncAuth=$('syncAuth'), syncEmail=$('syncEmail'), syncPw=$('syncPw');
+  var syncSignIn=$('syncSignIn'), syncSignUp=$('syncSignUp'), syncAccount=$('syncAccount'), syncAccountText=$('syncAccountText'), syncSignOut=$('syncSignOut');
+  var syncPairBtn=$('syncPairBtn'), syncPaired=$('syncPaired'), syncPairedText=$('syncPairedText'), syncMoveBtn=$('syncMoveBtn'), syncNote=$('syncNote');
+  var SYNC_PLATFORM='pc';
 
   /* ---------- audio ---------- */
   var audio={}, currentKey=null;
@@ -1226,6 +1321,8 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
     paintLuna();
     updateOutfitUI();
     if(save) lsSet(K_OUTFIT, key);
+    if(typeof updateVideoOutfit==='function') updateVideoOutfit(); /* v2.2.0 — 영상도 같은 옷으로 */
+    if(typeof syncPushOutfit==='function') syncPushOutfit(key);     /* v2.2.0 — 폰·PC 옷 연동 */
     toast(state.outfit==='uniform' ? '아카데미 교복으로 갈아입었어' : (state.outfit==='pajama' ? '잠옷으로 갈아입었어' : '사복으로 갈아입었어'));
   }
 
@@ -1339,6 +1436,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
       setTimeout(showHint, 1800);
       touchActivity();
       scheduleWander(1400);
+      if(typeof enterVideoRoom==='function') enterVideoRoom(); /* v2.2.0 — 19.4초 걷기 영상 시작 */
     });
   }
 
@@ -1569,6 +1667,510 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
       bgmApply(bgmGroup, 800);
     }
     if(save) lsSet(K_BGM_MUTED, state.bgmMuted?'1':'0');
+  }
+
+/* ============================================================================
+   v2.2.0 — AI 스토어 계정 · PC↔휴대폰 연동 (Supabase game_saves · app_id=luna-room-sync)
+
+   · 같은 Supabase 프로젝트(cyedllqsyexypguvgezi)의 기존 공개 publishable 키만 사용 (비밀 키 금지)
+   · 기존 테이블 game_saves (user_id, app_id, data jsonb, updated_at · PK (user_id, app_id) · RLS user_id=auth.uid())
+     · 읽기 : GET  /rest/v1/game_saves?user_id=eq.<uid>&app_id=eq.luna-room-sync&select=*
+     · 쓰기 : POST /rest/v1/game_saves?on_conflict=user_id,app_id   Prefer: resolution=merge-duplicates,return=minimal
+              body { user_id, app_id:'luna-room-sync', data:{location,outfit,phone_paired,pc_paired,updated_at}, updated_at }
+   · 헤더: apikey: <publishable> · Authorization: Bearer <access_token> · Content-Type: application/json
+   · 2.5초마다(화면이 보일 때만) 폴링 → 다른 기기가 옮긴 location·옷(outfit)을 따라간다.
+   ========================================================================== */
+var SYNC_URL='https://cyedllqsyexypguvgezi.supabase.co';
+var SYNC_KEY='sb_publishable_kW6ahdQkPMNtPZDbWb4uXw_ArIVE3tL';
+var SYNC_APP_ID='luna-room-sync';
+var SYNC_POLL_MS=2500;
+var K_SYNC_SESSION='luna_sync_session';
+var K_SYNC_STATE='luna_sync_state';
+var K_SYNC_STORE_SESSION='ai_store_supabase_session';
+var K_SYNC_LOGGED_OUT='luna_sync_logged_out';
+
+function hasSyncBridge(){
+  return !!(window.LunaNative && typeof window.LunaNative.saveSyncState==='function' && typeof window.LunaNative.getSyncState==='function');
+}
+var sync={ session:null, row:null, busy:false, timer:0, pushing:false, applyingRemote:false, signedIn:false, lastError:'' };
+var syncState={ location:(SYNC_PLATFORM==='phone'?'phone':'pc'), outfit:'uniform', phone_paired:false, pc_paired:false, updated_at:'' };
+var lunaAway=false;
+
+function syncReadJson(key){ try{ var raw=lsGet(key); return raw?JSON.parse(raw):null; }catch(e){ return null; } }
+function syncWriteJson(key,obj){ try{ lsSet(key, JSON.stringify(obj)); }catch(e){} }
+
+function syncNormSession(o, prev){
+  if(!o || typeof o!=='object' || !o.access_token) return null;
+  var u=(o.user && typeof o.user==='object') ? o.user : {};
+  var uid=o.user_id || u.id || '';
+  if(!uid) return null;
+  var exp=Number(o.expires_at)||0;
+  if(!exp && o.expires_in) exp=Math.floor(Date.now()/1000)+Number(o.expires_in);
+  var email=String(o.email || u.email || (prev&&prev.user&&prev.user.email) || (prev&&prev.email) || '');
+  return { access_token:String(o.access_token), refresh_token:String(o.refresh_token || (prev&&prev.refresh_token) || ''), expires_at:exp, token_type:'bearer', uid:String(uid), user:{ id:String(uid), email:email } };
+}
+function syncLoadSession(){
+  var raw=null;
+  if(hasSyncBridge()){
+    try{ raw=window.LunaNative.getSyncSession(); }catch(e){}
+    if(!raw) raw=lsGet(K_SYNC_SESSION);
+  } else {
+    raw=lsGet(K_SYNC_SESSION);
+    // PC 웹: AI 스토어에 이미 로그인한 세션이 있으면(같은 오리진) 그 계정을 그대로 쓴다.
+    // (사용자가 루나 연동에서 「로그아웃」을 누른 경우엔 자동 사용하지 않는다)
+    if(!raw && lsGet(K_SYNC_LOGGED_OUT)!=='1') raw=lsGet(K_SYNC_STORE_SESSION);
+  }
+  sync.session=null; sync.signedIn=false;
+  if(!raw) return;
+  var o=null; try{ o=typeof raw==='string'?JSON.parse(raw):raw; }catch(e){ o=null; }
+  sync.session=syncNormSession(o);
+  sync.signedIn=!!sync.session;
+}
+function syncPersistSession(){
+  var raw=sync.session?JSON.stringify(sync.session):'';
+  if(hasSyncBridge()){
+    try{ if(sync.session) window.LunaNative.saveSyncSession(raw); else window.LunaNative.clearSyncSession(); }catch(e){}
+  }
+  if(sync.session) lsSet(K_SYNC_SESSION, raw);
+  else { try{ localStorage.removeItem(K_SYNC_SESSION); }catch(e){} }
+}
+function syncHeaders(token, prefer){
+  var h={ 'apikey':SYNC_KEY, 'Content-Type':'application/json' };
+  if(token) h['Authorization']='Bearer '+token;
+  if(prefer) h['Prefer']=prefer;
+  return h;
+}
+function syncApi(method, path, opts){
+  opts=opts||{};
+  var init={ method:method, headers:syncHeaders(opts.token, opts.prefer) };
+  if(opts.body!==undefined) init.body=JSON.stringify(opts.body);
+  if(typeof fetch!=='function') return Promise.resolve({ ok:false, status:0, body:null });
+  var p;
+  try{ p=fetch(SYNC_URL+path, init); }catch(e){ return Promise.resolve({ ok:false, status:0, body:null }); }
+  return Promise.resolve(p).then(function(res){
+    var st=res?res.status:0, okFlag=!!(res&&res.ok);
+    return Promise.resolve(res&&res.text?res.text():'').then(function(txt){
+      var body=null; if(txt){ try{ body=JSON.parse(String(txt)); }catch(e){ body=String(txt); } }
+      return { ok:okFlag, status:st, body:body };
+    });
+  }, function(){ return { ok:false, status:0, body:null }; });
+}
+function syncErrText(r){
+  var st=r?r.status:0, b=(r&&r.body&&typeof r.body==='object')?r.body:{};
+  var code=String(b.error_code||b.code||b.error||'');
+  var msg=String(b.error_description||b.msg||b.message||'');
+  if(st===0) return '네트워크 연결을 확인해 줘.';
+  if(code==='invalid_credentials'||/invalid login credentials/i.test(msg)) return '이메일 또는 비밀번호가 올바르지 않아.';
+  if(code==='email_not_confirmed') return '가입 메일의 인증 링크를 먼저 눌러 줘.';
+  if(code==='user_already_exists'||code==='email_exists'||/already been registered|already registered/i.test(msg)) return '이미 가입된 이메일이야. 「로그인」을 눌러 줘.';
+  if(code==='weak_password'||/at least 6 characters/i.test(msg)) return '비밀번호는 6자 이상으로 해 줘.';
+  if(code==='over_email_send_rate_limit'||code==='over_request_rate_limit'||st===429) return '너무 자주 시도했어. 잠시 뒤에 다시 해 줘.';
+  if(st===401||st===403) return '로그인이 필요해. 다시 로그인해 줘.';
+  if(st===404) return '동기화 저장소를 찾지 못했어.';
+  return msg ? ('오류가 났어: '+msg) : ('오류가 났어 (HTTP '+st+')');
+}
+function syncEnsureToken(){
+  if(!sync.session) return Promise.resolve('');
+  var now=Math.floor(Date.now()/1000);
+  if(sync.session.expires_at && (sync.session.expires_at-30)<=now && sync.session.refresh_token){
+    return syncApi('POST','/auth/v1/token?grant_type=refresh_token',{ body:{ refresh_token:sync.session.refresh_token } }).then(function(r){
+      if(r && r.ok){
+        var ns=syncNormSession(r.body, sync.session);
+        if(ns){ sync.session=ns; syncPersistSession(); return ns.access_token; }
+      }
+      return '';
+    });
+  }
+  return Promise.resolve(sync.session.access_token);
+}
+function syncRowPath(){ return '/rest/v1/game_saves?user_id=eq.'+encodeURIComponent(sync.session.uid)+'&app_id=eq.'+encodeURIComponent(SYNC_APP_ID)+'&select=*'; }
+function syncFetchRow(){
+  if(!sync.session) return Promise.resolve(null);
+  return syncEnsureToken().then(function(tok){
+    if(!tok) return null;
+    return syncApi('GET', syncRowPath(), { token:tok }).then(function(r){
+      if(!r.ok) return null;
+      var row=Array.isArray(r.body)?r.body[0]:r.body;
+      return row||null;
+    });
+  });
+}
+function syncUpsert(payload){
+  if(!sync.session) return Promise.resolve(false);
+  return syncEnsureToken().then(function(tok){
+    if(!tok) return false;
+    var body={ user_id:sync.session.uid, app_id:SYNC_APP_ID, data:payload, updated_at:payload.updated_at };
+    return syncApi('POST','/rest/v1/game_saves?on_conflict=user_id,app_id',{ token:tok, prefer:'resolution=merge-duplicates,return=minimal', body:body }).then(function(r){
+      if(!r.ok) sync.lastError=syncErrText(r);
+      return !!r.ok;
+    });
+  });
+}
+function syncLoadLocalState(){
+  var o=null;
+  if(hasSyncBridge()){ try{ o=JSON.parse(window.LunaNative.getSyncState()||'{}'); }catch(e){ o=null; } }
+  if(!o) o=syncReadJson(K_SYNC_STATE);
+  if(o && typeof o==='object'){
+    syncState.location = o.location==='pc' ? 'pc' : 'phone';
+    syncState.outfit = (o.outfit==='pajama'||o.outfit==='casual') ? o.outfit : 'uniform';
+    syncState.phone_paired = !!o.phone_paired;
+    syncState.pc_paired = !!o.pc_paired;
+    syncState.updated_at = String(o.updated_at||'');
+  }
+  lunaAway = sharedIsAway(syncState.location);
+}
+function sharedIsAway(loc){
+  return SYNC_PLATFORM==='phone' ? (loc==='pc') : (loc==='phone');
+}
+function syncPersistState(){
+  syncWriteJson(K_SYNC_STATE, syncState);
+  if(hasSyncBridge()){
+    try{ window.LunaNative.saveSyncState(syncState.location, syncState.outfit, syncState.phone_paired, syncState.pc_paired, syncState.updated_at); }catch(e){}
+  }
+}
+function syncIsPaired(){ return !!(syncState.phone_paired && syncState.pc_paired); }
+
+function setSyncStatus(text, cls){
+  if(!syncStatus) return;
+  syncStatus.textContent=text;
+  syncStatus.className='sync-status'+(cls ? ' '+cls : '');
+}
+function setSyncBusy(b){
+  var els=[syncSignIn, syncSignUp, syncPairBtn, syncMoveBtn];
+  for(var i=0;i<els.length;i++){
+    var el=els[i]; if(!el) continue;
+    el.disabled=!!b || (el===syncMoveBtn && !!lunaAway);
+  }
+  if(syncSignIn) syncSignIn.textContent=b?'처리 중…':'로그인';
+  if(syncSignUp) syncSignUp.textContent=b?'처리 중…':'회원가입';
+}
+function refreshSyncUI(){
+  var signed=!!sync.session;
+  if(syncAuth) syncAuth.hidden = signed;
+  if(syncAccount) syncAccount.hidden = !signed;
+  if(syncAccountText) syncAccountText.textContent = signed ? (sync.session.user.email || 'AI 스토어 계정으로 로그인됨') : '';
+  var paired=syncIsPaired();
+  var pairLabel = SYNC_PLATFORM==='phone' ? 'PC와 연결하기' : '모바일과 연결하기';
+  var moveLabel = SYNC_PLATFORM==='phone' ? 'PC 이동' : '모바일 이동';
+  if(syncPairBtn){ syncPairBtn.hidden = !signed || paired; syncPairBtn.textContent = pairLabel; }
+  if(syncPaired) syncPaired.hidden = !(signed && paired);
+  if(syncPairedText) syncPairedText.textContent = '연동이 되었습니다';
+  if(syncMoveBtn){
+    syncMoveBtn.textContent = moveLabel;
+    syncMoveBtn.hidden = !(signed && paired);
+    syncMoveBtn.disabled = !!lunaAway;
+  }
+  if(btnWaitBack){ btnWaitBack.textContent = SYNC_PLATFORM==='phone' ? '폰으로 불러오기' : 'PC로 불러오기'; }
+  if(signed && syncStatus){
+    if(paired){
+      if(lunaAway){
+        setSyncStatus(SYNC_PLATFORM==='phone'
+          ? '루나가 PC 방에 놀러 갔어요. PC에서 「모바일 이동」을 누르면 문을 열고 돌아와요.'
+          : '루나가 폰 방에 놀러 갔어요. 휴대폰에서 「PC 이동」을 누르면 문을 열고 돌아와요.', 'on');
+      } else {
+        setSyncStatus('휴대폰과 PC가 같은 계정으로 연결됐어요.', 'on');
+      }
+    } else {
+      var mine = SYNC_PLATFORM==='phone' ? syncState.phone_paired : syncState.pc_paired;
+      if(mine){
+        setSyncStatus(SYNC_PLATFORM==='phone'
+          ? '휴대폰 연결 준비 완료! PC에서 「모바일과 연결하기」를 누르면 연동이 돼요.'
+          : 'PC 연결 준비 완료! 휴대폰에서 「PC와 연결하기」를 누르면 연동이 돼요.', '');
+      } else {
+        setSyncStatus('로그인했어. 아래 「'+pairLabel+'」를 눌러 줘.', '');
+      }
+    }
+  }
+}
+
+/* 현재 구름 행을 읽어 → 패치만 덮어쓰기(다른 기기 필드를 지우지 않음) → upsert */
+function syncMergeWrite(patch){
+  if(!sync.session) return Promise.resolve(false);
+  if(sync.pushing){
+    return new Promise(function(res){ setTimeout(function(){ res(syncMergeWrite(patch)); }, 350); });
+  }
+  sync.pushing=true;
+  return syncFetchRow().then(function(row){
+    var base=(row && row.data && typeof row.data==='object') ? row.data : {};
+    var next={
+      location: (patch && patch.location) ? (patch.location==='pc'?'pc':'phone') : (base.location==='pc'?'pc':'phone'),
+      outfit: (patch && patch.outfit) ? patch.outfit : ((base.outfit==='pajama'||base.outfit==='casual')?base.outfit:'uniform'),
+      phone_paired: (patch && typeof patch.phone_paired==='boolean') ? patch.phone_paired : !!base.phone_paired,
+      pc_paired: (patch && typeof patch.pc_paired==='boolean') ? patch.pc_paired : !!base.pc_paired,
+      updated_at: new Date().toISOString()
+    };
+    return syncUpsert(next).then(function(ok){
+      sync.pushing=false;
+      if(ok){
+        syncState.location=next.location; syncState.outfit=next.outfit;
+        syncState.phone_paired=next.phone_paired; syncState.pc_paired=next.pc_paired; syncState.updated_at=next.updated_at;
+        syncPersistState();
+        var away=sharedIsAway(next.location);
+        if(away!==lunaAway) applyAway(away, { silent:true });
+        refreshSyncUI();
+      }
+      return ok;
+    }, function(){ sync.pushing=false; return false; });
+  }, function(){ sync.pushing=false; return false; });
+}
+
+function applyRemote(d, initial){
+  if(!d || typeof d!=='object') return;
+  var loc = d.location==='pc' ? 'pc' : 'phone';
+  var outfit = (d.outfit==='pajama'||d.outfit==='casual') ? d.outfit : 'uniform';
+  syncState.location=loc;
+  syncState.phone_paired=!!d.phone_paired;
+  syncState.pc_paired=!!d.pc_paired;
+  syncState.outfit=outfit;
+  syncState.updated_at=String(d.updated_at||'');
+  syncPersistState();
+  if(state.outfit!==outfit){
+    sync.applyingRemote=true;
+    try{ if(typeof setOutfit==='function') setOutfit(outfit, true); }catch(e){}
+    sync.applyingRemote=false;
+  }
+  var away=sharedIsAway(loc);
+  if(away!==lunaAway) applyAway(away, { silent: !!initial });
+  refreshSyncUI();
+}
+
+function applyAway(away, opts){
+  opts=opts||{};
+  var was=lunaAway;
+  lunaAway=!!away;
+  syncState.location = lunaAway
+    ? (SYNC_PLATFORM==='phone' ? 'pc' : 'phone')
+    : (SYNC_PLATFORM==='phone' ? 'phone' : 'pc');
+  syncPersistState();
+  if(typeof updateAwayUI==='function') updateAwayUI();
+  if(lunaAway && !was){
+    if(!opts.silent){
+      try{ stopSpeech(); }catch(e){}
+      try{ playDoorSound('close'); }catch(e){}
+      toast(SYNC_PLATFORM==='phone' ? '루나가 PC 방으로 놀러 갔어요 🌙' : '루나가 폰 방으로 놀러 갔어요 🌙');
+    }
+  } else if(!lunaAway && was){
+    if(typeof onLunaReturns==='function') onLunaReturns(opts);
+  }
+  refreshSyncUI();
+}
+
+function syncAfterSignIn(initial){
+  return syncFetchRow().then(function(row){
+    if(row && row.data && typeof row.data==='object') applyRemote(row.data, !!initial);
+    refreshSyncUI();
+    // 연결 상태라면 폴링 시작 (이미 돌고 있으면 그대로)
+    syncStartPolling();
+    return true;
+  }, function(){ refreshSyncUI(); return true; });
+}
+function syncSignInFn(){
+  if(sync.busy) return;
+  var email=String((syncEmail&&syncEmail.value)||'').trim();
+  var pw=String((syncPw&&syncPw.value)||'');
+  if(!/^\S+@\S+\.\S+$/.test(email)){ setSyncStatus('이메일 주소를 확인해 줘.', 'err'); return; }
+  if(pw.length<6){ setSyncStatus('비밀번호는 6자 이상이어야 해.', 'err'); return; }
+  sync.busy=true; setSyncBusy(true);
+  syncApi('POST','/auth/v1/token?grant_type=password',{ body:{ email:email, password:pw } }).then(function(r){
+    sync.busy=false; setSyncBusy(false);
+    if(!r.ok){ setSyncStatus(syncErrText(r), 'err'); return; }
+    var s=syncNormSession(r.body);
+    if(!s){ setSyncStatus('로그인 응답을 읽지 못했어.', 'err'); return; }
+    sync.session=s; sync.signedIn=true; syncPersistSession();
+    try{ localStorage.removeItem(K_SYNC_LOGGED_OUT); }catch(e){}
+    if(syncPw) syncPw.value='';
+    syncAfterSignIn(true).then(function(){ toast('AI 스토어 계정으로 로그인했어'); });
+  });
+}
+function syncSignUpFn(){
+  if(sync.busy) return;
+  var email=String((syncEmail&&syncEmail.value)||'').trim();
+  var pw=String((syncPw&&syncPw.value)||'');
+  if(!/^\S+@\S+\.\S+$/.test(email)){ setSyncStatus('이메일 주소를 확인해 줘.', 'err'); return; }
+  if(pw.length<6){ setSyncStatus('비밀번호는 6자 이상이어야 해.', 'err'); return; }
+  sync.busy=true; setSyncBusy(true);
+  var nick=email.split('@')[0].slice(0,16)||'플레이어';
+  syncApi('POST','/auth/v1/signup',{ body:{ email:email, password:pw, data:{ nickname:nick } } }).then(function(r){
+    sync.busy=false; setSyncBusy(false);
+    if(!r.ok){ setSyncStatus(syncErrText(r), 'err'); return; }
+    var s=syncNormSession(r.body);
+    if(s){
+      sync.session=s; sync.signedIn=true; syncPersistSession();
+      try{ localStorage.removeItem(K_SYNC_LOGGED_OUT); }catch(e){}
+      if(syncPw) syncPw.value='';
+      syncAfterSignIn(true).then(function(){ toast('가입하고 로그인했어'); });
+    } else {
+      setSyncStatus('가입 메일을 보냈어! 메일함에서 인증 링크를 누른 뒤 「로그인」을 눌러 줘.', '');
+    }
+  });
+}
+function syncSignOutFn(){
+  sync.session=null; sync.signedIn=false;
+  if(!hasSyncBridge()){ try{ lsSet(K_SYNC_LOGGED_OUT, '1'); }catch(e){} }
+  syncPersistSession();
+  refreshSyncUI();
+  setSyncStatus('로그아웃했어.', '');
+}
+function syncPairFn(){
+  if(!sync.session){ setSyncStatus('먼저 AI 스토어 이메일 계정으로 로그인해 줘.', 'err'); return; }
+  if(sync.busy) return;
+  sync.busy=true; setSyncBusy(true);
+  var patch = SYNC_PLATFORM==='phone' ? { phone_paired:true } : { pc_paired:true };
+  syncMergeWrite(patch).then(function(ok){
+    sync.busy=false; setSyncBusy(false);
+    if(!ok){ setSyncStatus('연결에 실패했어. 네트워크를 확인하고 다시 눌러 줘.', 'err'); return; }
+    refreshSyncUI();
+    toast(syncIsPaired() ? '연동이 되었습니다' : '연결했어! '+(SYNC_PLATFORM==='phone' ? 'PC' : '모바일')+'에서도 연결하기를 눌러 줘');
+  });
+}
+function syncMoveFn(){
+  if(!sync.session || !syncIsPaired()){ setSyncStatus('먼저 PC와 모바일을 연결해 줘.', 'err'); return; }
+  if(lunaAway) return;
+  applyAway(true, {});
+  if(typeof closeDrawer==='function'){ try{ closeDrawer(); }catch(e){} }
+  syncMergeWrite({ location: syncState.location }).then(function(ok){
+    if(!ok) setSyncStatus('이동 상태를 저장하지 못했어. 잠시 뒤 다시 해 줘.', 'err');
+  });
+}
+function syncCallBackFn(){
+  if(!lunaAway) return;
+  applyAway(false, { fromUser:true });
+  if(sync.session && syncIsPaired()) syncMergeWrite({ location: syncState.location });
+}
+var syncOutfitTimer=0;
+function syncPushOutfit(outfit){
+  if(!sync.session || !syncIsPaired() || sync.applyingRemote) return;
+  clearTimeout(syncOutfitTimer);
+  syncOutfitTimer=setTimeout(function(){ syncMergeWrite({ outfit: outfit }); }, 500);
+}
+function syncTick(){
+  if(!sync.session) return;
+  if(typeof document!=='undefined' && document.visibilityState==='hidden') return;
+  if(sync.busy || sync.pushing) return;
+  syncFetchRow().then(function(row){
+    if(!row || !row.data || typeof row.data!=='object') return;
+    var d=row.data;
+    var loc=d.location==='pc'?'pc':'phone';
+    var outfit=(d.outfit==='pajama'||d.outfit==='casual')?d.outfit:'uniform';
+    if(loc!==syncState.location || !!d.phone_paired!==syncState.phone_paired || !!d.pc_paired!==syncState.pc_paired || outfit!==syncState.outfit || outfit!==state.outfit){
+      applyRemote(d, false);
+    }
+  });
+}
+function syncStartPolling(){
+  if(sync.timer) return;
+  sync.timer=setInterval(syncTick, SYNC_POLL_MS);
+}
+function syncInit(){
+  syncLoadLocalState();
+  syncLoadSession();
+  if(typeof updateAwayUI==='function') updateAwayUI();
+  refreshSyncUI();
+  if(sync.signedIn) syncAfterSignIn(false);
+  syncStartPolling();
+  if(syncSignIn) syncSignIn.addEventListener('click', function(e){ e.preventDefault(); syncSignInFn(); });
+  if(syncSignUp) syncSignUp.addEventListener('click', function(e){ e.preventDefault(); syncSignUpFn(); });
+  if(syncSignOut) syncSignOut.addEventListener('click', function(e){ e.preventDefault(); syncSignOutFn(); });
+  if(syncPairBtn) syncPairBtn.addEventListener('click', function(e){ e.preventDefault(); syncPairFn(); });
+  if(syncMoveBtn) syncMoveBtn.addEventListener('click', function(e){ e.preventDefault(); syncMoveFn(); });
+  if(syncPw) syncPw.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); syncSignInFn(); } });
+  if(btnWaitBack) btnWaitBack.addEventListener('click', function(e){ e.preventDefault(); syncCallBackFn(); });
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState==='visible' && sync.session){ syncTick(); }
+  });
+}
+
+  /* ---------- v2.2.0 — PC 쪽 연동 글루: 19.4초 걷기 영상 · 달빛 대기 화면 ---------- */
+  var pcVideoOutfit='', videoFailed=false;
+  function videoSrcFor(o){
+    return o==='pajama' ? 'luna-video-pajama.mp4' : (o==='casual' ? 'luna-video-casual.mp4' : 'luna-video-uniform.mp4');
+  }
+  function playVideoNow(){
+    if(!pcVideo || videoFailed) return;
+    try{ var p=pcVideo.play(); if(p && p.catch) p.catch(function(){}); }catch(e){}
+  }
+  function updateVideoOutfit(reset){
+    if(!pcVideo) return;
+    var want=videoSrcFor(state.outfit);
+    if(pcVideoOutfit!==want){
+      pcVideoOutfit=want;
+      try{ pcVideo.setAttribute('data-outfit', state.outfit); pcVideo.src=want; pcVideo.load(); }catch(e){}
+    }
+    if(reset){ try{ pcVideo.currentTime=0; }catch(e){} }
+    if(state.entered && !lunaAway && app.classList.contains('video-mode')) playVideoNow();
+  }
+  function enterVideoRoom(){
+    if(!state.entered || lunaAway || videoFailed) return;
+    app.classList.add('video-mode');
+    app.classList.remove('pc-away');
+    if(hintEl) hintEl.textContent='영상을 누르면 루나가 목소리로 대답해';
+    updateVideoOutfit(true);
+    playVideoNow();
+  }
+  function bgmSilence(){
+    Object.keys(bgm).forEach(function(k){ var a=bgm[k]; fadeAudio(a, 0, 260, function(){ try{ a.pause(); }catch(e){} }); });
+  }
+  function updateAwayUI(){
+    var wait=!!lunaAway && state.entered;
+    if(pcWait) pcWait.hidden = !wait;
+    app.classList.toggle('pc-away', !!lunaAway);
+    if(lunaAway){
+      app.classList.remove('video-mode');
+      try{ pcVideo.pause(); }catch(e){}
+      bgmSilence();
+    } else if(state.entered){
+      if(!videoFailed){ app.classList.add('video-mode'); updateVideoOutfit(false); playVideoNow(); }
+      if(bgmStarted && !state.bgmMuted) bgmApply(bgmGroup, 800);
+    }
+  }
+  function onLunaReturns(opts){
+    var silent=!!(opts && opts.silent);
+    if(!silent){ try{ playDoorSound('open'); }catch(e){} }
+    /* PC 방으로 돌아온 루나 — 문을 열고 19.4초 영상을 처음부터 바로 재생 */
+    app.classList.remove('pc-away');
+    if(pcWait) pcWait.hidden=true;
+    if(state.entered && !videoFailed){
+      app.classList.add('video-mode');
+      updateVideoOutfit(true);
+      playVideoNow();
+      if(!silent){
+        try{ doorOpen(1050); }catch(e){}
+        veilFade(850).then(function(){ try{ veilDone(); }catch(e){} });
+      }
+    }
+    if(bgmStarted && !state.bgmMuted) bgmApply(bgmGroup, 900);
+    if(!silent){
+      toast('루나가 PC 방으로 돌아왔어 🌙');
+      if(!state.muted){ setTimeout(function(){ try{ playClip('enter'); }catch(e){} }, 420); }
+    }
+  }
+  if(pcVideo){
+    pcVideo.addEventListener('error', function(){
+      if(!pcVideoOutfit) return;
+      videoFailed=true;
+      app.classList.remove('video-mode');
+    });
+    pcVideo.addEventListener('click', function(){
+      if(state.muted || lunaAway) return;
+      var arr=['head','cape','poke','boots','enter'];
+      var key=arr[Math.floor(Math.random()*arr.length)];
+      playClip(key);
+    });
+  }
+  if(btnFullscreen){
+    btnFullscreen.addEventListener('click', function(){
+      try{
+        if(!document.fullscreenElement && document.documentElement.requestFullscreen){
+          var p=document.documentElement.requestFullscreen({ navigationUI:'hide' });
+          if(p && p.catch) p.catch(function(){});
+        } else if(document.fullscreenElement && document.exitFullscreen){
+          document.exitFullscreen();
+        }
+      }catch(e){}
+    });
+    document.addEventListener('fullscreenchange', function(){
+      if(btnFullscreen) btnFullscreen.setAttribute('aria-pressed', String(!!document.fullscreenElement));
+    });
   }
 
   /* ---------- alarm (mood voices) ---------- */
@@ -2077,6 +2679,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
   updateSleepUI();
   setExpr('default', 0);
   Object.keys(audio).forEach(function(k){ audio[k].muted=state.muted; });
+  syncInit(); /* v2.2.0 — AI 스토어 계정 · 모바일↔PC 연동 (2.5초 폴링) */
 })();
 </script>
 
