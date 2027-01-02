@@ -34,9 +34,10 @@
  *   (v29: 2027-01-02 루나 모바일 v2.2.8(versionCode 19) — 외출복 24초 시네마틱 투어(걷기→의자 앉기→달빛 창문 기대기 · 720×1280 · 560프레임 · 23.333초 · 8프레임 크로스페이드 2곳 · 0.5초 #0b0e1e 루프 페이드 · 하단 27% 독 #0b0e1e 통일) · 사복 네이티브 루프전환(2.542초 이어 걷기·사복 문 컷신 제외, 교복 v5만 2.042초+문 컷신) · 수면·기상 9종·자동 수면·알람 기상 유지 · PC luna-pc v2.2.9 그대로)
  *   (v30: 2027-01-02 Windows PC 앱 LunaRoom v1.0.1 배포 — 첫 실행은 항상 창 모드 + 상단 메뉴 막대(🌙 바탕화면 배경으로 적용 · 🚫 해지 · 🔄 새로고침 · ⚡ 그래픽 호환 모드 · ℹ️ 진단 로그 보기 · ❌ 종료) · 기존 wallpaperOnLaunch:true 는 migratedToV101 로 한 번만 해제 · 페이지 did-finish-load 후 800ms 페인트 뒤에만 WorkerW 부착(실패·시간 초과 시 창 모드+오프라인 폴백) · 0x052C (wParam=0xD, lParam=0x1) WorkerW 탐색 · 소프트웨어 그래픽 호환 모드 기본 켜짐 · resources/assets 실제 tray.ico 트레이 · debug.log 진단 로그 · GitHub Release luna-pc-win-v1.0.1 · apps.json luna-room-pc installerVersion 1.0.1 · 113.7 MB)
  *   (v31: 2027-01-02 PC luna-pc v2.2.10 — Windows 앱(LunaRoom v1.0.0·v1.0.1) 창 모드 전용 화면 아래 가운데 유리 플로팅 바(🌙 바탕화면 배경으로 적용 · ❌ 종료 · v버전 배지 · window.lunaHost 있을 때만 · 바탕화면 모드에선 숨김) · 설정 서랍 로그인 아래 「Google 계정으로 로그인 / 연동」(Supabase Google OAuth · redirect_to=luna-pc/ · #access_token/?code/?error 복귀 처리) · 로그인 유지(브라우저 저장소에 access_token·refresh_token 저장 · 만료 시 자동 refresh · 로그아웃 전까지) · 외출복(casual) 영상 = 모바일 v2.2.8 24초 시네마틱 투어(걷기→의자 앉기→달빛 창문 기대기)의 16:9 1280×720 버전 · casual loop=true 연속 재생(교복 v5 2.042초 이어 걷기·교복 문 컷신·잠옷 19.4초 투어 유지) · luna-pc/ 는 서비스 워커가 가로채지도 캐시하지도 않음)
+ *   (v32: 2027-01-02 루나 모바일 v2.2.9(versionCode 20) — 「Google 계정으로 로그인 / 연동」 버튼(이메일 로그인 아래 · 기기 브라우저 → Supabase Google OAuth → lunaroom://auth/callback 딥링크 복귀 · PKCE S256 ?code= / #access_token= 양쪽 처리 · 「이메일 · Google 연동됨」) · 로그인 영구 유지(access_token·refresh_token·expires_at·provider를 SharedPreferences·WebView 저장소에 저장 · 만료 60초 전·실행·복귀·폴링·401 자동 갱신 · 네트워크/5xx 세션 유지 · 로그아웃/invalid_grant에만 해제 · 딥링크 intent-filter lunaroom://auth) · PC luna-pc v2.2.10 그대로)
  * - 게임 데이터는 서비스 워커가 건드리지 않는다.
  */
-var CACHE_NAME = 'ai-store-shell-v31';
+var CACHE_NAME = 'ai-store-shell-v32';
 var SHELL_FILES = [
   './index.html',
   './apps.json',
