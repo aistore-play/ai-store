@@ -33,9 +33,10 @@
  *   (v28: 2027-01-02 AI 시티샵 개명 + 루나 v2.2.7 모바일 APK(versionCode 18) + PC luna-pc v2.2.9 — 랜덤 3곳 수면(침대·책상·바닥) × 옷 3벌 9종 수면 장면 · 누르면 6초 기상 영상 + 장소별 기상 목소리(voice-wakeup-bed/desk/floor) → 걷기 복귀 · 모바일 ACTION_SCREEN_OFF/재부팅 자동 수면 · 알람 시간 자동 기상 · PC 재우기/깨우기 퀵 버튼 · 표시 이름 개명(구 AI 스토어 → AI 시티샵 · URL·app_id·다운로드 경로 불변))
  *   (v29: 2027-01-02 루나 모바일 v2.2.8(versionCode 19) — 외출복 24초 시네마틱 투어(걷기→의자 앉기→달빛 창문 기대기 · 720×1280 · 560프레임 · 23.333초 · 8프레임 크로스페이드 2곳 · 0.5초 #0b0e1e 루프 페이드 · 하단 27% 독 #0b0e1e 통일) · 사복 네이티브 루프전환(2.542초 이어 걷기·사복 문 컷신 제외, 교복 v5만 2.042초+문 컷신) · 수면·기상 9종·자동 수면·알람 기상 유지 · PC luna-pc v2.2.9 그대로)
  *   (v30: 2027-01-02 Windows PC 앱 LunaRoom v1.0.1 배포 — 첫 실행은 항상 창 모드 + 상단 메뉴 막대(🌙 바탕화면 배경으로 적용 · 🚫 해지 · 🔄 새로고침 · ⚡ 그래픽 호환 모드 · ℹ️ 진단 로그 보기 · ❌ 종료) · 기존 wallpaperOnLaunch:true 는 migratedToV101 로 한 번만 해제 · 페이지 did-finish-load 후 800ms 페인트 뒤에만 WorkerW 부착(실패·시간 초과 시 창 모드+오프라인 폴백) · 0x052C (wParam=0xD, lParam=0x1) WorkerW 탐색 · 소프트웨어 그래픽 호환 모드 기본 켜짐 · resources/assets 실제 tray.ico 트레이 · debug.log 진단 로그 · GitHub Release luna-pc-win-v1.0.1 · apps.json luna-room-pc installerVersion 1.0.1 · 113.7 MB)
+ *   (v31: 2027-01-02 PC luna-pc v2.2.10 — Windows 앱(LunaRoom v1.0.0·v1.0.1) 창 모드 전용 화면 아래 가운데 유리 플로팅 바(🌙 바탕화면 배경으로 적용 · ❌ 종료 · v버전 배지 · window.lunaHost 있을 때만 · 바탕화면 모드에선 숨김) · 설정 서랍 로그인 아래 「Google 계정으로 로그인 / 연동」(Supabase Google OAuth · redirect_to=luna-pc/ · #access_token/?code/?error 복귀 처리) · 로그인 유지(브라우저 저장소에 access_token·refresh_token 저장 · 만료 시 자동 refresh · 로그아웃 전까지) · 외출복(casual) 영상 = 모바일 v2.2.8 24초 시네마틱 투어(걷기→의자 앉기→달빛 창문 기대기)의 16:9 1280×720 버전 · casual loop=true 연속 재생(교복 v5 2.042초 이어 걷기·교복 문 컷신·잠옷 19.4초 투어 유지) · luna-pc/ 는 서비스 워커가 가로채지도 캐시하지도 않음)
  * - 게임 데이터는 서비스 워커가 건드리지 않는다.
  */
-var CACHE_NAME = 'ai-store-shell-v30';
+var CACHE_NAME = 'ai-store-shell-v31';
 var SHELL_FILES = [
   './index.html',
   './apps.json',
@@ -75,6 +76,8 @@ self.addEventListener('fetch', function (event) {
   if (url.origin !== self.location.origin) return; // 외부 요청은 손대지 않음
   // v7: 버전 매니페스트(version/*.json)와 APK 파일(downloads/*.apk)은 서비스 워커가 캐시하지 않는다 — 항상 최신을 받는다
   if (url.pathname.indexOf('/version/') !== -1 || /\/downloads\/[^/]+\.apk$/i.test(url.pathname)) return;
+  // v31: luna-pc/ (PC 라이브 룸 · index.html · 영상)는 서비스 워커가 가로채거나 캐시에 남기지 않는다 — 항상 새 파일을 받고, 옛 캐시가 luna-pc/ 를 막지 않게 한다
+  if (url.pathname.indexOf('/luna-pc/') !== -1) return;
   var netReq = event.request;
   try {
     // HTTP 캐시(max-age=600)를 건너뛰고 항상 최신 파일을 받는다 (navigate 요청은 새 Request 로 만들어야 안전)

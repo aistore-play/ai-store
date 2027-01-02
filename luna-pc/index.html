@@ -6,7 +6,8 @@
 <meta name="theme-color" content="#070a1e">
 <meta name="color-scheme" content="dark">
 <title>달빛 방 · 루나</title>
-<meta name="luna-pc-version" content="2.2.9">
+<meta name="luna-pc-version" content="2.2.10">
+<!-- v2.2.10 — Windows 데스크톱 앱(LunaRoom) 창 모드 전용 화면 안 플로팅 바: window.lunaHost && !window.lunaHost.isWallpaper 일 때만(일반 브라우저·바탕화면 모드에서는 숨김) 하단 가운데에 「🌙 바탕화면 배경으로 적용」·「❌ 종료」· v버전 배지 표시 → lunaHost.applyWallpaper() · lunaHost.quit() 호출(재설치 없이 v1.0.0·v1.0.1 모두 동작) · 설정 서랍 로그인 아래 「Google 계정으로 로그인 / 연동」(Supabase Google OAuth · redirect_to=https://aistore-play.github.io/ai-store/luna-pc/ · #access_token / ?code / ?error 복귀 처리) · 로그인 세션 유지(localStorage 에 access_token·refresh_token 저장 · 만료 시 /auth/v1/token?grant_type=refresh_token 자동 갱신 · 로그아웃 전까지 유지 · invalid_grant 일 때만 안내 후 해제)  · v2.2.10 외출복(casual) 영상: 모바일 v2.2.8 과 같은 24초 시네마틱 투어(걷기→의자 앉기→달빛 창문 기대기 · 23.333초 · 560프레임)를 16:9 1280×720(H.264 Main@3.1 · CRF 24 · 무음 · faststart)으로 변환 — 폰 전용 하단 독(y≥935)은 잘라 내고 세로 장면(720×935→555×720)을 가운데에 꽉 차게(머리·발끝 잘림·왜곡 없음), 좌우는 같은 장면을 확대·블러한 어두운 달빛 배경 + 가장자리 #0b0e1e 그라데이션 · casual 은 loop=true 연속 재생(2.542초 이어 걷기·사복 문 전환 컷신 제외 · 교복 v5 2.042초 이어 걷기·교복 문 컷신·잠옷 19.4초 투어는 그대로) -->
 <!-- v2.2.9 — 랜덤 3곳 수면(침대·책상·바닥) × 옷 3벌 16:9 잠든 장면 + 누르면 깨우기 6초 기상 영상(wake-<곳>-<옷>.mp4)·장소별 기상 목소리(voice-wakeup-<곳>.mp3) → 걷기 복귀 · 재우기/깨우기 퀵 버튼 + ↓ v2.2.8 — 교복(2.042초·f49)·사복(2.542초·f61) v5 이어 걷기 루프 + 사복 문 열고 닫기 컷신(luna-door-exit-casual.mp4 · luna-door-enter-casual.mp4): 첫 등장·문 들어오기·방 열기는 t=0부터, 끝(f359)에 닿으면 위치가 같은 f49/f61로 이어서 다시 걷기(loop=false · ended/timeupdate t>=14.92) · 잠옷 19.4초 투어는 loop=true 유지 -->
 <style>
 /*
@@ -758,6 +759,68 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
   .luna-wrap{transition-duration:.45s}
   .room-bg{transition-duration:.5s}
 }
+
+/* ---------- v2.2.10 — Windows 데스크톱 앱(LunaRoom) 창 모드 전용 플로팅 바 ---------- */
+/* luna-pc 를 Windows 앱 창 모드로 열었을 때만 JS가 #app 에 .host-window 와 #winBar 를 붙인다.
+   일반 브라우저 · 바탕화면(월페이퍼) 모드에서는 요소 자체가 만들어지지 않는다. */
+.app.host-window:not(.entered) .gate{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 118px)}
+.winbar{
+  position:absolute;left:50%;bottom:20px;transform:translateX(-50%);
+  z-index:9999;display:none;align-items:center;gap:8px;
+  padding:8px 10px 8px 16px;border-radius:999px;
+  border:1px solid rgba(185,166,230,.62);
+  background:linear-gradient(180deg, rgba(44,42,104,.80) 0%, rgba(15,17,52,.88) 100%);
+  box-shadow:0 14px 40px rgba(2,4,18,.65), 0 0 28px rgba(125,140,230,.34), inset 0 1px 0 rgba(255,255,255,.16);
+  -webkit-backdrop-filter:blur(16px) saturate(1.35);backdrop-filter:blur(16px) saturate(1.35);
+  color:#f4eeff;white-space:nowrap;pointer-events:auto;
+}
+.app.host-window .winbar{display:inline-flex}
+.app.host-window.drawer-open .winbar{display:none}
+.winbar-badge{
+  display:inline-flex;align-items:center;height:26px;padding:0 9px;border-radius:999px;
+  border:1px solid rgba(185,166,230,.42);background:rgba(185,166,230,.14);
+  font-size:11.5px;font-weight:700;letter-spacing:.04em;color:#d9cffa;
+}
+.winbar-apply{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  height:46px;padding:0 22px;border-radius:999px;
+  border:1px solid rgba(214,204,255,.75);
+  background:linear-gradient(180deg,#8f7df2 0%, #6a5ad9 48%, #4c3fb4 100%);
+  color:#fff;font-size:14.5px;font-weight:800;letter-spacing:.02em;
+  box-shadow:0 8px 22px rgba(88,72,208,.55), 0 0 26px rgba(143,125,242,.55), inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .15s ease, filter .2s ease;
+}
+.winbar-apply:hover{filter:brightness(1.08)}
+.winbar-apply:active{transform:scale(.97)}
+.winbar-apply[disabled]{opacity:.7}
+.winbar-quit{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  height:46px;padding:0 16px;border-radius:999px;
+  border:1px solid rgba(244,236,216,.22);background:rgba(244,236,216,.07);
+  color:rgba(244,236,216,.82);font-size:13.5px;font-weight:700;letter-spacing:.02em;
+  transition:transform .15s ease, background .2s ease;
+}
+.winbar-quit:hover{background:rgba(244,236,216,.13)}
+.winbar-quit:active{transform:scale(.96)}
+/* Windows 창(최소 폭 960px)에서는 한 줄로 충분하지만, 좁아지면 살짝 줄여 재우기·우상단 아이콘과 겹치지 않게 한다 */
+@media (max-width: 900px){
+  .winbar{gap:6px;padding:6px 8px 6px 12px}
+  .winbar-apply{height:42px;padding:0 14px;font-size:13px}
+  .winbar-quit{height:42px;padding:0 12px;font-size:12.5px}
+}
+
+/* ---------- v2.2.10 — 설정 서랍: Google 계정으로 로그인 / 연동 버튼 ---------- */
+.sync-google{
+  display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:46px;margin-top:2px;
+  border-radius:13px;border:1px solid rgba(244,236,216,.34);background:#f7f5f0;color:#20212b;
+  font-size:14px;font-weight:800;letter-spacing:.01em;box-shadow:0 6px 18px rgba(0,0,0,.32);
+  transition:transform .15s ease, filter .2s ease;
+}
+.sync-google:hover{filter:brightness(.96)}
+.sync-google:active{transform:scale(.98)}
+.sync-google[disabled]{opacity:.6}
+.sync-google-ico{width:18px;height:18px;flex:none}
+.sync-google-note{margin:2px 0 0;font-size:11.5px;line-height:1.5;color:rgba(244,236,216,.58);word-break:keep-all}
 </style>
 </head>
 <body>
@@ -1024,6 +1087,11 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
             <button id="syncSignIn" class="btn-ghost" type="button">로그인</button>
             <button id="syncSignUp" class="btn-ghost" type="button">회원가입</button>
           </div>
+          <button id="syncGoogle" class="sync-google" type="button" aria-label="Google 계정으로 로그인 또는 연동">
+            <svg class="sync-google-ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.3-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.1 4.1-3.9 5.6l6.2 5.2C37.4 38.6 44 34 44 24c0-1.3-.1-2.3-.4-3.5z"/></svg>
+            <span id="syncGoogleTxt">Google 계정으로 로그인 / 연동</span>
+          </button>
+          <p class="sync-google-note" id="syncGoogleNote">Google 계정으로 한 번 로그인하면 「로그아웃」을 누르기 전까지 이 PC에 계속 유지돼요.</p>
         </div>
         <div class="sync-account" id="syncAccount" hidden>
           <span id="syncAccountText"></span>
@@ -1153,6 +1221,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
   var pcVideo=$('pcVideo'), pcWait=$('pcWait'), btnWaitBack=$('btnWaitBack'), btnFullscreen=$('btnFullscreen');
   var syncSec=$('syncSec'), syncStatus=$('syncStatus'), syncAuth=$('syncAuth'), syncEmail=$('syncEmail'), syncPw=$('syncPw');
   var syncSignIn=$('syncSignIn'), syncSignUp=$('syncSignUp'), syncAccount=$('syncAccount'), syncAccountText=$('syncAccountText'), syncSignOut=$('syncSignOut');
+  var syncGoogle=$('syncGoogle'), syncGoogleTxt=$('syncGoogleTxt'), syncGoogleNote=$('syncGoogleNote');
   var syncPairBtn=$('syncPairBtn'), syncPaired=$('syncPaired'), syncPairedText=$('syncPairedText'), syncMoveBtn=$('syncMoveBtn'), syncNote=$('syncNote');
   var SYNC_PLATFORM='pc';
 
@@ -1633,6 +1702,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
     updateExprUI(curExpr);
     drawer.classList.add('open'); drawer.setAttribute('aria-hidden','false');
     scrim.classList.add('on');
+    app.classList.add('drawer-open'); /* v2.2.10 — 설정 서랍이 열려 있는 동안 Windows 플로팅 바는 잠시 숨김 */
     setTimeout(function(){ try{ btnClose.focus({preventScroll:true}); }catch(e){} }, 90);
   }
   function closeDrawer(){
@@ -1640,6 +1710,7 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
     drawerOpen=false;
     drawer.classList.remove('open'); drawer.setAttribute('aria-hidden','true');
     scrim.classList.remove('on');
+    app.classList.remove('drawer-open');
     if(lastFocus && lastFocus.focus){ try{ lastFocus.focus({preventScroll:true}); }catch(e){} }
     touchActivity();
     if(wander.on && state.entered && !state.busy && !alarmOpen) scheduleWander(1600);
@@ -1743,6 +1814,7 @@ var K_SYNC_SESSION='luna_sync_session';
 var K_SYNC_STATE='luna_sync_state';
 var K_SYNC_STORE_SESSION='ai_store_supabase_session';
 var K_SYNC_LOGGED_OUT='luna_sync_logged_out';
+var K_SYNC_OAUTH_VERIFIER='luna_sync_oauth_pkce_verifier';
 
 function hasSyncBridge(){
   return !!(window.LunaNative && typeof window.LunaNative.saveSyncState==='function' && typeof window.LunaNative.getSyncState==='function');
@@ -1762,7 +1834,8 @@ function syncNormSession(o, prev){
   var exp=Number(o.expires_at)||0;
   if(!exp && o.expires_in) exp=Math.floor(Date.now()/1000)+Number(o.expires_in);
   var email=String(o.email || u.email || (prev&&prev.user&&prev.user.email) || (prev&&prev.email) || '');
-  return { access_token:String(o.access_token), refresh_token:String(o.refresh_token || (prev&&prev.refresh_token) || ''), expires_at:exp, token_type:'bearer', uid:String(uid), user:{ id:String(uid), email:email } };
+  var provider=String(o.provider || (o.app_metadata&&o.app_metadata.provider) || (u.app_metadata&&u.app_metadata.provider) || (prev&&prev.provider) || '');
+  return { access_token:String(o.access_token), refresh_token:String(o.refresh_token || (prev&&prev.refresh_token) || ''), expires_at:exp, token_type:'bearer', uid:String(uid), provider:provider, user:{ id:String(uid), email:email } };
 }
 function syncLoadSession(){
   var raw=null;
@@ -1824,15 +1897,46 @@ function syncErrText(r){
   if(st===404) return '동기화 저장소를 찾지 못했어.';
   return msg ? ('오류가 났어: '+msg) : ('오류가 났어 (HTTP '+st+')');
 }
+/* v2.2.10 — 「한 번 로그인하면 로그아웃 전까지 유지」
+   · access_token 만료(expires_at−30초) → 저장해 둔 refresh_token 으로 자동 갱신(POST /auth/v1/token?grant_type=refresh_token) → 새 토큰·refresh_token 을 localStorage 에 다시 저장
+   · 네트워크 오류(status 0)·서버 5xx 로는 절대 로그아웃하지 않는다(다음 기회에 다시 시도)
+   · invalid_grant 계열(만료·사용 불가 refresh_token)일 때만 세션을 비우고 한국어로 다시 로그인을 안내한다 */
+function syncIsUnrecoverableRefreshError(r){
+  if(!r || r.status===0 || r.status>=500) return false;
+  var b=(r.body&&typeof r.body==='object')?r.body:{};
+  var code=String(b.error_code||b.code||b.error||'');
+  var msg=String(b.error_description||b.msg||b.message||(typeof r.body==='string'?r.body:'')||'');
+  return /invalid_grant|refresh_token_not_found|refresh_token_already_used|Invalid Refresh Token|session_not_found|Session from session_id claim/i.test(code+' '+msg);
+}
+function syncSessionExpiredNotice(prev){
+  var oldTok=prev&&prev.access_token ? String(prev.access_token) : '';
+  var oldRef=prev&&prev.refresh_token ? String(prev.refresh_token) : '';
+  sync.session=null; sync.signedIn=false;
+  syncPersistSession();
+  /* 같은 토큰을 공유하고 있던 AI 시티샵 세션만 같이 비운다(더 새 계정으로 로그인한 설정은 건드리지 않음) */
+  try{
+    var storeRaw=lsGet(K_SYNC_STORE_SESSION);
+    if(storeRaw){
+      var so=JSON.parse(storeRaw);
+      if(so && ((oldTok && so.access_token===oldTok) || (oldRef && so.refresh_token===oldRef))){ localStorage.removeItem(K_SYNC_STORE_SESSION); }
+    }
+  }catch(e){}
+  refreshSyncUI();
+  setSyncStatus('로그인이 만료됐어요. 다시 로그인해 주세요.', 'err');
+  try{ toast('⚠️ 로그인이 만료됐어요. 다시 로그인해 주세요.'); }catch(e){}
+}
 function syncEnsureToken(){
   if(!sync.session) return Promise.resolve('');
   var now=Math.floor(Date.now()/1000);
   if(sync.session.expires_at && (sync.session.expires_at-30)<=now && sync.session.refresh_token){
-    return syncApi('POST','/auth/v1/token?grant_type=refresh_token',{ body:{ refresh_token:sync.session.refresh_token } }).then(function(r){
+    var prev=sync.session;
+    return syncApi('POST','/auth/v1/token?grant_type=refresh_token',{ body:{ refresh_token:prev.refresh_token } }).then(function(r){
       if(r && r.ok){
-        var ns=syncNormSession(r.body, sync.session);
-        if(ns){ sync.session=ns; syncPersistSession(); return ns.access_token; }
+        var ns=syncNormSession(r.body, prev);
+        if(ns){ ns.provider=ns.provider||prev.provider; sync.session=ns; syncPersistSession(); return ns.access_token; }
+        return '';
       }
+      if(syncIsUnrecoverableRefreshError(r)){ syncSessionExpiredNotice(prev); }
       return '';
     });
   }
@@ -1892,19 +1996,21 @@ function setSyncStatus(text, cls){
   syncStatus.className='sync-status'+(cls ? ' '+cls : '');
 }
 function setSyncBusy(b){
-  var els=[syncSignIn, syncSignUp, syncPairBtn, syncMoveBtn];
+  var els=[syncSignIn, syncSignUp, syncGoogle, syncPairBtn, syncMoveBtn];
   for(var i=0;i<els.length;i++){
     var el=els[i]; if(!el) continue;
     el.disabled=!!b || (el===syncMoveBtn && (!!lunaAway || (typeof doorBusy==='function' && doorBusy())));
   }
   if(syncSignIn) syncSignIn.textContent=b?'처리 중…':'로그인';
   if(syncSignUp) syncSignUp.textContent=b?'처리 중…':'회원가입';
+  if(syncGoogle) syncGoogle.disabled=!!b;
+  if(syncGoogleTxt) syncGoogleTxt.textContent=b?'Google 계정 확인 중…':'Google 계정으로 로그인 / 연동';
 }
 function refreshSyncUI(){
   var signed=!!sync.session;
   if(syncAuth) syncAuth.hidden = signed;
   if(syncAccount) syncAccount.hidden = !signed;
-  if(syncAccountText) syncAccountText.textContent = signed ? (sync.session.user.email || 'AI 시티샵 계정으로 로그인됨') : '';
+  if(syncAccountText) syncAccountText.textContent = signed ? ((sync.session.user.email || 'AI 시티샵 계정으로 로그인됨') + (sync.session.provider==='google' ? ' · Google 연동됨' : '')) : '';
   var paired=syncIsPaired();
   var pairLabel = SYNC_PLATFORM==='phone' ? 'PC와 연결하기' : '모바일과 연결하기';
   var moveLabel = SYNC_PLATFORM==='phone' ? 'PC 이동' : '모바일 이동';
@@ -2033,6 +2139,163 @@ function syncAfterSignIn(initial){
     return true;
   }, function(){ refreshSyncUI(); return true; });
 }
+/* ============================================================================
+   v2.2.10 — Google 계정으로 로그인 / 연동 (AI 시티샵과 같은 Supabase 프로젝트 · Google OAuth)
+   · AI 시티샵(index.html)의 「G Google로 계속하기」와 같은 방식: /auth/v1/authorize?provider=google&redirect_to=<origin+pathname>
+   · redirect_to 는 쿼리·해시를 떼어 낸 주소(라이브에서는 https://aistore-play.github.io/ai-store/luna-pc/) → Google 인증 뒤 이 페이지로 #access_token=… 으로 돌아온다
+   · 돌아온 주소의 #access_token / ?code / ?error 는 즉시 주소창에서 지우고(history.replaceState) 세션을 저장한다
+   · 세션(access_token·refresh_token·expires_at·uid·email·provider)은 localStorage['luna_sync_session'] 에 저장 → 새로고침·브라우저 종료·PC 재시작·Windows 앱 재시작에도 유지(로그아웃 전까지)
+   ========================================================================== */
+function syncCleanRedirectUrl(){
+  try{
+    var loc=window.location;
+    if(loc.origin && loc.pathname) return String(loc.origin)+String(loc.pathname);
+    return String(loc.href||'').replace(/[?#].*$/,'');
+  }catch(e){ return ''; }
+}
+function syncGoogleAuthorizeUrl(){
+  var href=syncCleanRedirectUrl();
+  return SYNC_URL+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(href);
+}
+var SYNC_OAUTH_PARAM_KEYS=['access_token','refresh_token','expires_at','expires_in','token_type','provider_token','provider_refresh_token','code','error','error_code','error_description','error_uri','state','type'];
+function syncParseOAuthParams(){
+  var out={};
+  function parse(part){
+    if(!part) return;
+    var s=String(part).replace(/^[?#]/,'');
+    if(!s) return;
+    s.split('&').forEach(function(kv){
+      if(!kv) return;
+      var eq=kv.indexOf('='); var k=eq<0?kv:kv.slice(0,eq); var v=eq<0?'':kv.slice(eq+1);
+      try{ k=decodeURIComponent(k.replace(/\+/g,' ')); }catch(e){}
+      try{ v=decodeURIComponent(v.replace(/\+/g,' ')); }catch(e){}
+      out[k]=v;
+    });
+  }
+  parse(window.location.search);
+  parse(window.location.hash); /* 해시가 있으면 해시 우선 */
+  return out;
+}
+function syncClearOAuthParams(){
+  try{
+    var loc=window.location;
+    var s=String(loc.search||'').replace(/^\?/,'');
+    var kept=[];
+    if(s){
+      s.split('&').forEach(function(kv){
+        if(!kv) return;
+        var eq=kv.indexOf('='); var k=eq<0?kv:kv.slice(0,eq);
+        try{ k=decodeURIComponent(k.replace(/\+/g,' ')); }catch(e){}
+        if(SYNC_OAUTH_PARAM_KEYS.indexOf(k)>=0) return;
+        kept.push(kv);
+      });
+    }
+    window.history.replaceState(null,'',String(loc.pathname||'')+(kept.length?('?'+kept.join('&')):''));
+  }catch(e){}
+}
+function syncOAuthErrorText(p){
+  var err=String((p&&p.error)||'').trim();
+  var code=String((p&&p.error_code)||'').trim();
+  var desc=String((p&&p.error_description)||'').trim();
+  if(err==='access_denied'||code==='access_denied') return 'Google 로그인을 취소했어요. 다시 시도해 주세요.';
+  var bits=[];
+  if(err) bits.push(err);
+  if(code && code!==err) bits.push(code);
+  if(desc) bits.push(desc.slice(0,140));
+  return 'Google 로그인에 실패했어요'+(bits.length?' ('+bits.join(' · ')+')':'')+'. 다시 시도해 주세요.';
+}
+function syncSaveSignedSession(s){
+  sync.session=s; sync.signedIn=true;
+  syncPersistSession();
+  try{ localStorage.removeItem(K_SYNC_LOGGED_OUT); }catch(e){}
+  /* 같은 주소의 AI 시티샵(index.html)도 이 계정으로 로그인돼 있게 세션 공유 — 두 페이지가 같은 localStorage 키를 쓴다 */
+  try{ syncWriteJson(K_SYNC_STORE_SESSION, s); }catch(e){}
+}
+function syncOAuthResult(res){
+  if(res && res.error){
+    refreshSyncUI();
+    setSyncStatus(String(res.error), 'err');
+    try{ toast('⚠️ '+String(res.error)); }catch(e){}
+    if(typeof openDrawer==='function' && !drawerOpen){ try{ openDrawer(); }catch(e){} }
+    return;
+  }
+  refreshSyncUI();
+  var em=(res&&res.email)?(' ('+res.email+')'):'';
+  setSyncStatus('Google 계정으로 로그인했어요'+em+'. 「로그아웃」을 누르기 전까지 이 기기에 유지돼요.', 'on');
+  try{ toast('Google 계정으로 로그인했어요'); }catch(e){}
+  if(typeof openDrawer==='function' && !drawerOpen){ try{ openDrawer(); }catch(e){} }
+}
+function syncHandleOAuthRedirect(){
+  var p=syncParseOAuthParams();
+  var hasAccess=!!p.access_token, hasCode=!!p.code, hasError=!!(p.error||p.error_code||p.error_description);
+  if(!hasAccess && !hasCode && !hasError) return false;
+  syncClearOAuthParams(); /* 토큰·코드·오류를 주소창·방문 기록에서 즉시 제거 */
+  if(hasError && !hasAccess){ syncOAuthResult({ error: syncOAuthErrorText(p) }); return true; }
+  if(hasAccess){
+    var exp=Number(p.expires_at)||0;
+    if(!exp && p.expires_in) exp=Math.floor(Date.now()/1000)+Number(p.expires_in);
+    var raw={ access_token:String(p.access_token), refresh_token:String(p.refresh_token||''), expires_at:exp, token_type:String(p.token_type||'bearer'), provider:'google' };
+    sync.busy=true; setSyncBusy(true);
+    setSyncStatus('Google 계정을 확인하는 중…', '');
+    syncApi('GET','/auth/v1/user',{ token:raw.access_token }).then(function(r){
+      sync.busy=false; setSyncBusy(false);
+      if(!r.ok || !r.body || !r.body.id){
+        var b=(r.body&&typeof r.body==='object')?r.body:{};
+        var bits=[]; if(r.status) bits.push('HTTP '+r.status);
+        var msg=String(b.error_description||b.msg||b.message||b.error||'').trim();
+        if(msg) bits.push(msg.slice(0,120));
+        syncOAuthResult({ error:'Google 로그인 확인에 실패했어요'+(bits.length?' ('+bits.join(' · ')+')':'')+'. 다시 시도해 주세요.' });
+        return;
+      }
+      raw.user=r.body;
+      if(r.body.app_metadata && r.body.app_metadata.provider) raw.provider=String(r.body.app_metadata.provider);
+      var s=syncNormSession(raw, null);
+      if(!s){ syncOAuthResult({ error:'Google 로그인 응답을 읽지 못했어요. 다시 시도해 주세요.' }); return; }
+      syncSaveSignedSession(s);
+      syncAfterSignIn(true).then(function(){ syncOAuthResult({ ok:true, email:s.user.email||'' }); });
+    });
+    return true;
+  }
+  /* PKCE ?code= 응답 — 저장해 둔 code_verifier 가 있을 때만 교환 */
+  var verifier=''; try{ verifier=String(lsGet(K_SYNC_OAUTH_VERIFIER)||''); }catch(e){}
+  if(!verifier){
+    syncOAuthResult({ error:'Google 로그인 응답(?code)을 확인하지 못했어요. 「Google 계정으로 로그인 / 연동」을 다시 눌러 주세요.' });
+    return true;
+  }
+  sync.busy=true; setSyncBusy(true);
+  setSyncStatus('Google 계정을 확인하는 중…', '');
+  syncApi('POST','/auth/v1/token?grant_type=pkce',{ body:{ auth_code:String(p.code), code_verifier:verifier } }).then(function(r){
+    sync.busy=false; setSyncBusy(false);
+    try{ localStorage.removeItem(K_SYNC_OAUTH_VERIFIER); }catch(e){}
+    if(!r.ok){ syncOAuthResult({ error:syncErrText(r) }); return; }
+    var s=syncNormSession(r.body, null);
+    if(!s){ syncOAuthResult({ error:'Google 로그인 응답을 읽지 못했어요. 다시 시도해 주세요.' }); return; }
+    if(!s.provider) s.provider='google';
+    syncSaveSignedSession(s);
+    syncAfterSignIn(true).then(function(){ syncOAuthResult({ ok:true, email:s.user.email||'' }); });
+  });
+  return true;
+}
+function syncGoogleSignInFn(){
+  if(sync.busy) return;
+  var url=syncGoogleAuthorizeUrl();
+  if(!url){ setSyncStatus('Google 로그인 주소를 만들지 못했어요.', 'err'); return; }
+  try{ localStorage.removeItem(K_SYNC_LOGGED_OUT); }catch(e){}
+  setSyncStatus('Google 로그인 화면으로 이동하는 중…', '');
+  try{ window.location.href=url; }catch(e){}
+}
+/* 다른 탭(AI 시티샵)에서 로그인하면 이 페이지도 같은 세션을 이어받는다 */
+function syncAdoptSharedSession(){
+  if(sync.session || hasSyncBridge()) return;
+  if(lsGet(K_SYNC_LOGGED_OUT)==='1') return;
+  var raw=lsGet(K_SYNC_STORE_SESSION)||lsGet(K_SYNC_SESSION);
+  if(!raw) return;
+  var o=null; try{ o=typeof raw==='string'?JSON.parse(raw):raw; }catch(e){ o=null; }
+  var s=syncNormSession(o);
+  if(!s) return;
+  sync.session=s; sync.signedIn=true; syncPersistSession();
+  syncAfterSignIn(false);
+}
 function syncSignInFn(){
   if(sync.busy) return;
   var email=String((syncEmail&&syncEmail.value)||'').trim();
@@ -2130,20 +2393,32 @@ function syncStartPolling(){
 }
 function syncInit(){
   syncLoadLocalState();
+  var oauthReturning = syncHandleOAuthRedirect(); /* v2.2.10 — Google OAuth 복귀(#access_token / ?code / ?error) */
   syncLoadSession();
   if(typeof updateAwayUI==='function') updateAwayUI();
   refreshSyncUI();
-  if(sync.signedIn) syncAfterSignIn(false);
+  if(sync.signedIn && !oauthReturning) syncAfterSignIn(false);
   syncStartPolling();
   if(syncSignIn) syncSignIn.addEventListener('click', function(e){ e.preventDefault(); syncSignInFn(); });
   if(syncSignUp) syncSignUp.addEventListener('click', function(e){ e.preventDefault(); syncSignUpFn(); });
   if(syncSignOut) syncSignOut.addEventListener('click', function(e){ e.preventDefault(); syncSignOutFn(); });
+  if(syncGoogle) syncGoogle.addEventListener('click', function(e){ e.preventDefault(); syncGoogleSignInFn(); });
   if(syncPairBtn) syncPairBtn.addEventListener('click', function(e){ e.preventDefault(); syncPairFn(); });
   if(syncMoveBtn) syncMoveBtn.addEventListener('click', function(e){ e.preventDefault(); syncMoveFn(); });
   if(syncPw) syncPw.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); syncSignInFn(); } });
   if(btnWaitBack) btnWaitBack.addEventListener('click', function(e){ e.preventDefault(); syncCallBackFn(); });
   document.addEventListener('visibilitychange', function(){
-    if(document.visibilityState==='visible' && sync.session){ syncTick(); }
+    if(document.visibilityState==='visible'){
+      if(sync.session){ syncTick(); }
+      else { syncAdoptSharedSession(); }
+    }
+  });
+  window.addEventListener('storage', function(e){
+    if(!e || (e.key!==K_SYNC_STORE_SESSION && e.key!==K_SYNC_SESSION)) return;
+    if(e.newValue && !sync.session) syncAdoptSharedSession();
+  });
+  window.addEventListener('pageshow', function(e){
+    if(e && e.persisted && !sync.session) syncAdoptSharedSession();
   });
 }
 
@@ -2159,8 +2434,8 @@ function syncInit(){
   function updateVideoOutfit(reset){
     if(!pcVideo) return;
     var want=videoSrcFor(state.outfit);
-    /* v2.2.8 — 교복(2.042초)·사복(2.542초) v5는 네이티브 loop=false(이어 걷기 수동 루프) · 잠옷 19.4초 풀룸 투어만 loop=true 유지 */
-    try{ pcVideo.loop = (state.outfit === 'pajama'); }catch(e){}
+    /* v2.2.10 — 교복 v5(2.042초 이어 걷기)만 loop=false 수동 루프 · 잠옷 19.4초 투어와 외출복 23.333초 시네마틱 투어(걷기→의자 앉기→달빛 창문 기대기 · 모바일 v2.2.8 과 같은 원본)는 네이티브 loop=true 로 계속 재생 */
+    try{ pcVideo.loop = (state.outfit !== 'uniform'); }catch(e){}
     if(pcVideoOutfit!==want){
       pcVideoOutfit=want;
       try{ pcVideo.setAttribute('data-outfit', state.outfit); pcVideo.src=want; pcVideo.load(); }catch(e){}
@@ -2203,7 +2478,7 @@ function syncInit(){
     var silent=!!(opts && opts.silent);
     var viaCut=!!(opts && opts.viaDoorCutscene);
     if(!silent && !viaCut){ try{ playDoorSound('open'); }catch(e){} }
-    /* PC 방으로 돌아온 루나 — (문 열고 들어오는 컷신 뒤) v5 걷기 루프를 t=0부터 (v2.2.8: 끝나면 교복 2.042초 · 사복 2.542초 이어 걷기 루프) */
+    /* PC 방으로 돌아온 루나 — (문 열고 들어오는 컷신 뒤) 영상을 t=0부터 (교복 v5는 끝나면 2.042초 이어 걷기 · 외출복 23.333초 시네마틱 투어·잠옷 19.4초 투어는 loop=true) */
     app.classList.remove('pc-away');
     if(pcWait) pcWait.hidden=true;
     app.classList.remove('door-on');
@@ -2262,23 +2537,21 @@ function syncInit(){
 
      home ──(returning_to_door)──▶ exiting ──▶ away ──▶ entering ──▶ home
 
-       · home             : pcVideo(v5) 반복 (교복·사복 1280×720 · cover center center) — v2.2.8: 첫 재생은 t=0부터,
-                            끝(f359)에 닿으면 위치가 같은 f49(t=2.042 교복) / f61(t=2.542 사복)로 이어서 다시 걷기(loop=false · ended/timeupdate t>=14.92)
+       · home             : pcVideo 반복 — 교복 v5(1280×720 · cover center center)는 첫 재생 t=0부터,
+                            끝(f359)에 닿으면 위치가 같은 f49(t=2.042)로 이어서 다시 걷기(loop=false · ended/timeupdate t>=14.92)
+                            v2.2.10: 외출복은 23.333초 시네마틱 투어(걷기→의자 앉기→달빛 창문 기대기 · 모바일 v2.2.8 원본의 16:9 PC 버전), 잠옷은 19.4초 풀룸 투어 — 둘 다 네이티브 loop=true
        · returning_to_door: v5에서 문가(t<=0.35 || t>=14.65)가 아니면 playbackRate 1.25(최대 1.35)로 문 쪽(t=0)까지
                             차분히 걸어가게 하고 안전 타임아웃 15초 안에 멈춘다
-       · exiting          : luna-door-exit.mp4(교복) / luna-door-exit-casual.mp4(사복) 1회 재생(무음 · 비루프 · 0.88배속) → 문 닫힘 · 빈 방
+       · exiting          : luna-door-exit.mp4(교복 전용) 1회 재생(무음 · 비루프 · 0.88배속) → 문 닫힘 · 빈 방
        · away             : luna-empty-room.jpg(마지막 프레임) + 「폰 방에 있어요」 알약 배지 + 불러오기 버튼
-       · entering         : luna-door-enter.mp4(교복) / luna-door-enter-casual.mp4(사복) 1회 재생(무음 · 비루프 · 0.88배속) → 끝나면 v5를 t=0부터 (v2.2.8: 이후 교복 2.042초 · 사복 2.542초 이어 걷기 루프)
+       · entering         : luna-door-enter.mp4(교복 전용) 1회 재생(무음 · 비루프 · 0.88배속) → 끝나면 v5를 t=0부터 (이후 교복 2.042초 이어 걷기 루프)
 
      · 로컬 「모바일 이동」은 exiting 완료 후, 「PC로 불러오기」는 entering 완료 후에 Supabase location을 확정한다.
      · 원격 Supabase location 변경도 같은 상태 기계를 타되(commit 없음) 중복 트리거는 무시한다.
-     · 잠옷(19.4초 풀룸 투어) · 영상 오류 · 방 미입장은 기존처럼 즉시 전환(폴백)한다.
+     · 잠옷(19.4초 풀룸 투어) · 외출복(23.333초 시네마틱 투어) · 영상 오류 · 방 미입장은 기존처럼 즉시 전환(폴백)한다.
      ========================================================================== */
   var DOOR_EXIT_SRC='luna-door-exit.mp4', DOOR_ENTER_SRC='luna-door-enter.mp4';
-  /* v2.2.8 — 사복(casual)도 교복과 똑같이 옷별 문 전환 영상을 쓴다 (잠옷은 즉시 전환 폴백 유지) */
-  var DOOR_EXIT_SRC_CASUAL='luna-door-exit-casual.mp4', DOOR_ENTER_SRC_CASUAL='luna-door-enter-casual.mp4';
-  function doorExitFor(o){ return o==='casual' ? DOOR_EXIT_SRC_CASUAL : DOOR_EXIT_SRC; }
-  function doorEnterFor(o){ return o==='casual' ? DOOR_ENTER_SRC_CASUAL : DOOR_ENTER_SRC; }
+  /* v2.2.10 — 문 열고 닫기 원샷 컷신은 교복(uniform) 전용. 잠옷·외출복(casual)은 즉시 전환 폴백 (모바일 v2.2.8 과 동일 — 외출복은 23.333초 시네마틱 투어를 끊김 없이 loop=true 로 재생) */
   /* v2.2.6 — 문 전환 속도 다듬기: 되돌아 걷기 1.25x(최대 1.35x) · 안전 타임아웃 15초 · 문 영상 0.88배속(6.0s ÷ 0.88 ≈ 6.82s → 안전 타임아웃 9.5초) */
   var DOOR_WALK_RATE=1.25, DOOR_WALK_RATE_MAX=1.35, DOOR_CLIP_RATE=0.88;
   var DOOR_NEAR_START=0.35, DOOR_NEAR_END=14.65, DOOR_WALK_BACK_MAX_MS=15000, DOOR_FAILSAFE_MS=9500;
@@ -2294,7 +2567,7 @@ function syncInit(){
   }
 
   function doorBusy(){ return doorPhase==='returning_to_door' || doorPhase==='exiting' || doorPhase==='entering'; }
-  function doorCutsceneOK(){ return !!(doorVideo && state.entered && !videoFailed && (state.outfit==='uniform' || state.outfit==='casual')); }
+  function doorCutsceneOK(){ return !!(doorVideo && state.entered && !videoFailed && state.outfit==='uniform'); }
 
   function doorSetVideo(src){
     if(!doorVideo) return;
@@ -2365,7 +2638,7 @@ function syncInit(){
       if(doorPhase!=='returning_to_door') return;
       setDoorPhase('exiting');
       try{ pcVideo.pause(); }catch(e){}
-      doorSetVideo(doorExitFor(state.outfit));
+      doorSetVideo(DOOR_EXIT_SRC);
       app.classList.add('door-on');
       clearTimeout(doorFailsafe);
       doorFailsafe=setTimeout(function(){ finishDoorExit(); }, DOOR_FAILSAFE_MS);
@@ -2402,7 +2675,7 @@ function syncInit(){
     setDoorPhase('entering');
     if(pcWait) pcWait.hidden=true;
     app.classList.remove('pc-away');
-    doorSetVideo(doorEnterFor(state.outfit));
+    doorSetVideo(DOOR_ENTER_SRC);
     app.classList.add('door-on');
     if(!doorPendingSilent){ try{ playDoorSound('open'); }catch(e){} }
     clearTimeout(doorFailsafe);
@@ -2418,7 +2691,7 @@ function syncInit(){
     var commit=doorPendingCommit, silent=doorPendingSilent;
     doorPendingCommit=false; doorPendingSilent=false;
     setDoorPhase('home');
-    applyAway(false, { silent: silent, viaDoorCutscene: true }); /* v5를 t=0부터 (v2.2.8: 끝나면 교복 2.042초 · 사복 2.542초 이어 걷기 루프) */
+    applyAway(false, { silent: silent, viaDoorCutscene: true }); /* 영상을 t=0부터 (교복 v5는 2.042초 이어 걷기 루프 · 외출복·잠옷은 loop=true) */
     if(commit && sync.session && syncIsPaired()) syncMergeWrite({ location: syncState.location }).then(function(ok){
       if(!ok) setSyncStatus('이동 상태를 저장하지 못했어. 잠시 뒤 다시 해 줘.', 'err');
     });
@@ -2453,19 +2726,19 @@ function syncInit(){
   setDoorPhase(doorPhase);
 
   /* ============================================================================
-     v2.2.8 — 교복(2.042초 · f49) · 사복(2.542초 · f61) v5 이어 걷기 루프 ("루나 위치를 돌아올 때 위치부터 시작해서 다시 돌아오면 다시 걸어가서 반복") — 위 문 전환과 독립
-     · v5 15.0초(360프레임 · f0…f359)의 끝 프레임 f359(t=14.958)와 f49(t=2.042 · 교복) / f61(t=2.542 · 사복)은 루나 x 위치가 2.0px 안으로 일치
+     v2.2.8 → v2.2.10 — 교복(2.042초 · f49) v5 이어 걷기 루프 (외출복은 v2.2.10부터 23.333초 시네마틱 투어 loop=true · 이 수동 루프는 교복 전용) ("루나 위치를 돌아올 때 위치부터 시작해서 다시 돌아오면 다시 걸어가서 반복") — 위 문 전환과 독립
+     · v5 15.0초(360프레임 · f0…f359)의 끝 프레임 f359(t=14.958)와 f49(t=2.042 · 교복)는 루나 x 위치가 2.0px 안으로 일치
        → 끝에 닿으면 t=0(문 앞 · 네이티브 loop)으로 되돌아가지 않고 각자의 이음새 지점부터 이어서 다시 걷는다(위치 순간이동 없음).
      · 첫 등장 / 문 열고 들어오기(door-enter) / 「방문 열기」: t=0부터(문 앞 · ENTER END와 f0 일치)
-     · home 상태에서만: ended 이벤트 + timeupdate 안전장치(t >= 14.92) → currentTime = 교복 2.042 / 사복 2.542 → play()
+     · home 상태에서만(교복): ended 이벤트 + timeupdate 안전장치(t >= 14.92) → currentTime = 2.042 → play()
      · returning_to_door(문 쪽으로 되돌아 걷기)에서는 동작하지 않는다 — 끝에 닿으면 doorReturnToDoor가 t=0으로 되돌린다.
-     · 잠옷 19.4초 풀룸 투어는 기존처럼 네이티브 loop=true.
+     · 잠옷 19.4초 풀룸 투어 · 외출복 23.333초 시네마틱 투어는 네이티브 loop=true (v5LoopOutfit 은 교복만).
      ========================================================================== */
-  var UNIFORM_LOOP_START=2.042, CASUAL_LOOP_START=2.542, UNIFORM_LOOP_END=14.92;
+  var UNIFORM_LOOP_START=2.042, UNIFORM_LOOP_END=14.92;
   var v5LoopSeeking=false;
-  function v5LoopStartFor(o){ return o==='casual' ? CASUAL_LOOP_START : UNIFORM_LOOP_START; }
-  function v5LoopSrcFor(o){ return o==='casual' ? 'luna-video-casual.mp4' : 'luna-video-uniform.mp4'; }
-  function v5LoopOutfit(){ return state.outfit==='uniform' || state.outfit==='casual'; }
+  function v5LoopStartFor(o){ return UNIFORM_LOOP_START; }
+  function v5LoopSrcFor(o){ return 'luna-video-uniform.mp4'; }
+  function v5LoopOutfit(){ return state.outfit==='uniform'; }
   function v5LoopActive(){
     return !!(pcVideo && v5LoopOutfit() && pcVideoOutfit===v5LoopSrcFor(state.outfit) && !pcVideo.loop && !sleeping && !waking);
   }
@@ -3090,6 +3363,60 @@ function syncInit(){
       }
     } catch (e) {}
   });
+})();
+</script>
+<script id="luna-winbar">
+/* v2.2.10 — Windows 데스크톱 앱(LunaRoom) 창 모드 전용 화면 안 플로팅 바
+   · window.lunaHost && !window.lunaHost.isWallpaper 일 때만 만든다 → 일반 브라우저 · 바탕화면(월페이퍼) 모드에서는 숨김(요소 자체가 없음)
+   · v1.0.0 · v1.0.1 모두 preload 브리지가 노출하는 window.lunaHost 를 그대로 사용하므로 exe 재설치 없이 동작
+   · 「🌙 바탕화면 배경으로 적용」 → lunaHost.applyWallpaper() (메인 프로세스가 바탕화면 창을 새로 만든다)
+   · 「❌ 종료」 → lunaHost.quit() · 왼쪽의 작은 배지에 v${lunaHost.version} */
+(function(){
+  var host = window.lunaHost;
+  if (!host || host.isWallpaper) return; /* 일반 브라우저 · 바탕화면 모드에서는 표시하지 않는다 */
+  try {
+    var appEl = document.getElementById('app');
+    if (!appEl) return;
+    appEl.classList.add('host-window');
+    if (document.getElementById('winBar')) return;
+    var bar = document.createElement('div');
+    bar.id = 'winBar';
+    bar.className = 'winbar';
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-label', 'Windows 바탕화면 빠른 조작');
+    var ver = document.createElement('span');
+    ver.id = 'winBarVer';
+    ver.className = 'winbar-badge';
+    ver.title = 'LunaRoom Windows 앱 버전';
+    ver.textContent = 'v' + (host.version || '?');
+    bar.appendChild(ver);
+    var apply = document.createElement('button');
+    apply.id = 'winBarApply';
+    apply.type = 'button';
+    apply.className = 'winbar-apply';
+    apply.textContent = '🌙 바탕화면 배경으로 적용';
+    apply.setAttribute('aria-label', '바탕화면 배경으로 적용');
+    bar.appendChild(apply);
+    var quit = document.createElement('button');
+    quit.id = 'winBarQuit';
+    quit.type = 'button';
+    quit.className = 'winbar-quit';
+    quit.textContent = '❌ 종료';
+    quit.setAttribute('aria-label', '루나 종료');
+    bar.appendChild(quit);
+    appEl.appendChild(bar);
+    apply.addEventListener('click', function(){
+      if (typeof host.applyWallpaper !== 'function') return;
+      apply.disabled = true;
+      apply.textContent = '🌙 바탕화면으로 옮기는 중…';
+      try { host.applyWallpaper(); }
+      catch (e) { apply.disabled = false; apply.textContent = '🌙 바탕화면 배경으로 적용'; }
+    });
+    quit.addEventListener('click', function(){
+      if (typeof host.quit !== 'function') return;
+      try { host.quit(); } catch (e) {}
+    });
+  } catch (e) {}
 })();
 </script>
 </body>
