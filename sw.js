@@ -31,9 +31,10 @@
  *   (v26: 2027-01-02 PC luna-pc — AI 배경화면 💻 PC 카드에 Windows .exe 설치 연결: GitHub Release luna-pc-win-v1.0.0 의 LunaRoom-Installer.bat(설치 파일 2조각 자동 합치기 · SHA-256 확인 · 자동 실행) + 「🖥️ PC 웹으로 열기」 버튼(launchUrl = PC 웹 라이브 룸 luna-pc/) · apps.json luna-room-pc downloadUrl = LunaRoom-Installer.bat · launchUrl = PC 웹 라이브 룸 공개 주소)
  *   (v27: 2027-01-02 루나 v2.2.6 모바일 APK(versionCode 17) + PC luna-pc v2.2.8 — 사복(casual) v5 15초 2.542초(f61) 이어 걷기 루프(uniform 2.042초/f49 유지 · pajama loop=true 유지) + 사복 전용 문 전환 영상 luna-door-exit-casual.mp4 · luna-door-enter-casual.mp4 · 사복 fallback-casual.jpg 갱신 · PC 16:9 1280×720/모바일 9:16 720×1280)
  *   (v28: 2027-01-02 AI 시티샵 개명 + 루나 v2.2.7 모바일 APK(versionCode 18) + PC luna-pc v2.2.9 — 랜덤 3곳 수면(침대·책상·바닥) × 옷 3벌 9종 수면 장면 · 누르면 6초 기상 영상 + 장소별 기상 목소리(voice-wakeup-bed/desk/floor) → 걷기 복귀 · 모바일 ACTION_SCREEN_OFF/재부팅 자동 수면 · 알람 시간 자동 기상 · PC 재우기/깨우기 퀵 버튼 · 표시 이름 개명(구 AI 스토어 → AI 시티샵 · URL·app_id·다운로드 경로 불변))
+ *   (v29: 2027-01-02 루나 모바일 v2.2.8(versionCode 19) — 외출복 24초 시네마틱 투어(걷기→의자 앉기→달빛 창문 기대기 · 720×1280 · 560프레임 · 23.333초 · 8프레임 크로스페이드 2곳 · 0.5초 #0b0e1e 루프 페이드 · 하단 27% 독 #0b0e1e 통일) · 사복 네이티브 루프전환(2.542초 이어 걷기·사복 문 컷신 제외, 교복 v5만 2.042초+문 컷신) · 수면·기상 9종·자동 수면·알람 기상 유지 · PC luna-pc v2.2.9 그대로)
  * - 게임 데이터는 서비스 워커가 건드리지 않는다.
  */
-var CACHE_NAME = 'ai-store-shell-v28';
+var CACHE_NAME = 'ai-store-shell-v29';
 var SHELL_FILES = [
   './index.html',
   './apps.json',
